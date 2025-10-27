@@ -40,7 +40,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 height={48}
                 className="h-12 w-auto"
               />
-              <Wordmark locale={locale} className="text-brand-silver" />
+              <Wordmark locale={locale} className="text-white" />
             </div>
             <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">
               {mission}
