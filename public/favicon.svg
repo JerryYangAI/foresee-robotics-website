@@ -1,0 +1,11 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002B5B" />
+      <stop offset="100%" stop-color="#FFA552" />
+    </linearGradient>
+  </defs>
+  <!-- Intelligence Line folded into a node -->
+  <path d="M 4 16 Q 10 8, 16 16 T 28 16" stroke="url(#faviconGradient)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="3" fill="#FFA552"/>
+</svg>

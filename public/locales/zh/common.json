@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "solutions": "解决方案",
+    "products": "产品",
+    "careers": "招聘",
+    "blog": "博客",
+    "contact": "联系"
+  },
+  "hero": {
+    "title": "预见未来，智行当下",
+    "subtitle": "让智能从抽象算法走向真实世界，让机器理解世界、参与世界。",
+    "cta1": "了解解决方案",
+    "cta2": "联系我们",
+    "stats": {
+      "growth": "2025年同比增长900%+",
+      "orders": "订单已预订至2026年",
+      "production": "全球首创具身机器人量产"
+    }
+  },
+  "features": {
+    "title": "核心能力",
+    "subtitle": "先进技术与实用创新的完美结合",
+    "embodiedControl": {
+      "title": "具身控制",
+      "description": "自研位控+力控混合算法，实现复杂制造环境中的精密操作。"
+    },
+    "neuralVision": {
+      "title": "神经视觉",
+      "description": "全球首创飞拍技术，在生产线运动过程中实现高速质量检测。"
+    },
+    "reliability": {
+      "title": "工业可靠性",
+      "description": "AI算法与制造工艺深度融合，确保一致、可扩展的生产质量。"
+    },
+    "efficiency": {
+      "title": "成本与产能",
+      "description": "同比增长900%+，订单预订至2026年，验证了投资回报率和市场需求。"
+    }
+  },
+  "useCases": {
+    "title": "应用案例",
+    "subtitle": "汽车制造领域的成熟解决方案",
+    "cta": "了解方案",
+    "flyScan": {
+      "title": "汽车座椅视觉检测（飞拍机器人）",
+      "description": "全球首创神经视觉系统，实现高速座椅质量检测。在生产线运动过程中实时检测缺陷，达到前所未有的精度和产能。"
+    },
+    "ironing": {
+      "title": "熨烫工艺机器人（位控+力控）",
+      "description": "自研位控+力控混合算法，实现汽车内饰精密熨烫工艺。自适应材料变化，在复杂几何形状上保持一致的质量。"
+    },
+    "grinding": {
+      "title": "制动盘打磨机器人（算法+工艺融合）",
+      "description": "打磨算法与工业工艺深度融合，实现卓越的表面光洁度和尺寸精度。实时力反馈确保在不同盘片条件下的最优材料去除。"
+    },
+    "automation": {
+      "title": "智能装配/质检/搬运",
+      "description": "可扩展的具身智能解决方案，满足多样化制造需求。从精密装配到质量控制和物料搬运，我们的系统适应您的特定生产要求。"
+    }
+  },
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "与我们的团队取得联系",
+    "contactInfo": "联系信息",
+    "email": "电子邮箱",
+    "phone": "电话",
+    "office": "办公地点",
+    "location": "中国上海",
+    "form": {
+      "title": "给我们留言",
+      "name": "姓名",
+      "namePlaceholder": "张三",
+      "email": "电子邮箱",
+      "emailPlaceholder": "zhang@example.com",
+      "company": "公司名称",
+      "companyPlaceholder": "XX科技有限公司",
+      "message": "留言",
+      "messagePlaceholder": "告诉我们您的项目需求...",
+      "submit": "发送消息",
+      "sending": "发送中...",
+      "success": "消息已成功发送！我们会尽快回复您。",
+      "errors": {
+        "nameMin": "姓名至少需要2个字符",
+        "emailInvalid": "请输入有效的电子邮箱地址",
+        "companyMin": "公司名称至少需要2个字符",
+        "messageMin": "留言至少需要10个字符"
+      }
+    }
+  },
+  "about": {
+    "title": "关于前瞻",
+    "subtitle": "引领具身智能革命",
+    "mission": "我们的使命",
+    "missionText": "在前瞻具身智能，我们正在开创AI的未来，创造不仅能思考、更能在物理世界中行动的智能系统。我们的具身AI解决方案连接了数字智能与物理能力之间的鸿沟。",
+    "vision": "我们的愿景",
+    "visionText": "我们设想一个未来，智能机器与人类无缝协作，提升各行业的生产力、安全性和生活质量。",
+    "values": "我们的价值观",
+    "innovation": {
+      "title": "创新",
+      "description": "突破具身智能技术的边界"
+    },
+    "collaboration": {
+      "title": "协作",
+      "description": "与行业伙伴紧密合作"
+    },
+    "excellence": {
+      "title": "卓越",
+      "description": "提供世界级的解决方案"
+    },
+    "impact": {
+      "title": "影响",
+      "description": "改变制造业"
+    }
+  },
+  "solutions": {
+    "title": "我们的解决方案",
+    "subtitle": "汽车制造领域的全面具身智能解决方案"
+  },
+  "products": {
+    "title": "我们的产品",
+    "subtitle": "前沿的具身智能产品",
+    "cta": "了解更多",
+    "flyScanSystem": {
+      "name": "飞拍视觉检测系统",
+      "category": "视觉系统",
+      "description": "全球首创神经视觉系统，用于高速质量检测。在生产线持续运动时实现前所未有的检测精度。"
+    },
+    "positionForce": {
+      "name": "位控+力控混合控制器",
+      "category": "控制系统",
+      "description": "自研混合控制技术，用于精密制造。实现织物熨烫和表面处理等精细操作。"
+    },
+    "grindingAlgorithm": {
+      "name": "自适应打磨算法",
+      "category": "AI算法",
+      "description": "打磨算法与工业工艺深度融合。实时力反馈，实现最优材料去除。"
+    },
+    "embodiedPlatform": {
+      "name": "具身智能平台",
+      "category": "AI平台",
+      "description": "可扩展平台，用于智能装配、质检和搬运。适应多样化制造需求。"
+    }
+  },
+  "careers": {
+    "title": "加入我们的团队",
+    "subtitle": "共建具身智能的未来",
+    "applyNow": "立即申请",
+    "fullTime": "全职",
+    "jobs": {
+      "roboticsEngineer": {
+        "title": "高级机器人工程师",
+        "department": "工程部",
+        "description": "领导汽车制造具身智能机器人解决方案的开发。设计并实现复杂操作任务的控制算法。"
+      },
+      "visionEngineer": {
+        "title": "计算机视觉工程师",
+        "department": "AI研究部",
+        "description": "开发下一代工业检测神经视觉系统。研究用于缺陷检测的前沿深度学习模型。"
+      },
+      "mechanicalEngineer": {
+        "title": "机械设计工程师",
+        "department": "工程部",
+        "description": "设计并优化汽车应用机器人系统。与AI团队合作，集成智能控制系统。"
+      },
+      "productManager": {
+        "title": "产品经理 - 机器人",
+        "department": "产品部",
+        "description": "推动具身智能解决方案的产品战略。与客户密切合作，了解制造需求并转化为产品需求。"
+      }
+    }
+  },
+  "blog": {
+    "title": "博客",
+    "subtitle": "来自具身智能世界的见解和更新",
+    "readTime": "分钟阅读",
+    "categories": {
+      "insights": "行业洞察",
+      "caseStudies": "案例研究",
+      "technology": "技术"
+    }
+  },
+  "footer": {
+    "company": "公司",
+    "resources": "资源",
+    "legal": "法律",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "allRightsReserved": "版权所有。",
+    "cookieConsent": "Cookie设置"
+  },
+  "theme": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "系统"
+  },
+  "accessibility": {
+    "skipToMain": "跳至主要内容",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "toggleTheme": "切换主题",
+    "toggleLanguage": "切换语言"
+  }
+}

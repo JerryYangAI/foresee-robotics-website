@@ -33,11 +33,10 @@ export const metadata: Metadata = {
     description: '知来具身智能：让AI从感知走向觉知，以具身智能解放危险、枯燥、重复的劳动。',
     images: [
       {
-        url: '/og-image.png',
+        url: `${siteUrl}/api/og`,
         width: 1200,
         height: 630,
-        alt: 'Foresee Robotics - Embodied Intelligence',
-        type: 'image/png',
+        alt: 'Foresee Embodied Intelligence',
       },
     ],
   },
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
     creator: '@foresee_robotics',
     title: '知来具身智能 | Foresee Robotics',
     description: '知来具身智能：让AI从感知走向觉知，以具身智能解放危险、枯燥、重复的劳动。',
-    images: ['/og-image.png'],
+    images: [`${siteUrl}/api/og`],
   },
   robots: {
     index: true,
@@ -61,10 +60,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-dark.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
+    ],
   },
-  manifest: '/site.webmanifest',
 };
 
 export default function RootLayout({
