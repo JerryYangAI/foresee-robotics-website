@@ -1,89 +1,183 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/Button';
-import { Container } from '@/components/ui/Container';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { IntelligenceLine } from '@/components/animations/IntelligenceLine';
-import { ArrowRight } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { ArrowRight, TrendingUp, Calendar, Sparkles } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface HeroProps {
   locale?: 'en' | 'zh';
 }
 
+const content = {
+  en: {
+    title: 'Foresee the Future, Act with Intelligence',
+    subtitle: 'Let intelligence move from abstract algorithms to the real world.',
+    cta1: 'Explore Solutions',
+    cta2: 'Contact Us',
+    stats: {
+      growth: '900%+ YoY revenue growth (2025)',
+      orders: 'Orders booked to 2026',
+      production: 'World-first embodied robots in production',
+    },
+  },
+  zh: {
+    title: '预见未来，智行当下',
+    subtitle: '让智能从抽象算法走向真实世界，让机器理解世界、参与世界。',
+    cta1: '了解解决方案',
+    cta2: '联系我们',
+    stats: {
+      growth: '2025年同比增长900%+',
+      orders: '订单已预订至2026年',
+      production: '全球首创具身机器人量产',
+    },
+  },
+};
+
+const statsData = [
+  { icon: TrendingUp, key: 'growth', color: 'text-green-500' },
+  { icon: Calendar, key: 'orders', color: 'text-blue-500' },
+  { icon: Sparkles, key: 'production', color: 'text-amber-500' },
+];
+
 export function Hero({ locale = 'en' }: HeroProps) {
-  const content = {
-    en: {
-      title: 'Foresee the Future',
-      subtitle: 'Act with Intelligence',
-      description: 'Leading the revolution in embodied artificial intelligence. Building intelligent systems that perceive, think, and act in the physical world.',
-      ctaPrimary: 'Explore Solutions',
-      ctaSecondary: 'Contact Us',
-    },
-    zh: {
-      title: '预见未来',
-      subtitle: '智行当下',
-      description: '引领具身人工智能革命。构建能够在物理世界中感知、思考和行动的智能系统。',
-      ctaPrimary: '探索解决方案',
-      ctaSecondary: '联系我们',
-    },
-  };
+  const [mounted, setMounted] = useState(false);
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 300], [0, 50]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0.3]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const t = content[locale];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 dark:from-brand-black dark:to-brand-black/50">
+    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white dark:from-brand-black dark:via-brand-black/80 dark:to-brand-black">
       <Container className="py-20 md:py-32">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+          {/* Left Column: Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col justify-center"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="z-10"
           >
-            <h1 className="text-5xl font-bold leading-tight text-brand-blue dark:text-brand-amber md:text-6xl lg:text-7xl">
+            <motion.h1
+              className="text-4xl font-bold leading-tight text-brand-deep dark:text-white md:text-5xl lg:text-6xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
               {t.title}
-            </h1>
-            <h2 className="mt-4 text-4xl font-bold leading-tight text-gray-900 dark:text-white md:text-5xl">
+            </motion.h1>
+
+            <motion.p
+              className="mt-6 text-lg text-gray-600 dark:text-gray-300 md:text-xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
               {t.subtitle}
-            </h2>
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400 md:text-xl">
-              {t.description}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/solutions">
-                <Button size="lg" variant="primary">
-                  {t.ctaPrimary}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+            </motion.p>
+
+            <motion.div
+              className="mt-8 flex flex-col gap-4 sm:flex-row"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              <Link
+                href="/solutions"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
+              >
+                {t.cta1}
+                <ArrowRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </Link>
-              <Link href="/contact">
-                <Button size="lg" variant="outline">
-                  {t.ctaSecondary}
-                </Button>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand-deep px-6 py-3 text-base font-semibold text-brand-deep transition-all hover:bg-brand-deep hover:text-white dark:border-brand-amber dark:text-brand-amber dark:hover:bg-brand-amber dark:hover:text-brand-deep"
+              >
+                {t.cta2}
               </Link>
-            </div>
+            </motion.div>
           </motion.div>
 
+          {/* Right Column: IntelligenceLine with Stats */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex items-center justify-center"
+            className="relative"
+            style={mounted ? { y, opacity } : {}}
           >
-            <IntelligenceLine
-              width={500}
-              height={400}
-              strokeWidth={3}
-              animate={true}
-              className="w-full max-w-lg"
-            />
+            <div className="relative aspect-square w-full max-w-2xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.4 }}
+                className="relative h-full w-full"
+              >
+                <IntelligenceLine
+                  width={600}
+                  height={600}
+                  strokeWidth={3}
+                  animate={true}
+                  className="w-full h-full"
+                />
+
+                {/* Glow effect */}
+                <div className="absolute inset-0 -z-10 bg-gradient-radial from-brand-amber/20 via-transparent to-transparent blur-3xl" />
+              </motion.div>
+
+              {/* Stats Chips Overlay */}
+              <div className="absolute inset-0 flex flex-col justify-around p-4 md:p-8">
+                {statsData.map((stat, index) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <motion.div
+                      key={stat.key}
+                      initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: 0.8 + index * 0.2 }}
+                      className={cn(
+                        'relative backdrop-blur-md rounded-lg border border-white/20 bg-white/80 p-3 shadow-lg dark:border-gray-700/50 dark:bg-brand-black/80 md:p-4',
+                        index === 0 && 'ml-0 max-w-xs',
+                        index === 1 && 'ml-auto mr-0 max-w-xs',
+                        index === 2 && 'ml-0 max-w-xs'
+                      )}
+                    >
+                      <div className="flex items-start gap-2 md:gap-3">
+                        <div
+                          className={cn(
+                            'rounded-lg bg-gray-100 p-2 dark:bg-gray-800',
+                            stat.color
+                          )}
+                        >
+                          <StatIcon size={16} className="md:h-5 md:w-5" />
+                        </div>
+                        <p className="text-xs font-medium text-gray-800 dark:text-gray-200 md:text-sm">
+                          {t.stats[stat.key as keyof typeof t.stats]}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
           </motion.div>
         </div>
       </Container>
 
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+      {/* Background decorative elements */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-1/4 top-0 h-96 w-96 rounded-full bg-brand-amber/5 blur-3xl" />
+        <div className="absolute -right-1/4 bottom-0 h-96 w-96 rounded-full bg-brand-blue/5 blur-3xl" />
+      </div>
     </section>
   );
 }
