@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "知来具身智能科技",
+    "description": "预见未来，智行当下"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "solutions": "解决方案",
+    "products": "产品",
+    "blog": "博客",
+    "careers": "招聘",
+    "contact": "联系我们"
+  },
+  "hero": {
+    "title": "预见未来",
+    "subtitle": "智行当下",
+    "description": "引领具身人工智能革命。构建能够在物理世界中感知、思考和行动的智能系统。",
+    "cta_primary": "探索解决方案",
+    "cta_secondary": "联系我们"
+  },
+  "features": {
+    "title": "为什么选择知来",
+    "subtitle": "先进技术与实用创新的完美结合"
+  },
+  "usecases": {
+    "title": "行业应用",
+    "subtitle": "用智能自动化改变行业"
+  },
+  "casestudies": {
+    "title": "成功案例",
+    "subtitle": "来自真实客户的真实成果"
+  },
+  "cta": {
+    "title": "准备好改变您的业务了吗？",
+    "subtitle": "加入利用具身AI的领先企业",
+    "button": "立即开始"
+  },
+  "footer": {
+    "tagline": "预见未来，智行当下",
+    "copyright": "© 2025 知来具身智能科技有限公司 版权所有"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "Foresee Embodied Intelligence",
+    "description": "Foresee the Future, Act with Intelligence"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "solutions": "Solutions",
+    "products": "Products",
+    "blog": "Blog",
+    "careers": "Careers",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Foresee the Future",
+    "subtitle": "Act with Intelligence",
+    "description": "Leading the revolution in embodied artificial intelligence. Building intelligent systems that perceive, think, and act in the physical world.",
+    "cta_primary": "Explore Solutions",
+    "cta_secondary": "Contact Us"
+  },
+  "features": {
+    "title": "Why Choose Foresee",
+    "subtitle": "Advanced technology meets practical innovation"
+  },
+  "usecases": {
+    "title": "Industry Applications",
+    "subtitle": "Transforming industries with intelligent automation"
+  },
+  "casestudies": {
+    "title": "Success Stories",
+    "subtitle": "Real results from real customers"
+  },
+  "cta": {
+    "title": "Ready to Transform Your Business?",
+    "subtitle": "Join leading companies leveraging embodied AI",
+    "button": "Get Started"
+  },
+  "footer": {
+    "tagline": "Foresee the Future, Act with Intelligence",
+    "copyright": "© 2025 Foresee Embodied Intelligence Co., Ltd. All rights reserved."
+  }
+}
