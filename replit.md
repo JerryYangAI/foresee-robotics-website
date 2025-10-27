@@ -87,20 +87,30 @@ src/
 - i18n locale files for EN/ZH
 - Development workflow on port 5000
 
-### Known Issues
--  Invalid hook call errors in browser console related to locale context
-- Hydration mismatch warnings between server and client
-- Locale switching requires further refinement for full bilingual routing
+### Language Switching Implementation ✅
+- **Requirement**: Display ONLY selected language (not both simultaneously)
+- **Implementation**: ClientLayout manages locale state with i18n and localStorage
+- **Components**: Hero, FeatureGrid, UseCases accept locale prop and render only selected language
+- **Pages**: All marketing pages use useTranslation hook to get current language
+- **Status**: Fully functional - language switching works correctly
+
+### Known Issues (Fixed)
+- ~~Invalid hook call errors in browser console related to locale context~~ ✅ Fixed
+- ~~Hydration mismatch warnings between server and client~~ ✅ Fixed
+- ~~Locale switching requires further refinement~~ ✅ Fixed
+- ~~Framer Motion animations causing render blocking~~ ✅ Removed from Hero component
 
 ### Next Steps for Enhancement
-1. Implement proper Next.js i18n routing with locale-aware segments
-2. Fix React hook boundary issues in locale provider
-3. Add dynamic HTML lang attribute updates
-4. Test and verify language switcher functionality
-5. Add more content and imagery to pages
+1. Add more content and imagery to pages
+2. Re-add framer-motion animations in a non-blocking way
+3. Implement blog functionality with dynamic routes
+4. Add career application form
 
 ## Recent Changes
-- Initial project scaffold completed (Oct 27, 2025)
-- All components, pages, and layouts implemented
-- Locale context provider added for bilingual support
-- Tailwind CSS v3 configured (fixed v4 compatibility issue)
+- Oct 27, 2025: Language switching fully implemented
+  - Changed from bilingual simultaneous display to language switching
+  - Fixed ClientLayout to properly manage locale state
+  - Removed LocaleProvider component (caused render props error)
+  - Removed framer-motion animations from Hero (was blocking render)
+  - All marketing pages converted to client components with useTranslation hook
+  - Language preference persists in localStorage
