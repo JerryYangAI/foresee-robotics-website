@@ -23,10 +23,7 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
             transition={{ duration: 0.6 }}
             className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
           >
-            Use Cases
-            <span className="mt-1 block text-gray-600 dark:text-gray-400">
-              应用案例
-            </span>
+            {locale === 'en' ? 'Use Cases' : '应用案例'}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -35,9 +32,9 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-4 text-lg text-gray-600 dark:text-gray-400"
           >
-            Proven solutions across automotive manufacturing
-            <br />
-            汽车制造领域的成熟解决方案
+            {locale === 'en' 
+              ? 'Proven solutions across automotive manufacturing'
+              : '汽车制造领域的成熟解决方案'}
           </motion.p>
         </div>
 
@@ -101,23 +98,17 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
               {/* Content */}
               <div className="relative z-10">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white md:text-2xl">
-                  {useCase.title.en}
+                  {useCase.title[locale]}
                 </h3>
-                <p className="mt-1 text-lg font-semibold text-gray-700 dark:text-gray-300">
-                  {useCase.title.zh}
-                </p>
                 <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
-                  {useCase.description.en}
-                </p>
-                <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
-                  {useCase.description.zh}
+                  {useCase.description[locale]}
                 </p>
 
                 <Link
                   href={`/solutions#${useCase.anchor}`}
                   className="group/link mt-6 inline-flex items-center gap-2 text-brand-deep font-semibold transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep"
                 >
-                  View Solution
+                  {locale === 'en' ? 'View Solution' : '查看解决方案'}
                   <ArrowRight
                     size={18}
                     className="transition-transform group-hover/link:translate-x-1"
