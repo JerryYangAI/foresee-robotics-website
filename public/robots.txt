@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://foresee-robotics.com
+
+# Sitemaps
+Sitemap: https://foresee-robotics.com/sitemap.xml
