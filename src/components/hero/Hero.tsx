@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { IntelligenceLine } from '@/components/animations/IntelligenceLine';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { ArrowRight, TrendingUp, Calendar, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -78,16 +78,17 @@ export function Hero({ locale = 'en' }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: IntelligenceLine with Stats */}
+          {/* Right Column: Robot Image with Stats */}
           <div className="relative">
             <div className="relative aspect-square w-full max-w-2xl mx-auto">
-              <div className="relative h-full w-full">
-                <IntelligenceLine
-                  width={600}
-                  height={600}
-                  strokeWidth={3}
-                  animate={true}
-                  className="w-full h-full"
+              <div className="relative h-full w-full rounded-2xl overflow-hidden">
+                <Image
+                  src="/robot-hero.png"
+                  alt="Humanoid Robot - Foresee Embodied Intelligence"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
+                  className="object-cover"
+                  priority
                 />
 
                 {/* Glow effect */}
