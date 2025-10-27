@@ -4,8 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
-import { ArrowRight, TrendingUp, Calendar, Sparkles } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
   locale?: 'en' | 'zh';
@@ -17,30 +16,14 @@ const content = {
     subtitle: 'Let intelligence move from abstract algorithms to the real world.',
     cta1: 'Explore Solutions',
     cta2: 'Contact Us',
-    stats: {
-      growth: '900%+ YoY revenue growth (2025)',
-      orders: 'Orders booked to 2026',
-      production: 'World-first embodied robots in production',
-    },
   },
   zh: {
     title: '预见未来，智行当下',
     subtitle: '让智能从抽象算法走向真实世界，让机器理解世界、参与世界。',
     cta1: '了解解决方案',
     cta2: '联系我们',
-    stats: {
-      growth: '2025年同比增长900%+',
-      orders: '订单已预订至2026年',
-      production: '全球首创具身机器人量产',
-    },
   },
 };
-
-const statsData = [
-  { icon: TrendingUp, key: 'growth', color: 'text-green-500' },
-  { icon: Calendar, key: 'orders', color: 'text-blue-500' },
-  { icon: Sparkles, key: 'production', color: 'text-amber-500' },
-];
 
 export function Hero({ locale = 'en' }: HeroProps) {
   return (
@@ -78,10 +61,10 @@ export function Hero({ locale = 'en' }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Robot Image with Stats */}
+          {/* Right Column: Robot Image */}
           <div className="relative">
             <div className="relative aspect-square w-full max-w-2xl mx-auto">
-              <div className="relative h-full w-full rounded-2xl overflow-hidden">
+              <div className="relative h-full w-full rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src="/robot-hero.png"
                   alt="Humanoid Robot - Foresee Embodied Intelligence"
@@ -93,38 +76,6 @@ export function Hero({ locale = 'en' }: HeroProps) {
 
                 {/* Glow effect */}
                 <div className="absolute inset-0 -z-10 bg-gradient-radial from-brand-amber/20 via-transparent to-transparent blur-3xl" />
-              </div>
-
-              {/* Stats Chips Overlay */}
-              <div className="absolute inset-0 flex flex-col justify-around p-4 md:p-8">
-                {statsData.map((stat, index) => {
-                  const StatIcon = stat.icon;
-                  return (
-                    <div
-                      key={stat.key}
-                      className={cn(
-                        'relative backdrop-blur-md rounded-lg border border-white/20 bg-white/80 p-3 shadow-lg dark:border-gray-700/50 dark:bg-brand-black/80 md:p-4',
-                        index === 0 && 'ml-0 max-w-xs',
-                        index === 1 && 'ml-auto mr-0 max-w-xs',
-                        index === 2 && 'ml-0 max-w-xs'
-                      )}
-                    >
-                      <div className="flex items-start gap-2 md:gap-3">
-                        <div
-                          className={cn(
-                            'rounded-lg bg-gray-100 p-2 dark:bg-gray-800',
-                            stat.color
-                          )}
-                        >
-                          <StatIcon size={16} className="md:h-5 md:w-5" />
-                        </div>
-                        <p className="text-xs font-medium text-gray-800 dark:text-gray-200 md:text-sm">
-                          {content[locale].stats[stat.key as keyof typeof content.en.stats]}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
               </div>
             </div>
           </div>
