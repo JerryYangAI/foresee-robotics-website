@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import { IntelligenceLine } from '@/components/animations/IntelligenceLine';
 import { Container } from '@/components/ui/Container';
 import { ArrowRight, TrendingUp, Calendar, Sparkles } from 'lucide-react';
@@ -44,50 +43,21 @@ const statsData = [
 ];
 
 export function Hero({ locale = 'en' }: HeroProps) {
-  const [mounted, setMounted] = useState(false);
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 300], [0, 50]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0.3]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
     <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white dark:from-brand-black dark:via-brand-black/80 dark:to-brand-black">
       <Container className="py-20 md:py-32">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
           {/* Left Column: Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="z-10"
-          >
-            <motion.h1
-              className="text-4xl font-bold leading-tight text-brand-deep dark:text-white md:text-5xl lg:text-6xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
+          <div className="z-10">
+            <h1 className="text-4xl font-bold leading-tight text-brand-deep dark:text-white md:text-5xl lg:text-6xl">
               {content[locale].title}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              className="mt-6 text-lg text-gray-600 dark:text-gray-300 md:text-xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
+            <p className="mt-6 text-lg text-gray-600 dark:text-gray-300 md:text-xl">
               {content[locale].subtitle}
-            </motion.p>
+            </p>
 
-            <motion.div
-              className="mt-8 flex flex-col gap-4 sm:flex-row"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/solutions"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
@@ -105,21 +75,13 @@ export function Hero({ locale = 'en' }: HeroProps) {
               >
                 {content[locale].cta2}
               </Link>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Column: IntelligenceLine with Stats */}
-          <motion.div
-            className="relative"
-            style={mounted ? { y, opacity } : {}}
-          >
+          <div className="relative">
             <div className="relative aspect-square w-full max-w-2xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.4 }}
-                className="relative h-full w-full"
-              >
+              <div className="relative h-full w-full">
                 <IntelligenceLine
                   width={600}
                   height={600}
@@ -130,18 +92,15 @@ export function Hero({ locale = 'en' }: HeroProps) {
 
                 {/* Glow effect */}
                 <div className="absolute inset-0 -z-10 bg-gradient-radial from-brand-amber/20 via-transparent to-transparent blur-3xl" />
-              </motion.div>
+              </div>
 
               {/* Stats Chips Overlay */}
               <div className="absolute inset-0 flex flex-col justify-around p-4 md:p-8">
                 {statsData.map((stat, index) => {
                   const StatIcon = stat.icon;
                   return (
-                    <motion.div
+                    <div
                       key={stat.key}
-                      initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.8, delay: 0.8 + index * 0.2 }}
                       className={cn(
                         'relative backdrop-blur-md rounded-lg border border-white/20 bg-white/80 p-3 shadow-lg dark:border-gray-700/50 dark:bg-brand-black/80 md:p-4',
                         index === 0 && 'ml-0 max-w-xs',
@@ -162,12 +121,12 @@ export function Hero({ locale = 'en' }: HeroProps) {
                           {content[locale].stats[stat.key as keyof typeof content.en.stats]}
                         </p>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
 
