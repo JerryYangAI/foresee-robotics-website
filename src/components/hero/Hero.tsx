@@ -70,10 +70,7 @@ export function Hero({ locale = 'en' }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              {content.en.title}
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
-                {content.zh.title}
-              </span>
+              {content[locale].title}
             </motion.h1>
 
             <motion.p
@@ -82,15 +79,7 @@ export function Hero({ locale = 'en' }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              {content.en.subtitle}
-            </motion.p>
-            <motion.p
-              className="mt-2 text-base text-gray-500 dark:text-gray-400"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              {content.zh.subtitle}
+              {content[locale].subtitle}
             </motion.p>
 
             <motion.div
@@ -103,7 +92,7 @@ export function Hero({ locale = 'en' }: HeroProps) {
                 href="/solutions"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
               >
-                {content.en.cta1}
+                {content[locale].cta1}
                 <ArrowRight
                   size={18}
                   className="transition-transform group-hover:translate-x-1"
@@ -114,7 +103,7 @@ export function Hero({ locale = 'en' }: HeroProps) {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand-deep px-6 py-3 text-base font-semibold text-brand-deep transition-all hover:bg-brand-deep hover:text-white dark:border-brand-amber dark:text-brand-amber dark:hover:bg-brand-amber dark:hover:text-brand-deep"
               >
-                {content.en.cta2}
+                {content[locale].cta2}
               </Link>
             </motion.div>
           </motion.div>
@@ -170,7 +159,7 @@ export function Hero({ locale = 'en' }: HeroProps) {
                           <StatIcon size={16} className="md:h-5 md:w-5" />
                         </div>
                         <p className="text-xs font-medium text-gray-800 dark:text-gray-200 md:text-sm">
-                          {content.en.stats[stat.key as keyof typeof content.en.stats]}
+                          {content[locale].stats[stat.key as keyof typeof content.en.stats]}
                         </p>
                       </div>
                     </motion.div>
