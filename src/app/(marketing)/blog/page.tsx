@@ -1,8 +1,27 @@
+'use client';
+
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { Calendar, Clock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function BlogPage() {
+  const { i18n } = useTranslation();
+  const locale = (i18n.language || 'en') as 'en' | 'zh';
+
+  const content = {
+    en: {
+      title: 'Blog',
+      subtitle: 'Insights and updates from the world of embodied AI',
+      readMore: 'Read More',
+    },
+    zh: {
+      title: '博客',
+      subtitle: '来自具身智能世界的见解和更新',
+      readMore: '阅读更多',
+    },
+  };
+
   const posts = [
     {
       title: {
@@ -51,15 +70,10 @@ export default function BlogPage() {
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
-              <span className="block">Blog</span>
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
-                博客
-              </span>
+              {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-              Insights and updates from the world of embodied AI
-              <br />
-              来自具身智能世界的见解和更新
+              {content[locale].subtitle}
             </p>
           </div>
         </Container>
@@ -73,33 +87,30 @@ export default function BlogPage() {
                 key={index}
                 className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
               >
-                <div className="aspect-video bg-gradient-to-br from-brand-deep to-brand-amber" />
+                <div className="aspect-video w-full bg-gradient-to-br from-brand-deep/10 to-brand-amber/10" />
                 <div className="p-6">
-                  <div className="inline-block rounded-full border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                    {post.category.en} / {post.category.zh}
+                  <div className="mb-3 inline-block rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                    {post.category[locale]}
                   </div>
-                  <h3 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
-                    {post.title.en}
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    {post.title[locale]}
                   </h3>
-                  <p className="mt-1 text-lg font-semibold text-gray-700 dark:text-gray-300">
-                    {post.title.zh}
-                  </p>
                   <p className="mt-3 text-gray-600 dark:text-gray-400">
-                    {post.excerpt.en}
+                    {post.excerpt[locale]}
                   </p>
-                  <p className="mt-2 text-gray-600 dark:text-gray-400">
-                    {post.excerpt.zh}
-                  </p>
-                  <div className="mt-4 flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
+                  <div className="mt-4 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500">
+                    <span className="flex items-center gap-1">
+                      <Calendar size={14} />
                       {post.date}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Clock size={14} />
                       {post.readTime}
-                    </div>
+                    </span>
                   </div>
+                  <button className="mt-4 font-semibold text-brand-deep transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep">
+                    {content[locale].readMore} →
+                  </button>
                 </div>
               </div>
             ))}

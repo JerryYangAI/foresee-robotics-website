@@ -1,9 +1,26 @@
+'use client';
+
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { useCases } from '@/data/useCases';
 import { Eye, Hand, Cog, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function SolutionsPage() {
+  const { i18n } = useTranslation();
+  const locale = (i18n.language || 'en') as 'en' | 'zh';
+
+  const content = {
+    en: {
+      title: 'Our Solutions',
+      subtitle: 'Comprehensive embodied AI solutions for automotive manufacturing',
+    },
+    zh: {
+      title: '我们的解决方案',
+      subtitle: '汽车制造领域的全面具身智能解决方案',
+    },
+  };
+
   const icons = [Eye, Hand, Cog, Zap];
 
   return (
@@ -12,15 +29,10 @@ export default function SolutionsPage() {
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
-              <span className="block">Our Solutions</span>
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
-                我们的解决方案
-              </span>
+              {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-              Comprehensive embodied AI solutions for automotive manufacturing
-              <br />
-              汽车制造领域的全面具身智能解决方案
+              {content[locale].subtitle}
             </p>
           </div>
         </Container>
@@ -46,16 +58,10 @@ export default function SolutionsPage() {
                       <Icon className="h-8 w-8" />
                     </div>
                     <h2 className="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
-                      {useCase.title.en}
+                      {useCase.title[locale]}
                     </h2>
-                    <p className="mt-2 text-2xl font-semibold text-gray-700 dark:text-gray-300">
-                      {useCase.title.zh}
-                    </p>
                     <p className="mt-6 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                      {useCase.description.en}
-                    </p>
-                    <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                      {useCase.description.zh}
+                      {useCase.description[locale]}
                     </p>
                   </div>
 

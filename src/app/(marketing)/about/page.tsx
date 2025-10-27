@@ -1,9 +1,44 @@
+'use client';
+
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { IntelligenceLine } from '@/components/animations/IntelligenceLine';
 import { Building2, Users, Target, Award } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function AboutPage() {
+  const { i18n } = useTranslation();
+  const locale = (i18n.language || 'en') as 'en' | 'zh';
+
+  const content = {
+    en: {
+      title: 'About Foresee',
+      subtitle: 'Leading the revolution in embodied intelligence',
+      mission: {
+        title: 'Our Mission',
+        content: "At Foresee Embodied Intelligence, we are pioneering the future of AI by creating intelligent systems that don't just think, but act in the physical world. Our embodied AI solutions bridge the gap between digital intelligence and physical capability.",
+      },
+      vision: {
+        title: 'Our Vision',
+        content: 'We envision a future where intelligent machines work seamlessly alongside humans, enhancing productivity, safety, and quality of life across all industries.',
+      },
+      valuesTitle: 'Our Values',
+    },
+    zh: {
+      title: '关于前瞻',
+      subtitle: '引领具身智能革命',
+      mission: {
+        title: '我们的使命',
+        content: '在前瞻具身智能，我们正在开创AI的未来，创造不仅能思考、更能在物理世界中行动的智能系统。我们的具身AI解决方案连接了数字智能与物理能力之间的鸿沟。',
+      },
+      vision: {
+        title: '我们的愿景',
+        content: '我们设想一个未来，智能机器与人类无缝协作，提升各行业的生产力、安全性和生活质量。',
+      },
+      valuesTitle: '我们的价值观',
+    },
+  };
+
   const values = [
     {
       icon: Target,
@@ -45,15 +80,10 @@ export default function AboutPage() {
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
-              <span className="block">About Foresee</span>
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
-                关于前瞻
-              </span>
+              {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-              Leading the revolution in embodied intelligence
-              <br />
-              引领具身智能革命
+              {content[locale].subtitle}
             </p>
           </div>
           <div className="mx-auto mt-16 max-w-3xl">
@@ -68,30 +98,19 @@ export default function AboutPage() {
             <div className="space-y-12">
               <div>
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                  Our Mission / 我们的使命
+                  {content[locale].mission.title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                  At Foresee Embodied Intelligence, we are pioneering the future
-                  of AI by creating intelligent systems that don't just think, but
-                  act in the physical world. Our embodied AI solutions bridge the
-                  gap between digital intelligence and physical capability.
-                </p>
-                <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                  在前瞻具身智能，我们正在开创AI的未来，创造不仅能思考、更能在物理世界中行动的智能系统。我们的具身AI解决方案连接了数字智能与物理能力之间的鸿沟。
+                  {content[locale].mission.content}
                 </p>
               </div>
 
               <div>
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                  Our Vision / 我们的愿景
+                  {content[locale].vision.title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                  We envision a future where intelligent machines work seamlessly
-                  alongside humans, enhancing productivity, safety, and quality of
-                  life across all industries.
-                </p>
-                <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-                  我们设想一个未来，智能机器与人类无缝协作，提升各行业的生产力、安全性和生活质量。
+                  {content[locale].vision.content}
                 </p>
               </div>
             </div>
@@ -103,7 +122,7 @@ export default function AboutPage() {
         <Container>
           <div className="text-center">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
-              Our Values / 我们的价值观
+              {content[locale].valuesTitle}
             </h2>
           </div>
 
@@ -119,16 +138,10 @@ export default function AboutPage() {
                     <Icon className="h-8 w-8" />
                   </div>
                   <h3 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
-                    {value.title.en}
+                    {value.title[locale]}
                   </h3>
-                  <p className="mt-1 text-lg font-semibold text-gray-700 dark:text-gray-300">
-                    {value.title.zh}
-                  </p>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    {value.description.en}
-                  </p>
-                  <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    {value.description.zh}
+                    {value.description[locale]}
                   </p>
                 </div>
               );

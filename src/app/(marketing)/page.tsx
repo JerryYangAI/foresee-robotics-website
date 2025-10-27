@@ -1,14 +1,20 @@
+'use client';
+
 import React from 'react';
 import { Hero } from '@/components/hero/Hero';
 import { FeatureGrid } from '@/components/features/FeatureGrid';
 import { UseCases } from '@/components/sections/UseCases';
+import { useTranslation } from 'react-i18next';
 
 export default function HomePage() {
+  const { i18n } = useTranslation();
+  const locale = (i18n.language || 'en') as 'en' | 'zh';
+
   return (
     <>
-      <Hero locale="en" />
-      <FeatureGrid locale="en" />
-      <UseCases locale="en" />
+      <Hero locale={locale} />
+      <FeatureGrid locale={locale} />
+      <UseCases locale={locale} />
     </>
   );
 }

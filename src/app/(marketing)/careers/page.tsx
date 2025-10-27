@@ -1,23 +1,39 @@
+'use client';
+
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { jobs } from '@/data/jobs';
 import { MapPin, Briefcase, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 
 export default function CareersPage() {
+  const { i18n } = useTranslation();
+  const locale = (i18n.language || 'en') as 'en' | 'zh';
+
+  const content = {
+    en: {
+      title: 'Join Our Team',
+      subtitle: 'Build the future of embodied intelligence',
+      applyNow: 'Apply Now',
+    },
+    zh: {
+      title: '加入我们的团队',
+      subtitle: '共建具身智能的未来',
+      applyNow: '立即申请',
+    },
+  };
+
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
-              <span className="block">Join Our Team</span>
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
-                加入我们的团队
-              </span>
+              {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-              Build the future of embodied intelligence / 共建具身智能的未来
+              {content[locale].subtitle}
             </p>
           </div>
         </Container>
@@ -34,31 +50,25 @@ export default function CareersPage() {
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                      {job.title.en}
+                      {job.title[locale]}
                     </h3>
-                    <p className="mt-1 text-xl text-gray-700 dark:text-gray-300">
-                      {job.title.zh}
-                    </p>
                     
                     <div className="mt-4 flex flex-wrap gap-3">
                       <span className="inline-flex items-center gap-1 rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-medium text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
                         <Briefcase size={14} />
-                        {job.department.en} / {job.department.zh}
+                        {job.department[locale]}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                         <MapPin size={14} />
-                        {job.location.en}
+                        {job.location[locale]}
                       </span>
                       <span className="rounded-full border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                        {job.type.en}
+                        {job.type[locale]}
                       </span>
                     </div>
 
                     <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
-                      {job.description.en}
-                    </p>
-                    <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
-                      {job.description.zh}
+                      {job.description[locale]}
                     </p>
                   </div>
 
@@ -66,7 +76,7 @@ export default function CareersPage() {
                     href="/contact"
                     className="group/link inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
                   >
-                    Apply Now
+                    {content[locale].applyNow}
                     <ArrowRight
                       size={18}
                       className="transition-transform group-hover/link:translate-x-1"
