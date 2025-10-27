@@ -11,22 +11,7 @@ interface UseCasesProps {
   locale?: 'en' | 'zh';
 }
 
-const content = {
-  en: {
-    title: 'Use Cases',
-    subtitle: 'Proven solutions across automotive manufacturing',
-    cta: 'View Solution',
-  },
-  zh: {
-    title: '应用案例',
-    subtitle: '汽车制造领域的成熟解决方案',
-    cta: '了解方案',
-  },
-};
-
 export function UseCases({ locale = 'en' }: UseCasesProps) {
-  const t = content[locale];
-
   return (
     <section className="relative overflow-hidden bg-white py-20 dark:bg-brand-black md:py-32">
       <Container>
@@ -38,7 +23,10 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
             transition={{ duration: 0.6 }}
             className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
           >
-            {t.title}
+            Use Cases
+            <span className="mt-1 block text-gray-600 dark:text-gray-400">
+              应用案例
+            </span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -47,7 +35,9 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-4 text-lg text-gray-600 dark:text-gray-400"
           >
-            {t.subtitle}
+            Proven solutions across automotive manufacturing
+            <br />
+            汽车制造领域的成熟解决方案
           </motion.p>
         </div>
 
@@ -111,17 +101,23 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
               {/* Content */}
               <div className="relative z-10">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white md:text-2xl">
-                  {useCase.title[locale]}
+                  {useCase.title.en}
                 </h3>
+                <p className="mt-1 text-lg font-semibold text-gray-700 dark:text-gray-300">
+                  {useCase.title.zh}
+                </p>
                 <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
-                  {useCase.description[locale]}
+                  {useCase.description.en}
+                </p>
+                <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
+                  {useCase.description.zh}
                 </p>
 
                 <Link
                   href={`/solutions#${useCase.anchor}`}
                   className="group/link mt-6 inline-flex items-center gap-2 text-brand-deep font-semibold transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep"
                 >
-                  {t.cta}
+                  View Solution
                   <ArrowRight
                     size={18}
                     className="transition-transform group-hover/link:translate-x-1"

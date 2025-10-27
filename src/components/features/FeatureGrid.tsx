@@ -9,20 +9,7 @@ interface FeatureGridProps {
   locale?: 'en' | 'zh';
 }
 
-const content = {
-  en: {
-    title: 'Core Capabilities',
-    subtitle: 'Advanced technology meets practical innovation',
-  },
-  zh: {
-    title: '核心能力',
-    subtitle: '先进技术与实用创新的完美结合',
-  },
-};
-
 export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
-  const t = content[locale];
-
   return (
     <section className="relative overflow-hidden bg-gray-50 py-20 dark:bg-brand-black/50 md:py-32">
       <Container>
@@ -34,7 +21,10 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
             transition={{ duration: 0.6 }}
             className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
           >
-            {t.title}
+            Core Capabilities
+            <span className="mt-1 block text-gray-600 dark:text-gray-400">
+              核心能力
+            </span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -43,7 +33,9 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-4 text-lg text-gray-600 dark:text-gray-400"
           >
-            {t.subtitle}
+            Advanced technology meets practical innovation
+            <br />
+            先进技术与实用创新的完美结合
           </motion.p>
         </div>
 
@@ -70,12 +62,18 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
 
                   {/* Title */}
                   <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">
-                    {feature.title[locale]}
+                    {feature.title.en}
                   </h3>
+                  <p className="mb-3 text-base font-semibold text-gray-700 dark:text-gray-300">
+                    {feature.title.zh}
+                  </p>
 
                   {/* Description */}
                   <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                    {feature.description[locale]}
+                    {feature.description.en}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                    {feature.description.zh}
                   </p>
 
                   {/* Accent line on hover */}
