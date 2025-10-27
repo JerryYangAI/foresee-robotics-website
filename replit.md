@@ -107,10 +107,15 @@ src/
 4. Add career application form
 
 ## Recent Changes
-- Oct 27, 2025: Language switching fully implemented
-  - Changed from bilingual simultaneous display to language switching
-  - Fixed ClientLayout to properly manage locale state
-  - Removed LocaleProvider component (caused render props error)
-  - Removed framer-motion animations from Hero (was blocking render)
-  - All marketing pages converted to client components with useTranslation hook
-  - Language preference persists in localStorage
+- Oct 27, 2025: Logo and language switching updates
+  - **Logo Update**: Replaced custom LogoMark component with actual company logo
+    - Added logo.png to public directory
+    - Updated Navbar and Footer components to use real logo image
+    - Logo displays correctly with Next.js Image component optimization
+  - Language switching fully implemented
+    - Changed from bilingual simultaneous display to language switching
+    - Fixed ClientLayout to properly manage locale state
+    - Removed LocaleProvider component (caused render props error)
+    - Removed framer-motion animations from Hero (was blocking render)
+    - All marketing pages converted to client components with useTranslation hook
+    - Language preference persists in localStorage

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { LogoMark } from '@/components/brand/LogoMark';
+import Image from 'next/image';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { Container } from '@/components/ui/Container';
 import { footerLinks } from '@/data/nav';
@@ -33,7 +33,13 @@ export function Footer({ locale = 'en' }: FooterProps) {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <LogoMark size={48} />
+              <Image 
+                src="/logo.png" 
+                alt="Foresee Logo" 
+                width={48} 
+                height={48}
+                className="h-12 w-auto"
+              />
               <Wordmark locale={locale} className="text-brand-silver" />
             </div>
             <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">

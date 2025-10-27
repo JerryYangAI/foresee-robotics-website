@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { LogoMark } from '@/components/brand/LogoMark';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Container } from '@/components/ui/Container';
@@ -26,7 +26,13 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <LogoMark size={32} />
+            <Image 
+              src="/logo.png" 
+              alt="Foresee Logo" 
+              width={32} 
+              height={32}
+              className="h-8 w-auto"
+            />
             <Wordmark locale={locale} />
           </Link>
 
