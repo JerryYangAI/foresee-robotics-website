@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s | Foresee Robotics',
     default: '知来具身智能 | Foresee Robotics',
   },
-  description: 'Foresee Robotics: From perception to awareness. Embodied intelligence that liberates people from dangerous, dull, and repetitive work.',
+  description: '知来具身智能：让AI从感知走向觉知，以具身智能解放危险、枯燥、重复的劳动。',
   keywords: ['robotics', 'embodied AI', 'artificial intelligence', 'automation', 'intelligent systems', '机器人', '具身智能', '人工智能'],
   authors: [{ name: 'Foresee Robotics' }],
   creator: 'Foresee Robotics',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'Foresee Robotics',
     title: '知来具身智能 | Foresee Robotics',
-    description: 'Foresee Robotics: From perception to awareness. Embodied intelligence that liberates people from dangerous, dull, and repetitive work.',
+    description: '知来具身智能：让AI从感知走向觉知，以具身智能解放危险、枯燥、重复的劳动。',
     images: [
       {
         url: '/og-image.png',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     site: '@foresee_robotics',
     creator: '@foresee_robotics',
     title: '知来具身智能 | Foresee Robotics',
-    description: 'Foresee Robotics: From perception to awareness. Embodied intelligence that liberates people from dangerous, dull, and repetitive work.',
+    description: '知来具身智能：让AI从感知走向觉知，以具身智能解放危险、枯燥、重复的劳动。',
     images: ['/og-image.png'],
   },
   robots: {
