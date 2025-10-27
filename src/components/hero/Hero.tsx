@@ -72,7 +72,13 @@ export function Hero({ locale = 'en' }: HeroProps) {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex items-center justify-center"
           >
-            <IntelligenceLine className="max-w-full" />
+            <IntelligenceLine
+              width={500}
+              height={400}
+              strokeWidth={3}
+              animate={true}
+              className="w-full max-w-lg"
+            />
           </motion.div>
         </div>
       </Container>

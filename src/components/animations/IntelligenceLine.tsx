@@ -5,62 +5,169 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface IntelligenceLineProps {
+  width?: number;
+  height?: number;
+  strokeWidth?: number;
+  color?: string;
+  animate?: boolean;
   className?: string;
-  animated?: boolean;
 }
 
-export function IntelligenceLine({ className, animated = true }: IntelligenceLineProps) {
+export function IntelligenceLine({
+  width = 400,
+  height = 200,
+  strokeWidth = 2,
+  color,
+  animate = true,
+  className,
+}: IntelligenceLineProps) {
+  const maskId = React.useId();
+  const startX = width * 0.1;
+  const startY = height * 0.9;
+  const endX = width * 0.9;
+  const endY = height * 0.1;
+
+  const strokeColor = color || 'var(--brand-amber)';
+
   return (
     <svg
-      viewBox="0 0 800 400"
-      className={cn('w-full', className)}
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      className={cn('overflow-visible', className)}
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Intelligence line animation representing AI evolution"
     >
+      <title>The Line of Intelligence</title>
+
       <defs>
-        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#002B5B" />
-          <stop offset="100%" stopColor="#FFA552" />
-        </linearGradient>
+        <mask id={maskId}>
+          <rect x="0" y="0" width={width} height={height} fill="white" />
+          <rect
+            x={endX - 8}
+            y={endY - 8}
+            width="16"
+            height="16"
+            fill="black"
+            transform={`rotate(45 ${endX} ${endY})`}
+          />
+        </mask>
       </defs>
-      
-      <motion.path
-        d="M 50 350 Q 200 300, 350 250 T 650 100"
-        stroke="url(#lineGradient)"
-        strokeWidth="3"
-        fill="none"
+
+      {/* Main line path */}
+      <motion.line
+        x1={startX}
+        y1={startY}
+        x2={endX}
+        y2={endY}
+        stroke={strokeColor}
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={animated ? { pathLength: 1, opacity: 1 } : {}}
-        transition={{ duration: 2, ease: 'easeInOut' }}
+        initial={animate ? { pathLength: 0, opacity: 0 } : {}}
+        animate={
+          animate
+            ? {
+                pathLength: 1,
+                opacity: [0, 1, 0.95, 1],
+              }
+            : {}
+        }
+        transition={{
+          pathLength: { duration: 1.5, ease: 'easeIn' },
+          opacity: { duration: 1.5, ease: 'easeIn' },
+        }}
       />
-      
-      <motion.g
-        initial={{ opacity: 0, scale: 0 }}
-        animate={animated ? { opacity: 1, scale: 1 } : {}}
-        transition={{ delay: 1.5, duration: 0.5 }}
-      >
-        <rect
-          x="630"
-          y="80"
-          width="40"
-          height="40"
-          transform="rotate(-45 650 100)"
-          stroke="#FFA552"
-          strokeWidth="2"
-          fill="none"
+
+      {/* Subtle pulsing glow effect */}
+      {animate && (
+        <motion.line
+          x1={startX}
+          y1={startY}
+          x2={endX}
+          y2={endY}
+          stroke={strokeColor}
+          strokeWidth={strokeWidth * 1.5}
+          strokeLinecap="round"
+          opacity={0.3}
+          initial={{ pathLength: 0 }}
+          animate={{
+            pathLength: 1,
+            opacity: [0, 0.3, 0.2, 0.3],
+          }}
+          transition={{
+            pathLength: { duration: 1.5, ease: 'easeIn' },
+            opacity: {
+              duration: 2,
+              repeat: Infinity,
+              repeatType: 'reverse',
+              ease: 'easeInOut',
+            },
+          }}
         />
-        <circle cx="650" cy="100" r="8" fill="#002B5B" />
-      </motion.g>
-      
+      )}
+
+      {/* Intelligence core node - circle with square mask */}
       <motion.g
-        initial={{ opacity: 0 }}
-        animate={animated ? { opacity: 0.3 } : {}}
-        transition={{ delay: 2, duration: 0.5 }}
+        initial={animate ? { opacity: 0, scale: 0 } : {}}
+        animate={
+          animate
+            ? {
+                opacity: 1,
+                scale: [0, 1.2, 1],
+              }
+            : {}
+        }
+        transition={{
+          delay: 1.2,
+          duration: 0.5,
+          ease: 'easeOut',
+        }}
       >
-        <circle cx="150" cy="325" r="4" fill="#BFC7CF" />
-        <circle cx="300" cy="270" r="4" fill="#BFC7CF" />
-        <circle cx="450" cy="200" r="4" fill="#BFC7CF" />
-        <circle cx="550" cy="150" r="4" fill="#BFC7CF" />
+        {/* Outer square */}
+        <rect
+          x={endX - 10}
+          y={endY - 10}
+          width="20"
+          height="20"
+          stroke={strokeColor}
+          strokeWidth={strokeWidth * 0.8}
+          fill="none"
+          transform={`rotate(45 ${endX} ${endY})`}
+        />
+
+        {/* Inner circle with mask */}
+        <circle
+          cx={endX}
+          cy={endY}
+          r="6"
+          fill={strokeColor}
+          mask={`url(#${maskId})`}
+        />
+
+        {/* Subtle pulse on the core */}
+        {animate && (
+          <motion.circle
+            cx={endX}
+            cy={endY}
+            r="6"
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={strokeWidth * 0.5}
+            initial={{ scale: 1, opacity: 0.5 }}
+            animate={{
+              scale: [1, 1.5, 1],
+              opacity: [0.5, 0, 0.5],
+            }}
+            transition={{
+              delay: 1.7,
+              duration: 2,
+              repeat: Infinity,
+              repeatType: 'loop',
+              ease: 'easeInOut',
+            }}
+          />
+        )}
       </motion.g>
     </svg>
   );
