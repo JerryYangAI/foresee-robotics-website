@@ -1,66 +1,65 @@
-export const features = {
-  en: [
-    {
-      title: 'Advanced AI',
-      description: 'Cutting-edge artificial intelligence powering intelligent decision-making.',
-      icon: 'Brain',
+import { LucideIcon, Cpu, ScanLine, ShieldCheck, TrendingUp } from 'lucide-react';
+
+export interface Feature {
+  id: string;
+  icon: LucideIcon;
+  title: {
+    en: string;
+    zh: string;
+  };
+  description: {
+    en: string;
+    zh: string;
+  };
+}
+
+export const features: Feature[] = [
+  {
+    id: 'embodied-control',
+    icon: Cpu,
+    title: {
+      en: 'Embodied Control',
+      zh: '具身智能控制',
     },
-    {
-      title: 'Embodied Intelligence',
-      description: 'Physical systems that think and act autonomously in the real world.',
-      icon: 'Bot',
+    description: {
+      en: 'Proprietary position-force control for complex industrial processes.',
+      zh: '位控+力控自研算法，适配复杂工艺。',
     },
-    {
-      title: 'Real-time Processing',
-      description: 'Lightning-fast computation for immediate responses and actions.',
-      icon: 'Zap',
+  },
+  {
+    id: 'neural-vision',
+    icon: ScanLine,
+    title: {
+      en: 'Neural Vision',
+      zh: '神经网络视觉',
     },
-    {
-      title: 'Adaptive Learning',
-      description: 'Systems that continuously improve through experience.',
-      icon: 'TrendingUp',
+    description: {
+      en: '"Fly-scan" seat inspection robot, first-in-world with latest neural models.',
+      zh: '汽车座椅视觉检测"飞拍机器人"，全球首台基于最新神经网络模型。',
     },
-    {
-      title: 'Scalable Solutions',
-      description: 'From single units to enterprise deployments.',
-      icon: 'Network',
+  },
+  {
+    id: 'industrial-reliability',
+    icon: ShieldCheck,
+    title: {
+      en: 'Industrial Reliability',
+      zh: '工业级可靠性',
     },
-    {
-      title: 'Secure & Reliable',
-      description: 'Enterprise-grade security and 99.9% uptime guarantee.',
-      icon: 'Shield',
+    description: {
+      en: 'Proven in top-tier production lines; backlog through 2026.',
+      zh: '已在头部产线稳定运行，订单排至2026年底。',
     },
-  ],
-  zh: [
-    {
-      title: '先进人工智能',
-      description: '前沿人工智能技术驱动智能决策。',
-      icon: 'Brain',
+  },
+  {
+    id: 'cost-throughput',
+    icon: TrendingUp,
+    title: {
+      en: 'Cost & Throughput',
+      zh: '降本增效',
     },
-    {
-      title: '具身智能',
-      description: '能够在真实世界中自主思考和行动的物理系统。',
-      icon: 'Bot',
+    description: {
+      en: 'Frees workers from hazardous, dull, and repetitive tasks.',
+      zh: '解放危险、繁重、重复劳动，提升良率与节拍。',
     },
-    {
-      title: '实时处理',
-      description: '闪电般的计算速度实现即时响应和行动。',
-      icon: 'Zap',
-    },
-    {
-      title: '自适应学习',
-      description: '通过经验不断改进的系统。',
-      icon: 'TrendingUp',
-    },
-    {
-      title: '可扩展解决方案',
-      description: '从单个单元到企业级部署。',
-      icon: 'Network',
-    },
-    {
-      title: '安全可靠',
-      description: '企业级安全保障和99.9%正常运行时间。',
-      icon: 'Shield',
-    },
-  ],
-};
+  },
+];

@@ -2,69 +2,96 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Card } from '@/components/ui/Card';
-import { Section } from '@/components/ui/Section';
 import { features } from '@/data/features';
-import * as Icons from 'lucide-react';
+import { Container } from '@/components/ui/Container';
 
 interface FeatureGridProps {
   locale?: 'en' | 'zh';
 }
 
+const content = {
+  en: {
+    title: 'Core Capabilities',
+    subtitle: 'Advanced technology meets practical innovation',
+  },
+  zh: {
+    title: '核心能力',
+    subtitle: '先进技术与实用创新的完美结合',
+  },
+};
+
 export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
-  const items = features[locale];
-
-  const content = {
-    en: {
-      title: 'Why Choose Foresee',
-      subtitle: 'Advanced technology meets practical innovation',
-    },
-    zh: {
-      title: '为什么选择知来',
-      subtitle: '先进技术与实用创新的完美结合',
-    },
-  };
-
   const t = content[locale];
 
   return (
-    <Section className="bg-white dark:bg-brand-black">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold text-brand-blue dark:text-brand-amber md:text-4xl">
-          {t.title}
-        </h2>
-        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-          {t.subtitle}
-        </p>
-      </div>
+    <section className="relative overflow-hidden bg-gray-50 py-20 dark:bg-brand-black/50 md:py-32">
+      <Container>
+        <div className="text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
+          >
+            {t.title}
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-4 text-lg text-gray-600 dark:text-gray-400"
+          >
+            {t.subtitle}
+          </motion.p>
+        </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((feature, index) => {
-          const IconComponent = Icons[feature.icon as keyof typeof Icons] as any;
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature, index) => {
+            const IconComponent = feature.icon;
 
-          return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card hover className="h-full">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-blue/10 text-brand-blue dark:bg-brand-amber/10 dark:text-brand-amber">
-                  <IconComponent className="h-6 w-6" />
+            return (
+              <motion.div
+                key={feature.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <div className="group relative h-full rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900">
+                  {/* Icon */}
+                  <div className="mb-4 inline-flex items-center justify-center rounded-xl bg-brand-deep/10 p-3 transition-colors group-hover:bg-brand-deep/20 dark:bg-brand-amber/10 dark:group-hover:bg-brand-amber/20">
+                    <IconComponent
+                      size={28}
+                      className="text-brand-deep dark:text-brand-amber"
+                    />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+                    {feature.title[locale]}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                    {feature.description[locale]}
+                  </p>
+
+                  {/* Accent line on hover */}
+                  <div className="absolute bottom-0 left-0 h-1 w-0 rounded-b-2xl bg-gradient-to-r from-brand-deep to-brand-amber transition-all duration-300 group-hover:w-full dark:from-brand-amber dark:to-brand-deep" />
                 </div>
-                <h3 className="mt-4 text-xl font-semibold text-gray-900 dark:text-white">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">
-                  {feature.description}
-                </p>
-              </Card>
-            </motion.div>
-          );
-        })}
+              </motion.div>
+            );
+          })}
+        </div>
+      </Container>
+
+      {/* Background decorative elements */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-brand-deep/5 blur-3xl dark:bg-brand-amber/5" />
+        <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-brand-amber/5 blur-3xl dark:bg-brand-deep/5" />
       </div>
-    </Section>
+    </section>
   );
 }
