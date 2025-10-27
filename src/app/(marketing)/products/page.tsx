@@ -1,75 +1,71 @@
 import React from 'react';
-import { Section } from '@/components/ui/Section';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { products } from '@/data/products';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ProductsPage() {
-  const products = [
-    {
-      name: 'Foresee Bot Pro',
-      category: 'Industrial Robot',
-      description: 'Advanced autonomous robot for manufacturing and warehouse environments.',
-      specs: ['Payload: 50kg', 'Runtime: 12h', 'AI Processing: Edge TPU'],
-    },
-    {
-      name: 'Foresee Vision',
-      category: 'Computer Vision System',
-      description: 'Real-time visual perception system with advanced object recognition.',
-      specs: ['4K Resolution', 'Real-time Processing', 'Multi-camera Support'],
-    },
-    {
-      name: 'Foresee Mind',
-      category: 'AI Platform',
-      description: 'Cloud-based AI platform for training and deploying embodied intelligence.',
-      specs: ['Cloud Training', 'Model Deployment', 'Analytics Dashboard'],
-    },
-  ];
-
   return (
     <>
-      <Section className="bg-gradient-to-b from-white to-gray-50 dark:from-brand-black dark:to-brand-black/50">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-brand-blue dark:text-brand-amber md:text-5xl">
-            Our Products
-          </h1>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Cutting-edge embodied AI products for the modern world
-          </p>
-        </div>
-      </Section>
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+        <Container>
+          <div className="text-center">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+              <span className="block">Our Products</span>
+              <span className="mt-2 block text-gray-600 dark:text-gray-400">
+                我们的产品
+              </span>
+            </h1>
+            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
+              Cutting-edge embodied AI products / 前沿的具身智能产品
+            </p>
+          </div>
+        </Container>
+      </section>
 
-      <Section>
-        <div className="grid gap-8 lg:grid-cols-3">
-          {products.map((product, index) => (
-            <Card key={index} hover className="flex flex-col">
-              <div className="aspect-video rounded-lg bg-gradient-to-br from-brand-blue to-brand-amber" />
-              <div className="mt-4 flex-1">
-                <p className="text-sm font-semibold text-brand-blue dark:text-brand-amber">
-                  {product.category}
-                </p>
-                <h3 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
-                  {product.name}
+      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-2">
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-8 shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-800 dark:from-gray-900 dark:to-gray-900/50"
+              >
+                <div className="mb-4 inline-block rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                  {product.category.en} / {product.category.zh}
+                </div>
+                
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  {product.name.en}
                 </h3>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">
-                  {product.description}
+                <p className="mt-1 text-xl text-gray-700 dark:text-gray-300">
+                  {product.name.zh}
                 </p>
-                <ul className="mt-4 space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                  {product.specs.map((spec, i) => (
-                    <li key={i}>• {spec}</li>
-                  ))}
-                </ul>
+                
+                <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+                  {product.description.en}
+                </p>
+                <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
+                  {product.description.zh}
+                </p>
+
+                <Link
+                  href="/contact"
+                  className="group/link mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep"
+                >
+                  Learn More / 了解更多
+                  <ArrowRight
+                    size={18}
+                    className="transition-transform group-hover/link:translate-x-1"
+                  />
+                </Link>
+
+                <div className="absolute bottom-0 left-0 h-1 w-0 rounded-b-2xl bg-gradient-to-r from-brand-deep to-brand-amber transition-all duration-300 group-hover:w-full dark:from-brand-amber dark:to-brand-deep" />
               </div>
-              <Link href="/contact" className="mt-6">
-                <Button variant="outline" className="w-full">
-                  Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-            </Card>
-          ))}
-        </div>
-      </Section>
+            ))}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }
