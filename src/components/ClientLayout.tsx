@@ -27,10 +27,6 @@ export function ClientLayout({ children }: { children: ReactNode }) {
     localStorage.setItem(LOCALE_STORAGE_KEY, newLocale);
   };
 
-  if (!mounted) {
-    return null;
-  }
-
   return (
     <>
       <Navbar locale={locale} onLocaleChange={handleLocaleChange} />
