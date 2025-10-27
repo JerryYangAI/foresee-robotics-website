@@ -1,0 +1,73 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- Deep Space Blue Background -->
+  <rect width="1200" height="630" fill="#002B5B"/>
+  
+  <!-- Grid Pattern (subtle) -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#003d7a" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+    
+    <!-- Gradient for the line -->
+    <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA552;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#FFA552;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Core mask -->
+    <mask id="coreMask">
+      <rect x="0" y="0" width="1200" height="630" fill="white"/>
+      <rect x="992" y="92" width="16" height="16" fill="black" transform="rotate(45 1000 100)"/>
+    </mask>
+  </defs>
+  
+  <!-- Background grid -->
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  
+  <!-- The Intelligence Line (from bottom-left to top-right) -->
+  <line 
+    x1="200" 
+    y1="530" 
+    x2="1000" 
+    y2="100" 
+    stroke="url(#lineGradient)" 
+    stroke-width="3" 
+    stroke-linecap="round"
+  />
+  
+  <!-- Intelligence Core (circle with square mask) -->
+  <circle cx="1000" cy="100" r="12" fill="#FFA552" opacity="0.3"/>
+  <circle cx="1000" cy="100" r="8" fill="#FFA552" mask="url(#coreMask)"/>
+  
+  <!-- Rotating square outline -->
+  <rect 
+    x="988" 
+    y="88" 
+    width="24" 
+    height="24" 
+    fill="none" 
+    stroke="#FFA552" 
+    stroke-width="2" 
+    transform="rotate(45 1000 100)"
+    opacity="0.6"
+  />
+  
+  <!-- Brand Text -->
+  <text x="200" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="#FFA552">
+    Foresee Robotics
+  </text>
+  
+  <text x="200" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="600" fill="#BFC7CF">
+    知来具身智能
+  </text>
+  
+  <!-- Tagline -->
+  <text x="200" y="460" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#BFC7CF" opacity="0.9">
+    From perception to awareness
+  </text>
+  
+  <!-- Decorative elements -->
+  <circle cx="200" cy="100" r="4" fill="#FFA552" opacity="0.5"/>
+  <circle cx="250" cy="120" r="3" fill="#FFA552" opacity="0.4"/>
+  <circle cx="220" cy="140" r="2" fill="#FFA552" opacity="0.3"/>
+</svg>
