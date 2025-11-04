@@ -28,12 +28,11 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
           <Link href="/" className="flex items-center gap-3">
             <Image 
               src="/logo.png" 
-              alt="Foresee Logo" 
-              width={32} 
-              height={32}
-              className="h-8 w-auto"
+              alt="知来具身 Foresee Robotics Logo" 
+              width={180} 
+              height={60}
+              className="h-10 w-auto dark:invert-0 invert"
             />
-            <Wordmark locale={locale} />
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">

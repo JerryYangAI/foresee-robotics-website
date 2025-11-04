@@ -35,12 +35,11 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <div className="flex items-center gap-3">
               <Image 
                 src="/logo.png" 
-                alt="Foresee Logo" 
-                width={48} 
-                height={48}
+                alt="知来具身 Foresee Robotics Logo" 
+                width={180} 
+                height={60}
                 className="h-12 w-auto"
               />
-              <Wordmark locale={locale} className="text-white" />
             </div>
             <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">
               {mission}
