@@ -12,13 +12,13 @@ interface HeroProps {
 
 const content = {
   en: {
-    title: 'Foresee the Future, Act with Intelligence',
+    title: 'Aid the world with AI',
     subtitle: 'Let intelligence move from abstract algorithms to the real world.',
     cta1: 'Explore Solutions',
     cta2: 'Contact Us',
   },
   zh: {
-    title: '预见未来，智行当下',
+    title: '让世间充满AI',
     subtitle: '让智能从抽象算法走向真实世界，让机器理解世界、参与世界。',
     cta1: '了解解决方案',
     cta2: '联系我们',

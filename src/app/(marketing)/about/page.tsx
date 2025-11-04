@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Container } from '@/components/ui/Container';
-import { IntelligenceLine } from '@/components/animations/IntelligenceLine';
 import { Building2, Users, Target, Award } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,8 +11,7 @@ export default function AboutPage() {
 
   const content = {
     en: {
-      title: 'About Foresee',
-      subtitle: 'Leading the revolution in embodied intelligence',
+      futureVision: 'As intelligence moves from "the brain on the screen" to "the body that perceives and acts," the world will be reorganized. With a closed-loop architecture of perception-decision-execution, we integrate Transformers with real-time control, enabling robots to safely collaborate, autonomously learn, and continuously evolve in factories, hospitals, logistics, and homes. They don\'t just replace physical labor—they amplify human creativity, serving as reliable colleagues, gentle assistants, and precise tools, reshaping production methods and service experiences. Making every interaction with the physical world more efficient, more sustainable, and more humane.',
       mission: {
         title: 'Our Mission',
         content: "At Foresee Embodied Intelligence, we are pioneering the future of AI by creating intelligent systems that don't just think, but act in the physical world. Our embodied AI solutions bridge the gap between digital intelligence and physical capability.",
@@ -25,8 +23,7 @@ export default function AboutPage() {
       valuesTitle: 'Our Values',
     },
     zh: {
-      title: '关于前瞻',
-      subtitle: '引领具身智能革命',
+      futureVision: '当智能从"屏幕里的大脑"走向"会感知、会行动的身体"，世界将被重新组织。我们以感知—决策—执行的闭环架构，将Transformer与实时控制融合，让机器人在工厂、医院、物流与家庭中安全协作、自主学习、持续进化。它们不只替代体力，更放大人的创造力，像可靠同事、温和助手与精准工具，重塑生产方式与服务体验。让每一次触达物理世界的动作，都更高效、更可持续、更有人性。',
       mission: {
         title: '我们的使命',
         content: '在前瞻具身智能，我们正在开创AI的未来，创造不仅能思考、更能在物理世界中行动的智能系统。我们的具身AI解决方案连接了数字智能与物理能力之间的鸿沟。',
@@ -78,16 +75,10 @@ export default function AboutPage() {
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
         <Container>
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
-              {content[locale].title}
-            </h1>
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-              {content[locale].subtitle}
+          <div className="mx-auto max-w-4xl">
+            <p className="text-xl leading-relaxed text-gray-700 dark:text-gray-300 md:text-2xl md:leading-relaxed">
+              {content[locale].futureVision}
             </p>
-          </div>
-          <div className="mx-auto mt-16 max-w-3xl">
-            <IntelligenceLine />
           </div>
         </Container>
       </section>
