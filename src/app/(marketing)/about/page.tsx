@@ -20,7 +20,7 @@ export default function AboutPage() {
       },
       vision: {
         title: 'Our Vision',
-        content: 'We envision a future where intelligent machines work seamlessly alongside humans, enhancing productivity, safety, and quality of life across all industries.',
+        content: 'Aid the world with AI',
       },
       valuesTitle: 'Our Values',
     },
@@ -33,7 +33,7 @@ export default function AboutPage() {
       },
       vision: {
         title: '我们的愿景',
-        content: '我们设想一个未来，智能机器与人类无缝协作，提升各行业的生产力、安全性和生活质量。',
+        content: '让世间充满AI',
       },
       valuesTitle: '我们的价值观',
     },

@@ -14,7 +14,7 @@ export const navItems = {
     { href: '/solutions', label: '解决方案' },
     { href: '/products', label: '产品' },
     { href: '/blog', label: '博客' },
-    { href: '/careers', label: '招聘' },
+    { href: '/careers', label: '加入我们' },
     { href: '/contact', label: '联系我们' },
   ],
 };
@@ -55,7 +55,7 @@ export const footerLinks = {
       title: '公司',
       links: [
         { href: '/about', label: '关于我们' },
-        { href: '/careers', label: '招聘' },
+        { href: '/careers', label: '加入我们' },
         { href: '/contact', label: '联系我们' },
       ],
     },
