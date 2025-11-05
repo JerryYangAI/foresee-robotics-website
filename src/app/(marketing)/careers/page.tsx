@@ -3,7 +3,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { jobs } from '@/data/jobs';
-import { MapPin, Briefcase, ArrowRight } from 'lucide-react';
+import { MapPin, Briefcase, ArrowRight, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 
@@ -16,11 +16,13 @@ export default function CareersPage() {
       title: 'Join Our Team',
       subtitle: 'Build the future of embodied intelligence',
       applyNow: 'Apply Now',
+      recruitmentEmail: 'Recruitment Email',
     },
     zh: {
       title: '加入我们的团队',
       subtitle: '共建具身智能的未来',
       applyNow: '立即申请',
+      recruitmentEmail: '招聘邮箱',
     },
   };
 
@@ -35,6 +37,22 @@ export default function CareersPage() {
             <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
               {content[locale].subtitle}
             </p>
+            <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-6 py-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-deep/10 text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                <Mail className="h-5 w-5" />
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                  {content[locale].recruitmentEmail}
+                </p>
+                <a 
+                  href="mailto:liuhuan@magic-fox.com"
+                  className="text-base font-semibold text-brand-deep transition-colors hover:text-brand-blue dark:text-brand-amber dark:hover:text-brand-amber/80"
+                >
+                  liuhuan@magic-fox.com
+                </a>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
