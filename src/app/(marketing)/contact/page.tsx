@@ -19,7 +19,7 @@ export default function ContactPage() {
       email: 'Email',
       phone: 'Phone',
       office: 'Office',
-      location: 'Shanghai, China',
+      location: 'Suzhou, China',
     },
     zh: {
       title: '联系我们',
@@ -29,7 +29,7 @@ export default function ContactPage() {
       email: '电子邮箱',
       phone: '电话',
       office: '办公地点',
-      location: '中国上海',
+      location: '中国苏州',
     },
   };
 
@@ -71,9 +71,11 @@ export default function ContactPage() {
                     <h3 className="font-semibold text-gray-900 dark:text-white">
                       {content[locale].email}
                     </h3>
-                    <p className="mt-1 text-gray-600 dark:text-gray-400">
-                      contact@foresee-ai.com
-                    </p>
+                    <div className="mt-1 space-y-1 text-gray-600 dark:text-gray-400">
+                      <p>xiongxiao@magic-fox.com</p>
+                      <p>jianglang@magic-fox.com</p>
+                      <p>xujiayi@magic-fox.com</p>
+                    </div>
                   </div>
                 </div>
 
@@ -86,7 +88,7 @@ export default function ContactPage() {
                       {content[locale].phone}
                     </h3>
                     <p className="mt-1 text-gray-600 dark:text-gray-400">
-                      +86 21 1234 5678
+                      185 2345 8776 {locale === 'zh' ? '熊先生' : 'Mr. Xiong'}
                     </p>
                   </div>
                 </div>
