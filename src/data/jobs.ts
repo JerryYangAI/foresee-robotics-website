@@ -34,8 +34,8 @@ export const jobs: Job[] = [
       zh: '工程部',
     },
     location: {
-      en: 'Shanghai, China',
-      zh: '中国上海',
+      en: 'Suzhou/Hangzhou, China',
+      zh: '中国苏州/中国杭州',
     },
     type: {
       en: 'Full-time',
@@ -57,8 +57,8 @@ export const jobs: Job[] = [
       zh: 'AI研究部',
     },
     location: {
-      en: 'Shanghai, China',
-      zh: '中国上海',
+      en: 'Suzhou/Hangzhou, China',
+      zh: '中国苏州/中国杭州',
     },
     type: {
       en: 'Full-time',
@@ -80,8 +80,8 @@ export const jobs: Job[] = [
       zh: '工程部',
     },
     location: {
-      en: 'Shanghai, China',
-      zh: '中国上海',
+      en: 'Suzhou/Hangzhou, China',
+      zh: '中国苏州/中国杭州',
     },
     type: {
       en: 'Full-time',
@@ -103,8 +103,8 @@ export const jobs: Job[] = [
       zh: '产品部',
     },
     location: {
-      en: 'Shanghai, China',
-      zh: '中国上海',
+      en: 'Suzhou/Hangzhou, China',
+      zh: '中国苏州/中国杭州',
     },
     type: {
       en: 'Full-time',
