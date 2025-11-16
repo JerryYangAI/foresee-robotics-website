@@ -11,9 +11,9 @@ export default function AboutPage() {
 
   const content = {
     en: {
-      pageTitle: 'Our Mission and Vision',
+      pageTitle: 'About Us',
       mission: {
-        title: 'Our Mission',
+        title: 'About Us',
         content: 'Foresee Embodied Intelligence was founded in 2021 as an AI technology company focusing on algorithmic research and applications in robot "vision", "position control", "force control" and "intelligent end-effectors". We design and deliver various intelligent agents, such as fly-scan inspection robots, welding robots, grinding robots, assembly robots, and wrapping robots, helping people break free from tedious, heavy, and even dangerous work environments, and driving social progress.',
       },
       vision: {
@@ -23,9 +23,9 @@ export default function AboutPage() {
       valuesTitle: 'Our Values',
     },
     zh: {
-      pageTitle: '我们的使命和愿景',
+      pageTitle: '关于我们',
       mission: {
-        title: '我们的使命',
+        title: '关于我们',
         content: '知来具身成立于2021年，是一家AI科创企业，聚焦于机器人"视觉"、"位控"、"力控"和"智能末端"的算法研究与应用。设计并交付各种智能体，比如飞拍检测机器人、焊缝机器人、打磨机器人、装配机器人、包覆机器人，帮助人们从枯燥、繁重，甚至危险的工作环境中解脱出来，并推动社会进步。',
       },
       vision: {

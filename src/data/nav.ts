@@ -1,19 +1,17 @@
 export const navItems = {
   en: [
     { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/solutions', label: 'Solutions' },
     { href: '/products', label: 'Products' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/solutions', label: 'Solutions' },
+    { href: '/about', label: 'About' },
     { href: '/careers', label: 'Careers' },
     { href: '/contact', label: 'Contact' },
   ],
   zh: [
     { href: '/', label: '首页' },
-    { href: '/about', label: '关于我们' },
-    { href: '/solutions', label: '解决方案' },
     { href: '/products', label: '产品' },
-    { href: '/blog', label: '博客' },
+    { href: '/solutions', label: '行业应用' },
+    { href: '/about', label: '关于我们' },
     { href: '/careers', label: '加入我们' },
     { href: '/contact', label: '联系我们' },
   ],
@@ -63,7 +61,7 @@ export const footerLinks = {
       title: '产品',
       links: [
         { href: '/products', label: '所有产品' },
-        { href: '/solutions', label: '解决方案' },
+        { href: '/solutions', label: '行业应用' },
       ],
     },
     resources: {
