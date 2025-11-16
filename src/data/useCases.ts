@@ -16,8 +16,8 @@ export const useCases: UseCase[] = [
   {
     id: 'fly-scan-inspection',
     title: {
-      en: 'Fly-Scan Robot (Automotive Seat Vision Inspection Robot)',
-      zh: '飞拍机器人（汽车座椅视觉检测机器人）',
+      en: 'Fly-Scan Robot',
+      zh: '飞拍机器人',
     },
     description: {
       en: 'World-first neural vision system for high-speed seat quality inspection. Detects defects in real-time while the production line is in motion, achieving unprecedented accuracy and throughput.',
@@ -29,8 +29,8 @@ export const useCases: UseCase[] = [
   {
     id: 'ironing-robot',
     title: {
-      en: 'Ironing Process Robot (Position-Force Control)',
-      zh: '熨烫工艺机器人（位控+力控）',
+      en: 'Ironing Robot',
+      zh: '熨烫机器人',
     },
     description: {
       en: 'Proprietary position-force hybrid control enables precise fabric handling for automotive interior finishing. Adapts to material variations while maintaining consistent quality across complex geometries.',
@@ -42,8 +42,8 @@ export const useCases: UseCase[] = [
   {
     id: 'grinding-robot',
     title: {
-      en: 'Brake Disc Grinding Robot (Algorithm-Process Fusion)',
-      zh: '制动盘打磨机器人（算法+工艺融合）',
+      en: 'Grinding Robot',
+      zh: '打磨机器人',
     },
     description: {
       en: 'Deep integration of grinding algorithms with industrial processes delivers superior surface finish and dimensional accuracy. Real-time force feedback ensures optimal material removal across varying disc conditions.',
@@ -55,12 +55,12 @@ export const useCases: UseCase[] = [
   {
     id: 'door-panel-inspection',
     title: {
-      en: 'Door Panel Inspection Robot (Vision AI)',
-      zh: '门板检测机器人（视觉AI）',
+      en: 'Interior & Exterior Inspection Robot',
+      zh: '内外饰检测机器人',
     },
     description: {
-      en: 'Advanced AI vision system for comprehensive door panel quality inspection. Detects surface defects, dimensional variations, and assembly issues with exceptional accuracy and speed.',
-      zh: '先进的AI视觉系统，用于全面的门板质量检测。以卓越的精度和速度检测表面缺陷、尺寸偏差和装配问题。',
+      en: 'Advanced AI vision system for comprehensive automotive interior and exterior component inspection. Detects surface defects, dimensional variations, and assembly issues with exceptional accuracy and speed.',
+      zh: '先进的AI视觉系统，用于全面的汽车内外饰部件质量检测。以卓越的精度和速度检测表面缺陷、尺寸偏差和装配问题。',
     },
     anchor: 'door-panel',
     image: '/door-panel-robot.png',
@@ -68,12 +68,12 @@ export const useCases: UseCase[] = [
   {
     id: 'brake-disc-inspection',
     title: {
-      en: 'Brake Disc Inspection Robot (Precision Detection)',
-      zh: '制动盘检测机器人（精密检测）',
+      en: 'Mechanical Structure Inspection Robot',
+      zh: '机械结构检测机器人',
     },
     description: {
-      en: 'High-precision inspection system for brake disc quality control. Combines advanced sensors and AI algorithms to ensure safety-critical components meet stringent quality standards.',
-      zh: '制动盘质量控制的高精度检测系统。结合先进传感器和AI算法，确保安全关键部件符合严格的质量标准。',
+      en: 'High-precision inspection system for automotive mechanical structures and components. Combines advanced sensors and AI algorithms to ensure safety-critical parts meet stringent quality standards.',
+      zh: '汽车机械结构和零部件的高精度检测系统。结合先进传感器和AI算法，确保安全关键部件符合严格的质量标准。',
     },
     anchor: 'brake-disc',
     image: '/brake-disc-robot.png',
@@ -81,8 +81,8 @@ export const useCases: UseCase[] = [
   {
     id: 'smart-automation',
     title: {
-      en: 'Intelligent Assembly, Inspection & Handling',
-      zh: '智能装配/质检/搬运',
+      en: 'Intelligent Assembly Robot',
+      zh: '智能装配机器人',
     },
     description: {
       en: 'Scalable embodied AI solutions for diverse manufacturing needs. From precision assembly to quality control and material handling, our systems adapt to your specific production requirements.',
