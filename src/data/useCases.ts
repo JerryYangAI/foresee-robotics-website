@@ -37,6 +37,7 @@ export const useCases: UseCase[] = [
       zh: '自研位控+力控混合算法，实现汽车内饰精密熨烫工艺。自适应材料变化，在复杂几何形状上保持一致的质量。',
     },
     anchor: 'ironing',
+    image: '/ironing-robot.png',
   },
   {
     id: 'grinding-robot',
@@ -49,6 +50,7 @@ export const useCases: UseCase[] = [
       zh: '打磨算法与工业工艺深度融合，实现卓越的表面光洁度和尺寸精度。实时力反馈确保在不同盘片条件下的最优材料去除。',
     },
     anchor: 'grinding',
+    image: '/grinding-robot.png',
   },
   {
     id: 'door-panel-inspection',
@@ -61,6 +63,7 @@ export const useCases: UseCase[] = [
       zh: '先进的AI视觉系统，用于全面的门板质量检测。以卓越的精度和速度检测表面缺陷、尺寸偏差和装配问题。',
     },
     anchor: 'door-panel',
+    image: '/door-panel-robot.png',
   },
   {
     id: 'brake-disc-inspection',
@@ -73,6 +76,7 @@ export const useCases: UseCase[] = [
       zh: '制动盘质量控制的高精度检测系统。结合先进传感器和AI算法，确保安全关键部件符合严格的质量标准。',
     },
     anchor: 'brake-disc',
+    image: '/brake-disc-robot.png',
   },
   {
     id: 'smart-automation',
@@ -85,5 +89,6 @@ export const useCases: UseCase[] = [
       zh: '可扩展的具身智能解决方案，满足多样化制造需求。从精密装配到质量控制和物料搬运，我们的系统适应您的特定生产要求。',
     },
     anchor: 'automation',
+    image: '/smart-automation.jpg',
   },
 ];
