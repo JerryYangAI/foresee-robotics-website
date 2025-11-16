@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Container } from '@/components/ui/Container';
-import { Building2, Users, Target, Award } from 'lucide-react';
+import { Heart, Shield, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export default function AboutPage() {
@@ -38,35 +38,27 @@ export default function AboutPage() {
 
   const values = [
     {
-      icon: Target,
-      title: { en: 'Innovation', zh: '创新' },
+      icon: Heart,
+      title: { en: 'Kindness', zh: '向善' },
       description: {
-        en: 'Breaking traditional thinking and continuous innovation',
-        zh: '突破传统思维,不断创新',
+        en: 'Care for life, empower effectiveness, share growth',
+        zh: '关爱生命 赋能成效 共享成长',
       },
     },
     {
-      icon: Users,
-      title: { en: 'Collaboration', zh: '协作' },
+      icon: Shield,
+      title: { en: 'Sincerity', zh: '真诚' },
       description: {
-        en: 'Working closely with industry partners',
-        zh: '与行业伙伴紧密合作',
+        en: 'Sincerity first, trust foundation, unity forward',
+        zh: '真诚为本 信任为基 团结致远',
       },
     },
     {
-      icon: Award,
-      title: { en: 'Excellence', zh: '卓越' },
+      icon: Zap,
+      title: { en: 'Courage', zh: '勇气' },
       description: {
-        en: 'Providing world-class services',
-        zh: '提供世界级的服务',
-      },
-    },
-    {
-      icon: Building2,
-      title: { en: 'Impact', zh: '影响' },
-      description: {
-        en: 'Transforming manufacturing industries',
-        zh: '改变制造业',
+        en: 'Reject mediocrity, dare to innovate, brave to take responsibility',
+        zh: '拒绝平庸 敢于创新 勇于担当',
       },
     },
   ];
@@ -117,7 +109,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {values.map((value, index) => {
               const Icon = value.icon;
               return (
