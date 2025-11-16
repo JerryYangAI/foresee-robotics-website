@@ -41,8 +41,8 @@ export default function AboutPage() {
       icon: Target,
       title: { en: 'Innovation', zh: '创新' },
       description: {
-        en: 'Pushing the boundaries of embodied AI technology',
-        zh: '突破具身智能技术的边界',
+        en: 'Breaking traditional thinking and continuous innovation',
+        zh: '突破传统思维,不断创新',
       },
     },
     {
@@ -57,8 +57,8 @@ export default function AboutPage() {
       icon: Award,
       title: { en: 'Excellence', zh: '卓越' },
       description: {
-        en: 'Delivering world-class solutions',
-        zh: '提供世界级的解决方案',
+        en: 'Providing world-class services',
+        zh: '提供世界级的服务',
       },
     },
     {
