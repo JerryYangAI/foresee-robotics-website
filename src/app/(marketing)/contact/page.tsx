@@ -19,7 +19,7 @@ export default function ContactPage() {
       email: 'Email',
       phone: 'Phone',
       office: 'Office',
-      location: 'Suzhou, China',
+      locations: ['Suzhou, China', 'Hangzhou, China'],
     },
     zh: {
       title: '联系我们',
@@ -29,7 +29,7 @@ export default function ContactPage() {
       email: '电子邮箱',
       phone: '电话',
       office: '办公地点',
-      location: '中国苏州',
+      locations: ['中国苏州', '中国杭州'],
     },
   };
 
@@ -72,9 +72,9 @@ export default function ContactPage() {
                       {content[locale].email}
                     </h3>
                     <div className="mt-1 space-y-1 text-gray-600 dark:text-gray-400">
-                      <p>xiongxiao@magic-fox.com</p>
-                      <p>jianglang@magic-fox.com</p>
-                      <p>xujiayi@magic-fox.com</p>
+                      <p>xiongxiao@foreseerobotics.com</p>
+                      <p>jianglang@foreseerobotics.com</p>
+                      <p>xujiayi@foreseerobotics.com</p>
                     </div>
                   </div>
                 </div>
@@ -101,9 +101,11 @@ export default function ContactPage() {
                     <h3 className="font-semibold text-gray-900 dark:text-white">
                       {content[locale].office}
                     </h3>
-                    <p className="mt-1 text-gray-600 dark:text-gray-400">
-                      {content[locale].location}
-                    </p>
+                    <div className="mt-1 space-y-1 text-gray-600 dark:text-gray-400">
+                      {content[locale].locations.map((location, index) => (
+                        <p key={index}>{location}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

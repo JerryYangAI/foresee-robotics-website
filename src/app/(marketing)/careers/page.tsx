@@ -46,10 +46,10 @@ export default function CareersPage() {
                   {content[locale].recruitmentEmail}
                 </p>
                 <a 
-                  href="mailto:liuhuan@magic-fox.com"
+                  href="mailto:liuhuan@foreseerobotics.com"
                   className="text-base font-semibold text-brand-deep transition-colors hover:text-brand-blue dark:text-brand-amber dark:hover:text-brand-amber/80"
                 >
-                  liuhuan@magic-fox.com
+                  liuhuan@foreseerobotics.com
                 </a>
               </div>
             </div>
