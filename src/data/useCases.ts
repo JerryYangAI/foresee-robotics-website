@@ -9,20 +9,22 @@ export interface UseCase {
     zh: string;
   };
   anchor: string;
+  image?: string;
 }
 
 export const useCases: UseCase[] = [
   {
     id: 'fly-scan-inspection',
     title: {
-      en: 'Automotive Seat Vision Inspection (Fly-Scan Robot)',
-      zh: '汽车座椅视觉检测（飞拍机器人）',
+      en: 'Fly-Scan Robot (Automotive Seat Vision Inspection Robot)',
+      zh: '飞拍机器人（汽车座椅视觉检测机器人）',
     },
     description: {
       en: 'World-first neural vision system for high-speed seat quality inspection. Detects defects in real-time while the production line is in motion, achieving unprecedented accuracy and throughput.',
       zh: '全球首创神经视觉系统，实现高速座椅质量检测。在生产线运动过程中实时检测缺陷，达到前所未有的精度和产能。',
     },
     anchor: 'fly-scan',
+    image: '/fly-scan-robot.png',
   },
   {
     id: 'ironing-robot',
@@ -47,6 +49,30 @@ export const useCases: UseCase[] = [
       zh: '打磨算法与工业工艺深度融合，实现卓越的表面光洁度和尺寸精度。实时力反馈确保在不同盘片条件下的最优材料去除。',
     },
     anchor: 'grinding',
+  },
+  {
+    id: 'door-panel-inspection',
+    title: {
+      en: 'Door Panel Inspection Robot (Vision AI)',
+      zh: '门板检测机器人（视觉AI）',
+    },
+    description: {
+      en: 'Advanced AI vision system for comprehensive door panel quality inspection. Detects surface defects, dimensional variations, and assembly issues with exceptional accuracy and speed.',
+      zh: '先进的AI视觉系统，用于全面的门板质量检测。以卓越的精度和速度检测表面缺陷、尺寸偏差和装配问题。',
+    },
+    anchor: 'door-panel',
+  },
+  {
+    id: 'brake-disc-inspection',
+    title: {
+      en: 'Brake Disc Inspection Robot (Precision Detection)',
+      zh: '制动盘检测机器人（精密检测）',
+    },
+    description: {
+      en: 'High-precision inspection system for brake disc quality control. Combines advanced sensors and AI algorithms to ensure safety-critical components meet stringent quality standards.',
+      zh: '制动盘质量控制的高精度检测系统。结合先进传感器和AI算法，确保安全关键部件符合严格的质量标准。',
+    },
+    anchor: 'brake-disc',
   },
   {
     id: 'smart-automation',

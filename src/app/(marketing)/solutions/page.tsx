@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { useCases } from '@/data/useCases';
 import { Eye, Hand, Cog, Zap } from 'lucide-react';
@@ -67,9 +68,21 @@ export default function SolutionsPage() {
 
                   <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
                     <div className="aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-brand-deep/10 to-brand-amber/10 dark:border-gray-800">
-                      <div className="flex h-full items-center justify-center">
-                        <Icon className="h-32 w-32 text-brand-deep/20 dark:text-brand-amber/20" />
-                      </div>
+                      {useCase.image ? (
+                        <div className="relative h-full w-full">
+                          <Image
+                            src={useCase.image}
+                            alt={useCase.title[locale]}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex h-full items-center justify-center">
+                          <Icon className="h-32 w-32 text-brand-deep/20 dark:text-brand-amber/20" />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
