@@ -1,26 +1,24 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { products } from '@/data/products';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export default function ProductsPage() {
   const { i18n } = useTranslation();
-  const locale = (i18n.language || 'en') as 'en' | 'zh';
+  const locale = (i18n.language?.startsWith('zh') ? 'zh' : 'en') as 'en' | 'zh';
 
   const content = {
     en: {
       title: 'Our Products',
-      subtitle: 'Cutting-edge embodied AI products',
-      learnMore: 'Learn More',
+      subtitle: 'Advanced robotic solutions for automotive manufacturing',
     },
     zh: {
       title: '我们的产品',
-      subtitle: '前沿的具身智能产品',
-      learnMore: '了解更多',
+      subtitle: '面向汽车制造的先进机器人解决方案',
     },
   };
 
@@ -41,38 +39,55 @@ export default function ProductsPage() {
 
       <section className="bg-white py-20 dark:bg-brand-black md:py-32">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2">
-            {products.map((product) => (
-              <div
-                key={product.id}
-                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-8 shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-800 dark:from-gray-900 dark:to-gray-900/50"
-              >
-                <div className="mb-4 inline-block rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
-                  {product.category[locale]}
-                </div>
-                
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {product.name[locale]}
-                </h3>
-                
-                <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
-                  {product.description[locale]}
-                </p>
+          <div className="space-y-24">
+            {products.map((product, index) => {
+              const isEven = index % 2 === 0;
 
-                <Link
-                  href="/contact"
-                  className="group/link mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep"
+              return (
+                <div
+                  key={product.id}
+                  className={`grid gap-12 lg:grid-cols-2 ${
+                    isEven ? '' : 'lg:grid-flow-dense'
+                  }`}
                 >
-                  {content[locale].learnMore}
-                  <ArrowRight
-                    size={18}
-                    className="transition-transform group-hover/link:translate-x-1"
-                  />
-                </Link>
+                  <div className={`flex flex-col justify-center ${isEven ? '' : 'lg:col-start-2'}`}>
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                      {product.name[locale]}
+                    </h2>
 
-                <div className="absolute bottom-0 left-0 h-1 w-0 rounded-b-2xl bg-gradient-to-r from-brand-deep to-brand-amber transition-all duration-300 group-hover:w-full dark:from-brand-amber dark:to-brand-deep" />
-              </div>
-            ))}
+                    <div className="mt-8 space-y-4">
+                      {product.features.map((feature, featureIndex) => (
+                        <div
+                          key={featureIndex}
+                          className="flex items-start gap-3"
+                        >
+                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-deep/10 dark:bg-brand-amber/10">
+                            <Check className="h-3 w-3 text-brand-deep dark:text-brand-amber" />
+                          </div>
+                          <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                            {feature.text[locale]}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
+                    <div className="aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-brand-deep/5 to-brand-amber/5 shadow-xl dark:border-gray-800">
+                      <div className="relative h-full w-full">
+                        <Image
+                          src={product.image}
+                          alt={product.name[locale]}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Container>
       </section>
