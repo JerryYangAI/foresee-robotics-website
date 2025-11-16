@@ -66,8 +66,8 @@ export function Hero({ locale = 'en' }: HeroProps) {
             <div className="relative aspect-square w-full max-w-2xl mx-auto">
               <div className="relative h-full w-full rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/robot-hero.png"
-                  alt="Humanoid Robot - Foresee Embodied Intelligence"
+                  src="/fly-scan-robot.png"
+                  alt="Fly-Scan Robot - Foresee Embodied Intelligence"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
                   className="object-cover"
