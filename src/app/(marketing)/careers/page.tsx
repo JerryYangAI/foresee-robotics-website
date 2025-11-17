@@ -17,12 +17,18 @@ export default function CareersPage() {
       subtitle: 'Build the future of embodied intelligence',
       applyNow: 'Apply Now',
       recruitmentEmail: 'Recruitment Email',
+      responsibilities: 'Responsibilities',
+      requirements: 'Requirements',
+      otherRequirements: 'Other Requirements',
     },
     zh: {
       title: '加入我们的团队',
       subtitle: '共建具身智能的未来',
       applyNow: '立即申请',
       recruitmentEmail: '招聘邮箱',
+      responsibilities: '工作内容',
+      requirements: '任职要求',
+      otherRequirements: '其他要求',
     },
   };
 
@@ -88,6 +94,54 @@ export default function CareersPage() {
                     <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
                       {job.description[locale]}
                     </p>
+
+                    {job.responsibilities && (
+                      <div className="mt-6">
+                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                          {content[locale].responsibilities}
+                        </h4>
+                        <ul className="mt-3 space-y-2">
+                          {job.responsibilities[locale].map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
+                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {job.requirements && (
+                      <div className="mt-6">
+                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                          {content[locale].requirements}
+                        </h4>
+                        <ul className="mt-3 space-y-2">
+                          {job.requirements[locale].map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
+                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {job.otherRequirements && (
+                      <div className="mt-6">
+                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                          {content[locale].otherRequirements}
+                        </h4>
+                        <ul className="mt-3 space-y-2">
+                          {job.otherRequirements[locale].map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
+                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
                   <Link

@@ -42,7 +42,7 @@ export const products: Product[] = [
         },
       },
     ],
-    image: '/fly-scan-product.png',
+    image: '/fly-scan-product-new.png',
   },
   {
     id: 'ironing-robot',
@@ -70,7 +70,7 @@ export const products: Product[] = [
         },
       },
     ],
-    image: '/ironing-product.jpg',
+    image: '/ironing-product-new.png',
   },
   {
     id: 'grinding-robot',
@@ -104,7 +104,7 @@ export const products: Product[] = [
         },
       },
     ],
-    image: '/grinding-product.jpg',
+    image: '/grinding-product-new.png',
   },
   {
     id: 'assembly-robot',
@@ -120,7 +120,7 @@ export const products: Product[] = [
         },
       },
     ],
-    image: '/assembly-product.jpg',
+    image: '/assembly-product-new.png',
   },
   {
     id: 'super-controller',

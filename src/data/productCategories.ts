@@ -62,7 +62,7 @@ export const productCategories: ProductCategory[] = [
           en: 'High-precision inspection system for wheel hub quality control. Combines advanced sensors and AI algorithms to ensure safety-critical components meet stringent quality standards.',
           zh: '轮毂质量控制的高精度检测系统。结合先进传感器和AI算法，确保安全关键部件符合严格的质量标准。',
         },
-        image: '/brake-disc-robot.png',
+        image: '/wheel-hub-inspection.png',
       },
     ],
   },
