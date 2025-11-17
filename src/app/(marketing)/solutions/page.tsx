@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { productCategories } from '@/data/productCategories';
 import { useTranslation } from 'react-i18next';
+import VideoShowcase from '@/components/VideoShowcase';
+import { videos } from '@/data/videos';
 
 export default function SolutionsPage() {
   const { i18n } = useTranslation();
@@ -30,6 +32,8 @@ export default function SolutionsPage() {
           </div>
         </Container>
       </section>
+
+      <VideoShowcase videos={videos} />
 
       <section className="bg-white py-20 dark:bg-brand-black md:py-32">
         <Container>
