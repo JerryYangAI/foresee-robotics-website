@@ -11,7 +11,7 @@ interface VideoShowcaseProps {
 
 export default function VideoShowcase({ videos }: VideoShowcaseProps) {
   const { i18n } = useTranslation();
-  const locale = i18n.language as 'en' | 'zh';
+  const locale = (i18n.language?.startsWith('zh') ? 'zh' : 'en') as 'en' | 'zh';
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
   return (
