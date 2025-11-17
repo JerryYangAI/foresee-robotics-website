@@ -14,11 +14,11 @@ export default function ProductsPage() {
   const content = {
     en: {
       title: 'Our Products',
-      subtitle: 'Advanced robotic solutions for automotive manufacturing',
+      subtitle: 'We design and deliver production-ready embodied AI robots for our clients, liberating industrial workers from tedious, laborious, and even dangerous repetitive tasks, while improving productivity and reducing costs',
     },
     zh: {
       title: '我们的产品',
-      subtitle: '面向汽车制造的先进机器人解决方案',
+      subtitle: '我们为客户设计，交付，具备实质生产能力的具身智能机器人，让产业工人从枯燥，繁重甚至危险的重复性的劳动中解放出来，提高生产效率的同时也为客户降低成本',
     },
   };
 
