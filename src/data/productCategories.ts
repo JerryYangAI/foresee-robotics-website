@@ -76,8 +76,8 @@ export const productCategories: ProductCategory[] = [
       {
         id: 'ironing-seat',
         name: {
-          en: 'Automotive Seat Inspection Application',
-          zh: '在汽车座椅检测应用',
+          en: 'Automotive Seat Ironing Application',
+          zh: '在汽车座椅熨烫应用',
         },
         description: {
           en: 'Proprietary position-force hybrid control enables precise fabric handling for automotive interior finishing. Adapts to material variations while maintaining consistent quality across complex geometries.',

@@ -19,7 +19,7 @@ export default function ContactPage() {
       email: 'Email',
       phone: 'Phone',
       office: 'Office',
-      locations: ['Suzhou, China', 'Hangzhou, China'],
+      locations: ['Suzhou, China', 'Hangzhou, China', 'Chongqing, China'],
     },
     zh: {
       title: '联系我们',
@@ -29,7 +29,7 @@ export default function ContactPage() {
       email: '电子邮箱',
       phone: '电话',
       office: '办公地点',
-      locations: ['中国苏州', '中国杭州'],
+      locations: ['中国苏州', '中国杭州', '中国重庆'],
     },
   };
 
