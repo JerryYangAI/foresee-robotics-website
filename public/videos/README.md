@@ -1,80 +1,98 @@
-# 视频文件上传说明 / Video Upload Instructions
+# 产品演示视频 / Product Demo Videos
 
-## 中文说明
+## 📹 视频列表 / Video List
 
-### 如何上传视频
+| 视频名称 | 文件名 | 大小 | 用途 |
+|---------|--------|------|------|
+| 座椅飞拍机器人 | `seat-fly-scan.mp4` | 150MB | 展示汽车座椅质量检测的高速自动化系统 |
+| 熨烫机器人 | `ironing-robot.mp4` | 81MB | 展示座椅表面处理的智能熨烫技术 |
+| 制动盘检测机器人 | `brake-disc-inspection.mp4` | 32MB | 展示制动盘质量检测的自动化解决方案 |
 
-请将以下三个视频文件上传到此目录（`public/videos/`）：
-
-1. **座椅飞拍机器人** → 重命名为：`seat-fly-scan.mp4`
-2. **熨烫机器人** → 重命名为：`ironing-robot.mp4`
-3. **制动盘检测机器人** → 重命名为：`brake-disc-inspection.mp4`
-
-### 上传方式
-
-#### 方式1：通过Replit文件管理器（推荐）
-1. 在左侧文件树中找到 `public/videos/` 文件夹
-2. 直接拖拽视频文件到此文件夹
-3. 确保文件名与上面列出的名称完全一致
-
-#### 方式2：通过Replit对象存储
-如果视频文件太大（超过300MB），建议使用Replit的对象存储服务：
-- 联系开发人员设置对象存储集成
-- 上传后需要更新 `src/data/videos.ts` 中的视频URL
-
-### 文件要求
-
-- **格式**：MP4（推荐）、WebM、MOV等浏览器支持的格式
-- **大小**：建议每个文件不超过200MB以获得最佳加载性能
-- **编码**：H.264视频编码 + AAC音频编码（最佳兼容性）
-
-### 注意事项
-
-⚠️ 视频文件已添加到 `.gitignore`，不会被提交到Git仓库。这是为了：
-- 避免仓库体积过大
-- 防止超出Git LFS限制
-- 提高代码推送速度
+**总大小：263MB**
 
 ---
 
-## English Instructions
+## 🚨 重要更新 / Important Update
 
-### How to Upload Videos
+### ✅ 当前状态 / Current Status
+视频文件已从 `.gitignore` 中移除，现在可以提交到 Git 仓库用于生产环境部署。
 
-Please upload the following three video files to this directory (`public/videos/`):
+Video files have been removed from `.gitignore` and can now be committed to the Git repository for production deployment.
 
-1. **Seat Fly-Scan Robot** → Rename to: `seat-fly-scan.mp4`
-2. **Ironing Robot** → Rename to: `ironing-robot.mp4`
-3. **Brake Disc Inspection Robot** → Rename to: `brake-disc-inspection.mp4`
+### ⚠️ 长期建议 / Long-term Recommendation
+由于视频文件较大（总计263MB），**强烈建议使用 CDN/对象存储服务**：
 
-### Upload Methods
+Due to large file sizes (total 263MB), **we strongly recommend using CDN/Object Storage**:
 
-#### Method 1: Via Replit File Manager (Recommended)
-1. Locate the `public/videos/` folder in the left file tree
-2. Drag and drop your video files into this folder
-3. Ensure filenames match exactly as listed above
+1. **阿里云 OSS** / Alibaba Cloud OSS（推荐 - 国内访问快）
+2. **腾讯云 COS** / Tencent Cloud COS
+3. **七牛云** / Qiniu Cloud
 
-#### Method 2: Via Replit Object Storage
-If your video files are too large (over 300MB), consider using Replit's object storage:
-- Contact the developer to set up object storage integration
-- After upload, update video URLs in `src/data/videos.ts`
-
-### File Requirements
-
-- **Format**: MP4 (recommended), WebM, MOV, or other browser-supported formats
-- **Size**: Recommended maximum 200MB per file for optimal loading performance
-- **Encoding**: H.264 video codec + AAC audio codec (best compatibility)
-
-### Important Notes
-
-⚠️ Video files are added to `.gitignore` and will not be committed to the Git repository. This is to:
-- Prevent repository bloat
-- Avoid exceeding Git LFS limits
-- Improve code push performance
+📖 **详细迁移指南 / Migration Guide**: [CDN-DEPLOYMENT-GUIDE.md](./CDN-DEPLOYMENT-GUIDE.md)
 
 ---
 
-## 技术支持 / Technical Support
+## 📦 部署说明 / Deployment Instructions
 
-如有问题，请联系开发团队。
-For questions, please contact the development team.
+### 方式1：直接部署（当前方案）/ Method 1: Direct Deployment (Current)
+
+```bash
+# 提交视频文件 / Commit video files
+git add public/videos/*.mp4
+git commit -m "Add product demo videos for production deployment"
+git push
+
+# 在您的托管平台重新部署 / Redeploy on your hosting platform
+# (Vercel/Netlify/自建服务器等)
+```
+
+### 方式2：使用 CDN（推荐）/ Method 2: Use CDN (Recommended)
+
+1. 上传视频到 CDN / Upload videos to CDN
+2. 修改 `src/data/videos.ts` 中的 `videoUrl` / Update `videoUrl` in `src/data/videos.ts`
+3. 从 Git 删除视频文件 / Remove videos from Git
+4. 重新部署 / Redeploy
+
+---
+
+## 🎬 视频规格 / Video Specifications
+
+- **格式 / Format**: MP4 (H.264 + AAC)
+- **用途 / Usage**: Solutions 页面产品展示 / Product showcase on Solutions page
+- **显示位置 / Display**: VideoShowcase 组件 / VideoShowcase component
+
+---
+
+## 📝 更新视频 / Update Videos
+
+如需更新或添加新视频 / To update or add new videos:
+
+1. 将新视频放入此目录 / Place new videos in this directory
+2. 命名规范 / Naming convention: 使用小写字母和连字符 / Use lowercase and hyphens (e.g., `new-product.mp4`)
+3. 更新 `src/data/videos.ts` 文件 / Update `src/data/videos.ts`
+4. 提交更改并重新部署 / Commit changes and redeploy
+
+---
+
+## 🔗 使用位置 / Used In
+
+这些视频在以下页面中使用 / These videos are used in:
+- `/solutions` - 解决方案页面的视频展示区 / Video showcase section
+
+---
+
+## 💡 优化建议 / Optimization Tips
+
+1. **使用 CDN 加速** / Use CDN: 提升国内外访问速度 / Improve global access speed
+2. **视频压缩** / Video compression: 在不影响质量的前提下减小文件大小 / Reduce file size without quality loss
+3. **多格式支持** / Multi-format: 提供 WebM 格式作为备选 / Provide WebM as fallback
+4. **缩略图** / Thumbnails: 为每个视频生成预览缩略图 / Generate preview thumbnails
+5. **流式传输** / Streaming: 考虑使用 HLS/DASH 协议 / Consider HLS/DASH protocols
+
+---
+
+## 📧 技术支持 / Technical Support
+
+如有问题，请联系 / For questions, please contact:
+- 邮箱 / Email: liuhuan@foreseerobotics.com
+- 网站 / Website: https://www.foreseerobotics.com
