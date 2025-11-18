@@ -42,8 +42,9 @@ next-env.d.ts
 # OS
 Thumbs.db
 
-# Large video files
-public/videos/*.mp4
-public/videos/*.mov
-public/videos/*.avi
-public/videos/*.webm
+# Large video files - COMMENTED OUT to allow deployment
+# Note: For production, consider using CDN/Object Storage instead
+# public/videos/*.mp4
+# public/videos/*.mov
+# public/videos/*.avi
+# public/videos/*.webm
