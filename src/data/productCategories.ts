@@ -31,8 +31,8 @@ export const productCategories: ProductCategory[] = [
       {
         id: 'fly-scan-seat',
         name: {
-          en: 'Automotive Seat Inspection Application',
-          zh: '在汽车座椅检测应用',
+          en: 'Automotive Seat Ironing Application',
+          zh: '在汽车座椅熨烫应用',
         },
         description: {
           en: 'World-first neural vision system for high-speed seat quality inspection. Detects defects in real-time while the production line is in motion, achieving unprecedented accuracy and throughput.',
