@@ -107,6 +107,18 @@ src/
 4. Add career application form
 
 ## Recent Changes
+- Nov 18, 2025: Content updates and video deployment fix
+  - **Office Locations**: Added Chongqing office to contact page
+    - Contact page now shows: Suzhou, Hangzhou, and Chongqing
+  - **Product Categories**: Fixed ironing robot application name
+    - Changed "Automotive Seat Inspection Application" to "Automotive Seat Ironing Application"
+    - Updated both EN and ZH translations
+  - **Video Deployment**: Fixed video playback on production site
+    - Removed video files from .gitignore to allow deployment
+    - Enhanced VideoShowcase component with loading states and error handling
+    - Created CDN deployment guide for future optimization
+    - Videos: seat-fly-scan.mp4 (150MB), ironing-robot.mp4 (81MB), brake-disc-inspection.mp4 (32MB)
+
 - Oct 27, 2025: Logo and language switching updates
   - **Logo Update**: Replaced custom LogoMark component with actual company logo
     - Added logo.png to public directory
