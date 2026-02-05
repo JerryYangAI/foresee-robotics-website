@@ -27,12 +27,21 @@ const config: Config = {
     },
     extend: {
       colors: {
+        industrial: {
+          "lab-white": "#F8FAFC",
+          carbon: "#171717",
+          "carbon-light": "#262626",
+          "safety-orange": "#F97316",
+          "laser-blue": "#2563EB",
+          border: "#E2E8F0",
+          "border-dark": "#374151",
+          muted: "#94A3B8",
+          "muted-dark": "#64748B",
+        },
         brand: {
-          // New CSS variable-based colors
           deep: "var(--brand-deep)",
           silver: "var(--brand-silver)",
           amber: "var(--brand-amber)",
-          // Legacy color names for backward compatibility
           blue: "#002B5B",
           black: "#111111",
           white: "#FFFFFF",
@@ -44,14 +53,21 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "SF Pro Display",
           "Inter",
+          "SF Pro Display",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
           "sans-serif",
+        ],
+        mono: [
+          "JetBrains Mono",
+          "Roboto Mono",
+          "SF Mono",
+          "Fira Code",
+          "monospace",
         ],
         chinese: [
           "Noto Sans SC",
@@ -62,17 +78,34 @@ const config: Config = {
           "sans-serif",
         ],
       },
+      letterSpacing: {
+        tighter: "-0.05em",
+        tight: "-0.025em",
+        technical: "0.05em",
+        wide: "0.1em",
+      },
       borderRadius: {
         DEFAULT: "var(--radius)",
         brand: "var(--radius)",
+        none: "0",
+        sm: "2px",
+      },
+      borderWidth: {
+        DEFAULT: "1px",
+        "0": "0",
+        "1": "1px",
+        "2": "2px",
       },
       boxShadow: {
         brand: "var(--shadow)",
+        industrial: "0 1px 3px rgba(0, 0, 0, 0.04)",
+        "industrial-hover": "0 4px 12px rgba(0, 0, 0, 0.08)",
       },
       spacing: {
         18: "4.5rem",
         88: "22rem",
         128: "32rem",
+        grid: "40px",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-in-out",
@@ -81,6 +114,7 @@ const config: Config = {
         "slide-down": "slideDown 0.5s ease-out",
         "draw-line": "drawLine 2s ease-in-out infinite",
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "crosshair-pulse": "crosshairPulse 2s ease-in-out infinite",
       },
       keyframes: {
         fadeIn: {
@@ -103,6 +137,10 @@ const config: Config = {
           "0%": { strokeDashoffset: "1000" },
           "100%": { strokeDashoffset: "0" },
         },
+        crosshairPulse: {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "0.6" },
+        },
       },
       typography: {
         DEFAULT: {
@@ -110,16 +148,18 @@ const config: Config = {
             maxWidth: "65ch",
             color: "var(--fg)",
             a: {
-              color: "var(--brand-amber)",
+              color: "#F97316",
               "&:hover": {
-                color: "var(--brand-deep)",
+                color: "#EA580C",
               },
             },
             h1: {
               color: "var(--fg)",
+              letterSpacing: "-0.025em",
             },
             h2: {
               color: "var(--fg)",
+              letterSpacing: "-0.025em",
             },
             h3: {
               color: "var(--fg)",
