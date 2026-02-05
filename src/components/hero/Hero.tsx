@@ -30,9 +30,9 @@ const content = {
 export function Hero({ locale = 'en' }: HeroProps) {
   return (
     <section className="relative min-h-screen overflow-hidden bg-industrial-carbon no-grid">
-      {/* Subtle grid overlay for carbon section */}
+      {/* Engineering Blueprint Grid - more visible for technical feel */}
       <div 
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage: `
             linear-gradient(to right, #ffffff 1px, transparent 1px),
@@ -41,6 +41,23 @@ export function Hero({ locale = 'en' }: HeroProps) {
           backgroundSize: '40px 40px',
         }}
       />
+      
+      {/* Additional fine grid for blueprint effect */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, #ffffff 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff 1px, transparent 1px)
+          `,
+          backgroundSize: '10px 10px',
+        }}
+      />
+      
+      {/* Technical coordinates label */}
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-widest text-white/20">
+        X:0.000 Y:0.000 Z:0.000
+      </div>
       
       {/* Corner brackets decoration */}
       <div className="absolute top-8 left-8 w-12 h-12 border-l-2 border-t-2 border-industrial-safety-orange opacity-60" />
