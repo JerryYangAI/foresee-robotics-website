@@ -27,10 +27,10 @@ export function LanguageToggle() {
   if (!mounted) {
     return (
       <button
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+        className="flex h-9 w-9 items-center justify-center border border-industrial-border bg-white transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
         aria-label="Toggle language"
       >
-        <Globe size={18} className="text-gray-600 dark:text-gray-400" />
+        <Globe size={18} className="text-industrial-muted" />
       </button>
     );
   }
@@ -41,12 +41,12 @@ export function LanguageToggle() {
     <div className="relative">
       <button
         onClick={() => setShowMenu(!showMenu)}
-        className="flex h-9 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+        className="flex h-9 items-center gap-2 border border-industrial-border bg-white px-3 transition-colors hover:border-industrial-carbon dark:border-gray-700 dark:bg-gray-900 dark:hover:border-white"
         aria-label="Toggle language"
         aria-expanded={showMenu}
       >
-        <Globe size={18} className="text-gray-600 dark:text-gray-400" />
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <Globe size={18} className="text-industrial-muted" />
+        <span className="font-mono text-xs tracking-widest text-industrial-carbon dark:text-gray-300">
           {currentLang.toUpperCase()}
         </span>
       </button>
@@ -63,24 +63,24 @@ export function LanguageToggle() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -10 }}
               transition={{ duration: 0.15 }}
-              className="absolute right-0 z-50 mt-2 w-32 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900"
+              className="absolute right-0 z-50 mt-2 w-32 overflow-hidden border border-industrial-border bg-white dark:border-gray-700 dark:bg-gray-900"
             >
               <button
                 onClick={() => handleLanguageChange('en')}
-                className={`flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 ${
+                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 ${
                   currentLang === 'en'
-                    ? 'bg-brand-deep/10 font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber'
-                    : 'text-gray-700 dark:text-gray-300'
+                    ? 'bg-industrial-safety-orange/10 font-semibold text-industrial-safety-orange'
+                    : 'text-industrial-carbon dark:text-gray-300'
                 }`}
               >
-                <span>English</span>
+                <span>ENGLISH</span>
               </button>
               <button
                 onClick={() => handleLanguageChange('zh')}
-                className={`flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 ${
+                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 ${
                   currentLang === 'zh'
-                    ? 'bg-brand-deep/10 font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber'
-                    : 'text-gray-700 dark:text-gray-300'
+                    ? 'bg-industrial-safety-orange/10 font-semibold text-industrial-safety-orange'
+                    : 'text-industrial-carbon dark:text-gray-300'
                 }`}
               >
                 <span>中文</span>

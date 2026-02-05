@@ -121,6 +121,14 @@ src/
 4. Add career application form
 
 ## Recent Changes
+- Feb 05, 2026: Sharp Industrial Geometry Enforcement
+  - **Global border-radius override**: All borderRadius set to 0px in Tailwind config
+  - **Exception**: Only `rounded-full` (9999px) preserved for status dots
+  - **Shadows eliminated**: All box-shadow values set to `none` globally
+  - **Border-only depth**: Replaced shadows with 1px solid borders (#E2E8F0 light / #334155 dark)
+  - **Updated all pages**: Contact, About, Blog, Products, Solutions, Careers
+  - **Updated components**: VideoShowcase, ContactForm, LanguageToggle, FeatureGrid
+
 - Feb 05, 2026: Industrial Minimalism Design Pivot
   - **Complete design system overhaul** implementing "Industrial Minimalism" aesthetic
   - **Color System**: Updated to Lab White/Carbon Black with Safety Orange accents

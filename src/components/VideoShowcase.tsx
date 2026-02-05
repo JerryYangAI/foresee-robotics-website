@@ -22,30 +22,30 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
   const [videoStates, setVideoStates] = useState<Record<string, VideoState>>({});
 
   return (
-    <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-16 bg-industrial-lab-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#002B5B] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-industrial-carbon mb-4">
             {locale === 'zh' ? '产品视频展示' : 'Product Video Showcase'}
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-industrial-muted max-w-3xl mx-auto">
             {locale === 'zh'
               ? '观看我们的智能机器人在实际应用中的表现'
               : 'Watch our intelligent robots in action'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {videos.map((video) => (
             <div
               key={video.id}
-              className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              className="group bg-white border border-industrial-border overflow-hidden hover:border-industrial-carbon transition-colors duration-300"
             >
-              <div className="relative aspect-video bg-gray-900">
+              <div className="relative aspect-video bg-industrial-carbon">
                 {playingVideo === video.id ? (
                   <div className="relative w-full h-full">
                     {videoStates[video.id]?.loading && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gray-900 z-10">
+                      <div className="absolute inset-0 flex items-center justify-center bg-industrial-carbon z-10">
                         <div className="text-center">
                           <Loader2 className="w-12 h-12 text-white animate-spin mx-auto mb-3" />
                           <p className="text-white text-sm">
@@ -55,7 +55,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                       </div>
                     )}
                     {videoStates[video.id]?.error && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gray-900 z-10">
+                      <div className="absolute inset-0 flex items-center justify-center bg-industrial-carbon z-10">
                         <div className="text-center px-4">
                           <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
                           <p className="text-white text-sm mb-2">
@@ -69,7 +69,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                               setVideoStates(prev => ({ ...prev, [video.id]: { loading: false, error: false } }));
                               setPlayingVideo(null);
                             }}
-                            className="mt-4 px-4 py-2 bg-white/20 hover:bg-white/30 rounded text-white text-sm transition-colors"
+                            className="mt-4 px-4 py-2 bg-white/20 hover:bg-white/30 text-white text-sm transition-colors border border-white/30"
                           >
                             {locale === 'zh' ? '返回' : 'Go Back'}
                           </button>
@@ -113,7 +113,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                   </div>
                 ) : (
                   <div
-                    className="w-full h-full flex items-center justify-center cursor-pointer bg-gradient-to-br from-[#002B5B] to-[#004080]"
+                    className="w-full h-full flex items-center justify-center cursor-pointer bg-industrial-carbon"
                     onClick={() => setPlayingVideo(video.id)}
                   >
                     {video.thumbnailUrl ? (
@@ -124,10 +124,10 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                       />
                     ) : (
                       <div className="flex flex-col items-center">
-                        <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-white/30 transition-all duration-300 group-hover:scale-110">
-                          <Play className="w-10 h-10 text-white ml-1" fill="white" />
+                        <div className="w-16 h-16 border-2 border-white/30 flex items-center justify-center group-hover:border-industrial-safety-orange transition-colors">
+                          <Play className="w-8 h-8 text-white ml-1" fill="white" />
                         </div>
-                        <p className="text-white mt-4 text-sm font-medium">
+                        <p className="text-white mt-4 text-sm font-mono uppercase tracking-wider">
                           {locale === 'zh' ? '点击播放' : 'Click to Play'}
                         </p>
                       </div>
@@ -143,10 +143,10 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold text-[#002B5B] mb-3">
+                <h3 className="text-xl font-bold text-industrial-carbon mb-3">
                   {video.title[locale]}
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-industrial-muted leading-relaxed">
                   {video.description[locale]}
                 </p>
               </div>

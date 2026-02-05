@@ -34,26 +34,26 @@ export default function CareersPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-6 text-lg text-industrial-muted">
               {content[locale].subtitle}
             </p>
-            <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-6 py-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-deep/10 text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+            <div className="mx-auto mt-8 inline-flex items-center gap-3 border border-industrial-border bg-white px-6 py-4">
+              <div className="flex h-10 w-10 items-center justify-center border border-industrial-border text-industrial-muted">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="text-left">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                <p className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
                   {content[locale].recruitmentEmail}
                 </p>
                 <a 
                   href="mailto:liuhuan@foreseerobotics.com"
-                  className="text-base font-semibold text-brand-deep transition-colors hover:text-brand-blue dark:text-brand-amber dark:hover:text-brand-amber/80"
+                  className="font-mono text-sm text-industrial-safety-orange transition-colors hover:text-orange-600"
                 >
                   liuhuan@foreseerobotics.com
                 </a>
@@ -63,47 +63,47 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
         <Container>
-          <div className="space-y-6">
+          <div className="space-y-4">
             {jobs.map((job) => (
               <div
                 key={job.id}
-                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-8 shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-800 dark:from-gray-900 dark:to-gray-900/50"
+                className="group relative overflow-hidden border border-industrial-border bg-white p-8 transition-colors hover:border-industrial-carbon dark:border-gray-800 dark:bg-gray-900"
               >
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h3 className="text-2xl font-bold text-industrial-carbon dark:text-white">
                       {job.title[locale]}
                     </h3>
                     
                     <div className="mt-4 flex flex-wrap gap-3">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-medium text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                      <span className="inline-flex items-center gap-1 border border-industrial-safety-orange px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-safety-orange">
                         <Briefcase size={14} />
                         {job.department[locale]}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                      <span className="inline-flex items-center gap-1 border border-industrial-border px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
                         <MapPin size={14} />
                         {job.location[locale]}
                       </span>
-                      <span className="rounded-full border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                      <span className="border border-industrial-border px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
                         {job.type[locale]}
                       </span>
                     </div>
 
-                    <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+                    <p className="mt-4 leading-relaxed text-industrial-muted">
                       {job.description[locale]}
                     </p>
 
                     {job.responsibilities && (
                       <div className="mt-6">
-                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h4 className="text-lg font-semibold text-industrial-carbon dark:text-white">
                           {content[locale].responsibilities}
                         </h4>
                         <ul className="mt-3 space-y-2">
                           {job.responsibilities[locale].map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
-                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                            <li key={idx} className="flex items-start gap-2 text-industrial-muted">
+                              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 bg-industrial-safety-orange" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -113,13 +113,13 @@ export default function CareersPage() {
 
                     {job.requirements && (
                       <div className="mt-6">
-                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h4 className="text-lg font-semibold text-industrial-carbon dark:text-white">
                           {content[locale].requirements}
                         </h4>
                         <ul className="mt-3 space-y-2">
                           {job.requirements[locale].map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
-                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                            <li key={idx} className="flex items-start gap-2 text-industrial-muted">
+                              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 bg-industrial-safety-orange" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -129,13 +129,13 @@ export default function CareersPage() {
 
                     {job.otherRequirements && (
                       <div className="mt-6">
-                        <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h4 className="text-lg font-semibold text-industrial-carbon dark:text-white">
                           {content[locale].otherRequirements}
                         </h4>
                         <ul className="mt-3 space-y-2">
                           {job.otherRequirements[locale].map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
-                              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-deep dark:bg-brand-amber" />
+                            <li key={idx} className="flex items-start gap-2 text-industrial-muted">
+                              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 bg-industrial-safety-orange" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -146,7 +146,7 @@ export default function CareersPage() {
 
                   <Link
                     href="/contact"
-                    className="group/link inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
+                    className="group/link inline-flex items-center gap-2 whitespace-nowrap bg-industrial-safety-orange px-6 py-3 font-mono text-xs tracking-widest uppercase text-white transition-all hover:bg-orange-600"
                   >
                     {content[locale].applyNow}
                     <ArrowRight
@@ -156,7 +156,7 @@ export default function CareersPage() {
                   </Link>
                 </div>
 
-                <div className="absolute bottom-0 left-0 h-1 w-0 rounded-b-2xl bg-gradient-to-r from-brand-deep to-brand-amber transition-all duration-300 group-hover:w-full dark:from-brand-amber dark:to-brand-deep" />
+                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-industrial-safety-orange transition-all duration-300 group-hover:w-full" />
               </div>
             ))}
           </div>

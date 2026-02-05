@@ -24,20 +24,20 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-6 text-lg text-industrial-muted max-w-3xl mx-auto">
               {content[locale].subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
         <Container>
           <div className="space-y-24">
             {products.map((product, index) => {
@@ -51,7 +51,7 @@ export default function ProductsPage() {
                   }`}
                 >
                   <div className={`flex flex-col justify-center ${isEven ? '' : 'lg:col-start-2'}`}>
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                    <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white md:text-4xl">
                       {product.name[locale]}
                     </h2>
 
@@ -61,10 +61,10 @@ export default function ProductsPage() {
                           key={featureIndex}
                           className="flex items-start gap-3"
                         >
-                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-deep/10 dark:bg-brand-amber/10">
-                            <Check className="h-3 w-3 text-brand-deep dark:text-brand-amber" />
+                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center border border-industrial-border">
+                            <Check className="h-3 w-3 text-industrial-safety-orange" />
                           </div>
-                          <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                          <p className="text-lg leading-relaxed text-industrial-muted">
                             {feature.text[locale]}
                           </p>
                         </div>
@@ -73,7 +73,7 @@ export default function ProductsPage() {
                   </div>
 
                   <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
-                    <div className="aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-brand-deep/5 to-brand-amber/5 shadow-xl dark:border-gray-800">
+                    <div className="aspect-square overflow-hidden border border-industrial-border bg-industrial-lab-white">
                       <div className="relative h-full w-full">
                         <Image
                           src={product.image}

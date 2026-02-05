@@ -66,39 +66,39 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-6 text-lg text-industrial-muted">
               {content[locale].subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, index) => (
               <div
                 key={index}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
+                className="group overflow-hidden border border-industrial-border bg-white transition-colors hover:border-industrial-carbon dark:border-gray-800 dark:bg-gray-900"
               >
-                <div className="aspect-video w-full bg-gradient-to-br from-brand-deep/10 to-brand-amber/10" />
+                <div className="aspect-video w-full bg-gradient-to-br from-industrial-carbon/5 to-industrial-safety-orange/5" />
                 <div className="p-6">
-                  <div className="mb-3 inline-block rounded-full bg-brand-deep/10 px-3 py-1 text-sm font-semibold text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                  <div className="mb-3 inline-block border border-industrial-safety-orange px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-safety-orange">
                     {post.category[locale]}
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-industrial-carbon dark:text-white">
                     {post.title[locale]}
                   </h3>
-                  <p className="mt-3 text-gray-600 dark:text-gray-400">
+                  <p className="mt-3 text-industrial-muted">
                     {post.excerpt[locale]}
                   </p>
-                  <div className="mt-4 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500">
+                  <div className="mt-4 flex items-center gap-4 font-mono text-xs text-industrial-muted">
                     <span className="flex items-center gap-1">
                       <Calendar size={14} />
                       {post.date}
@@ -108,7 +108,7 @@ export default function BlogPage() {
                       {post.readTime}
                     </span>
                   </div>
-                  <button className="mt-4 font-semibold text-brand-deep transition-colors hover:text-brand-amber dark:text-brand-amber dark:hover:text-brand-deep">
+                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange transition-colors hover:text-orange-600">
                     {content[locale].readMore} →
                   </button>
                 </div>

@@ -24,9 +24,9 @@
     --bg: #F8FAFC;
     --fg: #171717;
     
-    /* Design Tokens */
-    --radius: 2px;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    /* Design Tokens - Sharp Industrial */
+    --radius: 0;
+    --shadow: none;
     
     /* Grid */
     --grid-size: 40px;
@@ -45,8 +45,8 @@
     --industrial-border: #374151;
     --grid-color: rgba(55, 65, 81, 0.25);
     
-    /* Design Tokens */
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    /* Design Tokens - Sharp Industrial */
+    --shadow: none;
     
     /* Tailwind compatibility */
     --background: 0 0% 9%;
@@ -177,10 +177,10 @@
     @apply transition-all duration-200;
   }
 
-  /* Industrial Card with Corner Brackets */
+  /* Industrial Card with Corner Brackets - No shadows, borders only */
   .card-industrial {
     @apply relative bg-white border border-industrial-border p-6;
-    @apply shadow-industrial hover:shadow-industrial-hover transition-shadow;
+    @apply hover:border-industrial-carbon transition-colors;
   }
   
   .card-industrial::before,
@@ -278,18 +278,31 @@
     background-image: none !important;
   }
   
-  /* Custom shadows */
-  .shadow-industrial {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  }
-  
-  .shadow-industrial-hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  /* SHARP INDUSTRIAL: No shadows anywhere - use borders instead */
+  .shadow-industrial,
+  .shadow-industrial-hover,
+  .shadow,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: none !important;
   }
 
-  /* Border utilities */
+  /* Border utilities - use instead of shadows */
   .border-industrial {
     @apply border border-industrial-border;
+  }
+  
+  /* Hover border effect (replaces shadow hover) */
+  .border-hover {
+    @apply border border-industrial-border hover:border-industrial-carbon transition-colors;
+  }
+  
+  .dark .border-hover,
+  [data-theme="dark"] .border-hover {
+    @apply border-industrial-border-dark hover:border-white/50;
   }
 
   /* Text gradients */

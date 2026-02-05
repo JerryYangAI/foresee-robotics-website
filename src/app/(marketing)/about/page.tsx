@@ -65,34 +65,34 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
               {content[locale].pageTitle}
             </h1>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white">
                   {content[locale].mission.title}
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
                   {content[locale].mission.content}
                 </p>
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white">
                   {content[locale].vision.title}
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
                   {content[locale].vision.content}
                 </p>
               </div>
@@ -101,29 +101,29 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-gray-50 py-20 dark:bg-brand-black/50 md:py-32">
+      <section className="bg-industrial-lab-white py-20 md:py-32">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+            <h2 className="text-3xl font-bold text-industrial-carbon md:text-4xl">
               {content[locale].valuesTitle}
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {values.map((value, index) => {
               const Icon = value.icon;
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
+                  className="group border border-industrial-border bg-white p-6 text-center transition-colors hover:border-industrial-carbon dark:border-gray-800 dark:bg-gray-900"
                 >
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-deep/10 text-brand-deep dark:bg-brand-amber/10 dark:text-brand-amber">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center border border-industrial-border text-industrial-muted group-hover:border-industrial-safety-orange group-hover:text-industrial-safety-orange transition-colors">
                     <Icon className="h-8 w-8" />
                   </div>
-                  <h3 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="mt-4 text-xl font-bold text-industrial-carbon dark:text-white">
                     {value.title[locale]}
                   </h3>
-                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  <p className="mt-2 text-sm text-industrial-muted">
                     {value.description[locale]}
                   </p>
                 </div>
