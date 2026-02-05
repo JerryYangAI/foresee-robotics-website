@@ -107,6 +107,12 @@ src/
 4. Add career application form
 
 ## Recent Changes
+- Feb 05, 2026: SEO optimization for homepage
+  - **Title**: Updated to "Foresee Robotics - AI Powered Industrial Robots & Visual Inspection Systems"
+  - **Description**: Updated to focus on embodied AI solutions for automotive manufacturing
+  - **Keywords**: Added industry-specific keywords (Embodied AI, Industrial Robotics, Visual Inspection, etc.)
+  - **Social Media**: Synced OpenGraph and Twitter card metadata for consistent sharing
+
 - Nov 18, 2025: Content updates and video deployment fix
   - **Office Locations**: Added Chongqing office to contact page
     - Contact page now shows: Suzhou, Hangzhou, and Chongqing
