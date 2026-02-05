@@ -20,8 +20,8 @@ export const useCases: UseCase[] = [
       zh: '飞拍机器人',
     },
     description: {
-      en: 'World-first neural vision system for high-speed seat quality inspection. Detects defects in real-time while the production line is in motion, achieving unprecedented accuracy and throughput.',
-      zh: '全球首创神经视觉系统，实现高速座椅质量检测。在生产线运动过程中实时检测缺陷，达到前所未有的精度和产能。',
+      en: 'World-first Automotive Seat Inspection System powered by neural vision technology. This Automated Quality Control solution detects defects in real-time while the production line is in motion, achieving unprecedented accuracy and throughput for seat manufacturing.',
+      zh: '全球首创汽车座椅检测系统，采用神经视觉技术驱动。这一自动化质量控制解决方案在生产线运动过程中实时检测缺陷，为座椅制造实现前所未有的精度和产能。',
     },
     anchor: 'fly-scan',
     image: '/fly-scan-robot.png',
@@ -33,8 +33,8 @@ export const useCases: UseCase[] = [
       zh: '熨烫机器人',
     },
     description: {
-      en: 'Proprietary position-force hybrid control enables precise fabric handling for automotive interior finishing. Adapts to material variations while maintaining consistent quality across complex geometries.',
-      zh: '自研位控+力控混合算法，实现汽车内饰精密熨烫工艺。自适应材料变化，在复杂几何形状上保持一致的质量。',
+      en: 'Proprietary position-force hybrid control enables precise Fabric Handling for Automotive Interior Finishing. Our intelligent ironing system adapts to material variations while maintaining consistent quality across complex geometries and diverse textile surfaces.',
+      zh: '自研位控+力控混合算法，实现精密面料处理与汽车内饰精加工。我们的智能熨烫系统自适应材料变化，在复杂几何形状和多样纺织表面上保持一致的质量。',
     },
     anchor: 'ironing',
     image: '/ironing-robot.png',
@@ -46,8 +46,8 @@ export const useCases: UseCase[] = [
       zh: '打磨机器人',
     },
     description: {
-      en: 'Deep integration of grinding algorithms with industrial processes delivers superior surface finish and dimensional accuracy. Real-time force feedback ensures optimal material removal across varying disc conditions.',
-      zh: '打磨算法与工业工艺深度融合，实现卓越的表面光洁度和尺寸精度。实时力反馈确保在不同盘片条件下的最优材料去除。',
+      en: 'Advanced Industrial Surface Finishing solution with deep integration of grinding algorithms and Automated Polishing technology. Real-time force feedback ensures optimal material removal and superior surface quality across varying workpiece conditions.',
+      zh: '先进的工业表面精加工解决方案，深度融合打磨算法与自动化抛光技术。实时力反馈确保在不同工件条件下实现最优材料去除和卓越表面质量。',
     },
     anchor: 'grinding',
     image: '/grinding-robot.png',
