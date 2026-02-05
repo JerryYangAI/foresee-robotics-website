@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://foresee-ai.com/sitemap.xml',
+    sitemap: 'https://foreseerobotics.com/sitemap.xml',
+    host: 'https://foreseerobotics.com',
   };
 }

@@ -5,7 +5,7 @@ import { ClientLayout } from '@/components/ClientLayout';
 import './globals.css';
 import '../styles/theme.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://foresee-robotics.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://foreseerobotics.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

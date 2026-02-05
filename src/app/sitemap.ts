@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://foresee-ai.com';
+  const baseUrl = 'https://foreseerobotics.com';
 
   return [
     {

@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://foresee-robotics.com',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://foreseerobotics.com',
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   robotsTxtOptions: {
@@ -10,7 +10,7 @@ module.exports = {
       },
     ],
     additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SITE_URL || 'https://foresee-robotics.com'}/sitemap.xml`,
+      `${process.env.NEXT_PUBLIC_SITE_URL || 'https://foreseerobotics.com'}/sitemap.xml`,
     ],
   },
   exclude: ['/api/*', '/_next/*', '/static/*'],
