@@ -34,20 +34,19 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
           {useCases.map((useCase, index) => (
             <div
               key={useCase.id}
-              className="group relative border border-industrial-border bg-white p-8 transition-all duration-300 hover:border-industrial-safety-orange"
+              className="group relative border border-[#E2E8F0] bg-transparent p-8 transition-colors duration-200 hover:border-industrial-laser-blue dark:border-industrial-border-dark dark:hover:border-industrial-laser-blue"
             >
-              {/* Corner brackets */}
-              <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Top-left corner block (10x10px) */}
+              <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-industrial-border group-hover:bg-industrial-laser-blue transition-colors" />
 
-              {/* Index number */}
-              <div className="absolute top-4 right-4 font-mono text-[10px] tracking-widest text-industrial-border">
+              {/* Top-right serial number */}
+              <div className="absolute top-4 right-4 font-mono text-[10px] tracking-widest text-industrial-muted">
                 {String(index + 1).padStart(2, '0')}
               </div>
 
               {/* Content */}
-              <div className="relative z-10">
-                <h3 className="text-xl font-bold text-industrial-carbon md:text-2xl tracking-tight">
+              <div className="relative z-10 mt-2">
+                <h3 className="text-xl font-bold text-industrial-carbon md:text-2xl tracking-tight dark:text-white">
                   {useCase.title[locale]}
                 </h3>
                 <p className="mt-4 leading-relaxed text-industrial-muted">
@@ -56,7 +55,7 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
 
                 <Link
                   href={`/solutions#${useCase.anchor}`}
-                  className="group/link mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-industrial-carbon transition-colors hover:text-industrial-safety-orange"
+                  className="group/link mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-industrial-carbon transition-colors hover:text-industrial-laser-blue dark:text-white dark:hover:text-industrial-laser-blue"
                 >
                   <span className="text-industrial-border">[</span>
                   {locale === 'en' ? 'VIEW SOLUTION' : '查看方案'}
@@ -67,9 +66,6 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
                   />
                 </Link>
               </div>
-
-              {/* Bottom accent line on hover */}
-              <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-industrial-safety-orange transition-all duration-300 group-hover:w-full" />
             </div>
           ))}
         </div>

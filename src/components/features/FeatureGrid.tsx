@@ -35,27 +35,26 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
             return (
               <div
                 key={feature.id}
-                className="group relative border border-industrial-border bg-white p-6 transition-all duration-300 hover:border-industrial-safety-orange"
+                className="group relative border border-[#E2E8F0] bg-transparent p-6 transition-colors duration-200 hover:border-industrial-safety-orange dark:border-industrial-border-dark dark:hover:border-industrial-safety-orange"
               >
-                {/* Index number */}
-                <div className="absolute top-3 right-3 font-mono text-[9px] tracking-widest text-industrial-border">
+                {/* Top-left corner block (10x10px) */}
+                <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-industrial-border group-hover:bg-industrial-safety-orange transition-colors" />
+                
+                {/* Top-right serial number */}
+                <div className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-industrial-muted">
                   {String(index + 1).padStart(2, '0')}
                 </div>
-                
-                {/* Corner markers on hover */}
-                <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 {/* Icon */}
-                <div className="mb-4 inline-flex items-center justify-center w-12 h-12 border border-industrial-border transition-colors group-hover:border-industrial-safety-orange">
+                <div className="mb-4 mt-2 inline-flex items-center justify-center w-10 h-10 border border-[#E2E8F0] transition-colors group-hover:border-industrial-safety-orange dark:border-industrial-border-dark">
                   <IconComponent
-                    size={24}
+                    size={20}
                     className="text-industrial-muted transition-colors group-hover:text-industrial-safety-orange"
                   />
                 </div>
 
                 {/* Title */}
-                <h3 className="mb-3 text-lg font-bold text-industrial-carbon tracking-tight">
+                <h3 className="mb-3 text-base font-bold text-industrial-carbon tracking-tight dark:text-white">
                   {feature.title[locale]}
                 </h3>
 
@@ -63,9 +62,6 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
                 <p className="text-sm leading-relaxed text-industrial-muted">
                   {feature.description[locale]}
                 </p>
-
-                {/* Bottom accent line on hover */}
-                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-industrial-safety-orange transition-all duration-300 group-hover:w-full" />
               </div>
             );
           })}
