@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { features } from '@/data/features';
 import { Container } from '@/components/ui/Container';
 
@@ -11,76 +10,73 @@ interface FeatureGridProps {
 
 export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
   return (
-    <section className="relative overflow-hidden bg-gray-50 py-20 dark:bg-brand-black/50 md:py-32">
+    <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
       <Container>
         <div className="text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
-          >
+          <div className="inline-flex items-center gap-2 mb-4">
+            <span className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
+              {locale === 'en' ? '// TECHNOLOGY' : '// 技术实力'}
+            </span>
+          </div>
+          <h2 className="text-3xl font-bold text-industrial-carbon md:text-4xl tracking-tight">
             {locale === 'en' ? 'Core Capabilities' : '核心能力'}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-4 text-lg text-gray-600 dark:text-gray-400"
-          >
+          </h2>
+          <p className="mt-4 text-lg text-industrial-muted">
             {locale === 'en' 
               ? 'Advanced technology meets practical innovation' 
               : '先进技术与实用创新的完美结合'}
-          </motion.p>
+          </p>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => {
             const IconComponent = feature.icon;
 
             return (
-              <motion.div
+              <div
                 key={feature.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="group relative border border-industrial-border bg-white p-6 transition-all duration-300 hover:border-industrial-safety-orange"
               >
-                <div className="group relative h-full rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900">
-                  {/* Icon */}
-                  <div className="mb-4 inline-flex items-center justify-center rounded-xl bg-brand-deep/10 p-3 transition-colors group-hover:bg-brand-deep/20 dark:bg-brand-amber/10 dark:group-hover:bg-brand-amber/20">
-                    <IconComponent
-                      size={28}
-                      className="text-brand-deep dark:text-brand-amber"
-                    />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">
-                    {feature.title[locale]}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                    {feature.description[locale]}
-                  </p>
-
-                  {/* Accent line on hover */}
-                  <div className="absolute bottom-0 left-0 h-1 w-0 rounded-b-2xl bg-gradient-to-r from-brand-deep to-brand-amber transition-all duration-300 group-hover:w-full dark:from-brand-amber dark:to-brand-deep" />
+                {/* Index number */}
+                <div className="absolute top-3 right-3 font-mono text-[9px] tracking-widest text-industrial-border">
+                  {String(index + 1).padStart(2, '0')}
                 </div>
-              </motion.div>
+                
+                {/* Corner markers on hover */}
+                <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                {/* Icon */}
+                <div className="mb-4 inline-flex items-center justify-center w-12 h-12 border border-industrial-border transition-colors group-hover:border-industrial-safety-orange">
+                  <IconComponent
+                    size={24}
+                    className="text-industrial-muted transition-colors group-hover:text-industrial-safety-orange"
+                  />
+                </div>
+
+                {/* Title */}
+                <h3 className="mb-3 text-lg font-bold text-industrial-carbon tracking-tight">
+                  {feature.title[locale]}
+                </h3>
+
+                {/* Description */}
+                <p className="text-sm leading-relaxed text-industrial-muted">
+                  {feature.description[locale]}
+                </p>
+
+                {/* Bottom accent line on hover */}
+                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-industrial-safety-orange transition-all duration-300 group-hover:w-full" />
+              </div>
             );
           })}
         </div>
       </Container>
 
-      {/* Background decorative elements */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-brand-deep/5 blur-3xl dark:bg-brand-amber/5" />
-        <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-brand-amber/5 blur-3xl dark:bg-brand-deep/5" />
-      </div>
+      {/* Corner crosshairs for the entire section */}
+      <div className="absolute top-8 left-8 font-mono text-industrial-border text-sm opacity-30">+</div>
+      <div className="absolute top-8 right-8 font-mono text-industrial-border text-sm opacity-30">+</div>
+      <div className="absolute bottom-8 left-8 font-mono text-industrial-border text-sm opacity-30">+</div>
+      <div className="absolute bottom-8 right-8 font-mono text-industrial-border text-sm opacity-30">+</div>
     </section>
   );
 }
