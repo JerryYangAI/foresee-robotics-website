@@ -18,8 +18,8 @@ const content = {
     cta2: 'Contact Us',
   },
   zh: {
-    title: '让世间充满AI',
-    subtitle: '让智能从抽象算法走向真实世界，让机器理解世界、参与世界，并且涌现智能。',
+    title: '领先的汽车制造具身智能机器人解决方案',
+    subtitle: '从 Fly-Scan 座椅检测到工业打磨——将先进的 AI 视觉与控制技术带入您的生产线。',
     cta1: '了解解决方案',
     cta2: '联系我们',
   },
