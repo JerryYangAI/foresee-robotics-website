@@ -11,15 +11,29 @@ A sophisticated bilingual Next.js 14 company website for Foresee Embodied Intell
   - EN: "Foresee the Future, Act with Intelligence"
   - ZH: "预见未来，智行当下"
 
-## Brand Design
-- **The Line of Intelligence**: A single flexible line rising from bottom-left to top-right, evolving into a geometric 'core' (embodied node)
-- **Style**: Minimal, geometric, Bytedance/OpenAI vibe
-- **Colors**:
-  - Deep Space Blue: #002B5B
-  - Metal Silver: #BFC7CF
-  - Amber: #FFA552
-  - White: #FFFFFF
-  - Ink Black: #111111
+## Brand Design - Industrial Minimalism
+- **Style**: Modern Minimalist + Hardcore Industrial Engineering
+- **Aesthetic**: Engineering Precision, Laboratory/Factory vibes
+
+### Color Palette
+- **Lab White**: #F8FAFC (main background with engineering grid)
+- **Carbon Black**: #171717 (hero sections, high contrast areas)
+- **Safety Orange**: #F97316 (primary accent, CTAs, active states)
+- **Laser Blue**: #2563EB (secondary accent, sparingly used)
+- **Border Gray**: #E2E8F0 (1px crisp borders)
+- **Muted Gray**: #94A3B8 (secondary text)
+
+### Typography
+- **Headings**: Inter (bold, tight letter-spacing)
+- **Body Text**: Inter (regular, readable)
+- **Technical Text**: JetBrains Mono (navigation, buttons, tags, numbers, dates)
+
+### Design Elements
+- **Engineering Grid**: Subtle 40px graph-paper pattern on backgrounds (20-30% opacity)
+- **Corner Brackets**: Camera viewfinder-style decorations (⌜ ⌝ ⌞ ⌟) on cards
+- **Crosshair Dividers**: (+) symbols at section intersections
+- **1px Borders**: Crisp, technical border treatment
+- **Navigation Style**: [ HOME ] bracket-wrapped links in monospace
 
 ## Tech Stack
 - Next.js 14 with App Router
@@ -107,6 +121,16 @@ src/
 4. Add career application form
 
 ## Recent Changes
+- Feb 05, 2026: Industrial Minimalism Design Pivot
+  - **Complete design system overhaul** implementing "Industrial Minimalism" aesthetic
+  - **Color System**: Updated to Lab White/Carbon Black with Safety Orange accents
+  - **Typography**: Implemented Inter + JetBrains Mono font system
+  - **Hero Section**: Carbon black background with white text and orange CTA
+  - **Engineering Grid**: Added subtle 40px graph-paper background pattern
+  - **Tech Decorations**: Corner brackets on cards, crosshair dividers
+  - **Navigation**: Updated to monospace [ BRACKET ] style links
+  - **All Components Updated**: Navbar, Footer, Hero, TrustedBy, UseCases, Button, Badge, Card, Section
+
 - Feb 05, 2026: SEO optimization for homepage
   - **Title**: Updated to "Foresee Robotics - AI Powered Industrial Robots & Visual Inspection Systems"
   - **Description**: Updated to focus on embodied AI solutions for automotive manufacturing
