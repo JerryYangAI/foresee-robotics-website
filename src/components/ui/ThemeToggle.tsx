@@ -21,7 +21,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       className={cn(
-        'flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-gray-800',
+        'flex h-9 w-9 items-center justify-center border border-industrial-border transition-all hover:border-industrial-safety-orange',
         className
       )}
       aria-label="Toggle theme"
@@ -30,9 +30,9 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       {mounted && (
         <>
           {resolvedTheme === 'dark' ? (
-            <Sun size={18} className="text-gray-400 hover:text-brand-amber" />
+            <Sun size={16} className="text-industrial-muted hover:text-industrial-safety-orange" />
           ) : (
-            <Moon size={18} className="text-gray-600 hover:text-brand-blue" />
+            <Moon size={16} className="text-industrial-muted hover:text-industrial-safety-orange" />
           )}
         </>
       )}

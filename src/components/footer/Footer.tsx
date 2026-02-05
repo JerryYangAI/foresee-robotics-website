@@ -3,7 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Wordmark } from '@/components/brand/Wordmark';
 import { Container } from '@/components/ui/Container';
 import { footerLinks } from '@/data/nav';
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
@@ -20,7 +19,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
     { icon: Github, href: '#', label: 'GitHub' },
     { icon: Linkedin, href: '#', label: 'LinkedIn' },
     { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:contact@foresee-robotics.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:contact@foreseerobotics.com', label: 'Email' },
   ];
 
   const mission = locale === 'en' 
@@ -28,7 +27,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
     : '引领具身人工智能革命。我们开发前沿的机器人解决方案，连接人工智能与物理世界。';
 
   return (
-    <footer className="bg-brand-deep text-brand-silver">
+    <footer className="bg-industrial-carbon text-gray-400 border-t border-industrial-border">
       <Container className="py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -44,23 +43,23 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">
               {mission}
             </p>
-            <p className="mt-4 text-sm font-semibold text-brand-amber">
+            <p className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange">
               {locale === 'en' 
-                ? 'Foresee the Future, Act with Intelligence' 
+                ? 'FORESEE THE FUTURE, ACT WITH INTELLIGENCE' 
                 : '预见未来，智行当下'}
             </p>
 
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-brand-amber hover:text-brand-deep"
+                  className="flex h-10 w-10 items-center justify-center border border-white/10 transition-all hover:border-industrial-safety-orange hover:text-industrial-safety-orange"
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <social.icon size={20} />
+                  <social.icon size={18} />
                 </a>
               ))}
             </div>
@@ -70,7 +69,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <div className="grid gap-8 sm:grid-cols-3">
               {Object.entries(links).map(([key, section]) => (
                 <div key={key}>
-                  <h3 className="mb-4 font-semibold text-white">
+                  <h3 className="mb-4 font-mono text-xs tracking-widest uppercase text-white">
                     {section.title}
                   </h3>
                   <ul className="space-y-3">
@@ -78,7 +77,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="text-sm opacity-80 transition-all hover:opacity-100 hover:text-brand-amber"
+                          className="text-sm opacity-70 transition-all hover:opacity-100 hover:text-industrial-safety-orange"
                         >
                           {link.label}
                         </Link>
@@ -93,23 +92,23 @@ export function Footer({ locale = 'en' }: FooterProps) {
 
         <div className="mt-16 border-t border-white/10 pt-8">
           <div className="flex flex-col items-center justify-between gap-4 text-sm opacity-70 sm:flex-row">
-            <p>
+            <p className="font-mono text-[10px] tracking-wide">
               {locale === 'en'
-                ? `© ${year} Foresee Embodied Intelligence Co., Ltd. All rights reserved.`
+                ? `© ${year} FORESEE EMBODIED INTELLIGENCE CO., LTD. ALL RIGHTS RESERVED.`
                 : `© ${year} 知来具身智能科技有限公司 版权所有`}
             </p>
-            <div className="flex gap-6">
+            <div className="flex gap-6 font-mono text-[10px] tracking-wide uppercase">
               <Link 
                 href="/privacy" 
-                className="transition-opacity hover:opacity-100 hover:text-brand-amber"
+                className="transition-opacity hover:opacity-100 hover:text-industrial-safety-orange"
               >
-                {locale === 'en' ? 'Privacy Policy' : '隐私政策'}
+                {locale === 'en' ? 'PRIVACY' : '隐私政策'}
               </Link>
               <Link 
                 href="/terms" 
-                className="transition-opacity hover:opacity-100 hover:text-brand-amber"
+                className="transition-opacity hover:opacity-100 hover:text-industrial-safety-orange"
               >
-                {locale === 'en' ? 'Terms of Service' : '服务条款'}
+                {locale === 'en' ? 'TERMS' : '服务条款'}
               </Link>
             </div>
           </div>

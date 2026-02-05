@@ -13,9 +13,9 @@ const content = {
     title: 'Proven in Top-Tier Automotive Production Lines',
     description: 'Our robots are currently deployed in leading automotive factories, ensuring zero-defect production for Tier-1 suppliers.',
     stats: [
-      { value: '50+', label: 'Production Lines' },
-      { value: '99.9%', label: 'Inspection Accuracy' },
-      { value: '24/7', label: 'Continuous Operation' },
+      { value: '50+', label: 'PRODUCTION LINES' },
+      { value: '99.9%', label: 'ACCURACY' },
+      { value: '24/7', label: 'OPERATION' },
     ],
   },
   zh: {
@@ -40,28 +40,39 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
   const t = content[locale];
 
   return (
-    <Section className="bg-gradient-to-b from-gray-50 to-white dark:from-brand-black/50 dark:to-brand-black">
+    <Section className="bg-industrial-lab-white border-y border-industrial-border">
+      {/* Crosshair divider at top */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+        <span className="font-mono text-industrial-muted text-xl bg-industrial-lab-white px-4">+</span>
+      </div>
+      
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-brand-deep dark:text-white md:text-4xl">
+        <h2 className="text-3xl font-bold text-industrial-carbon md:text-4xl tracking-tight">
           {t.title}
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-industrial-muted">
           {t.description}
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
         {clientLogos.map((client, index) => {
           const Icon = client.icon;
           return (
             <div
               key={index}
-              className="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-brand-amber hover:shadow-md dark:border-gray-700 dark:bg-brand-black/50 dark:hover:border-brand-amber"
+              className="group relative flex flex-col items-center justify-center border border-industrial-border bg-white p-6 transition-all hover:border-industrial-safety-orange"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 transition-colors group-hover:bg-brand-amber/10 dark:bg-gray-800 dark:group-hover:bg-brand-amber/20">
-                <Icon className="h-8 w-8 text-gray-400 transition-colors group-hover:text-brand-amber dark:text-gray-500" />
+              {/* Corner brackets */}
+              <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
+              
+              <div className="flex h-14 w-14 items-center justify-center border border-industrial-border transition-colors group-hover:border-industrial-safety-orange">
+                <Icon className="h-7 w-7 text-industrial-muted transition-colors group-hover:text-industrial-safety-orange" />
               </div>
-              <span className="mt-3 text-center text-sm font-medium text-gray-500 dark:text-gray-400">
+              <span className="mt-3 text-center font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
                 {client.name}
               </span>
             </div>
@@ -69,13 +80,13 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
         })}
       </div>
 
-      <div className="mt-12 grid grid-cols-3 gap-8 rounded-2xl bg-brand-deep p-8 dark:bg-brand-deep/80">
+      <div className="mt-12 grid grid-cols-3 gap-px bg-industrial-border border border-industrial-border">
         {t.stats.map((stat, index) => (
-          <div key={index} className="text-center">
-            <div className="text-3xl font-bold text-brand-amber md:text-4xl">
+          <div key={index} className="bg-industrial-carbon text-center py-8 px-4">
+            <div className="font-mono text-3xl font-semibold text-industrial-safety-orange md:text-4xl tracking-tight">
               {stat.value}
             </div>
-            <div className="mt-1 text-sm text-gray-300 md:text-base">
+            <div className="mt-2 font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
               {stat.label}
             </div>
           </div>

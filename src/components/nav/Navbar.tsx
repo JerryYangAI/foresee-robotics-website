@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Wordmark } from '@/components/brand/Wordmark';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Container } from '@/components/ui/Container';
 import { navItems } from '@/data/nav';
@@ -22,7 +21,7 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
   const items = navItems[locale];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-brand-black/80">
+    <nav className="sticky top-0 z-50 border-b border-industrial-border bg-industrial-lab-white/95 backdrop-blur-sm dark:border-industrial-border dark:bg-industrial-carbon/95">
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
@@ -35,19 +34,21 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
             />
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-sm font-medium transition-colors hover:text-brand-blue dark:hover:text-brand-amber',
+                  'font-mono text-[11px] tracking-widest uppercase px-4 py-2 transition-colors',
                   pathname === item.href
-                    ? 'text-brand-blue dark:text-brand-amber'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'text-industrial-safety-orange'
+                    : 'text-industrial-muted hover:text-industrial-carbon dark:hover:text-white'
                 )}
               >
-                {item.label}
+                <span className="text-industrial-border">[</span>
+                {' '}{item.label}{' '}
+                <span className="text-industrial-border">]</span>
               </Link>
             ))}
           </div>
@@ -57,49 +58,51 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
               <ThemeToggle />
               <button
                 onClick={() => onLocaleChange?.(locale === 'en' ? 'zh' : 'en')}
-                className="flex h-9 items-center gap-1.5 rounded-md px-3 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-brand-blue dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-brand-amber"
+                className="flex h-9 items-center gap-1.5 border border-industrial-border px-3 font-mono text-[11px] tracking-widest uppercase text-industrial-muted transition-colors hover:border-industrial-safety-orange hover:text-industrial-safety-orange"
                 aria-label="Change language"
               >
-                <Globe size={16} />
+                <Globe size={14} />
                 <span>{locale === 'en' ? '中文' : 'EN'}</span>
               </button>
             </div>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 md:hidden"
+              className="flex h-9 w-9 items-center justify-center border border-industrial-border transition-colors hover:border-industrial-safety-orange md:hidden"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-gray-200 py-4 dark:border-gray-800 md:hidden">
+          <div className="border-t border-industrial-border py-4 md:hidden">
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  'block py-2 text-sm font-medium',
+                  'block py-3 font-mono text-xs tracking-widest uppercase',
                   pathname === item.href
-                    ? 'text-brand-blue dark:text-brand-amber'
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'text-industrial-safety-orange'
+                    : 'text-industrial-muted'
                 )}
               >
-                {item.label}
+                <span className="text-industrial-border">[</span>
+                {' '}{item.label}{' '}
+                <span className="text-industrial-border">]</span>
               </Link>
             ))}
-            <div className="mt-4 flex items-center gap-2 border-t border-gray-200 pt-4 dark:border-gray-800">
+            <div className="mt-4 flex items-center gap-2 border-t border-industrial-border pt-4">
               <ThemeToggle />
               <button
                 onClick={() => onLocaleChange?.(locale === 'en' ? 'zh' : 'en')}
-                className="flex h-9 items-center gap-1.5 rounded-md px-3 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-brand-blue dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-brand-amber"
+                className="flex h-9 items-center gap-1.5 border border-industrial-border px-3 font-mono text-[11px] tracking-widest uppercase text-industrial-muted transition-colors hover:border-industrial-safety-orange hover:text-industrial-safety-orange"
                 aria-label="Change language"
               >
-                <Globe size={16} />
+                <Globe size={14} />
                 <span>{locale === 'en' ? '中文' : 'EN'}</span>
               </button>
             </div>

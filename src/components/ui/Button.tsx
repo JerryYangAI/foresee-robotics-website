@@ -3,19 +3,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center font-mono text-xs tracking-widest uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-industrial-safety-orange focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-brand-blue text-white hover:bg-brand-blue/90 dark:bg-brand-amber dark:text-brand-black dark:hover:bg-brand-amber/90',
-        secondary: 'bg-brand-silver text-brand-black hover:bg-brand-silver/80',
-        outline: 'border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white dark:border-brand-amber dark:text-brand-amber dark:hover:bg-brand-amber dark:hover:text-brand-black',
-        ghost: 'hover:bg-brand-blue/10 text-brand-blue dark:hover:bg-brand-amber/10 dark:text-brand-amber',
+        primary: 'bg-industrial-safety-orange text-white hover:bg-orange-600 border-0',
+        secondary: 'bg-industrial-carbon text-white hover:bg-industrial-carbon-light border-0',
+        outline: 'border border-industrial-border text-industrial-carbon hover:border-industrial-safety-orange hover:text-industrial-safety-orange bg-transparent',
+        ghost: 'hover:bg-industrial-border/20 text-industrial-carbon bg-transparent',
+        industrial: 'border border-industrial-border bg-transparent text-industrial-carbon hover:bg-industrial-carbon hover:text-white',
       },
       size: {
-        sm: 'h-9 px-3 text-sm',
-        md: 'h-11 px-6 text-base',
-        lg: 'h-14 px-8 text-lg',
+        sm: 'h-9 px-4 text-[10px]',
+        md: 'h-11 px-6 text-xs',
+        lg: 'h-14 px-8 text-xs',
       },
     },
     defaultVariants: {

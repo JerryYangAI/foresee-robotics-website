@@ -14,57 +14,113 @@ const content = {
   en: {
     title: 'Leading Embodied AI Robotics for Automotive Manufacturing',
     subtitle: 'From Fly-Scan Seat Inspection to Industrial Grinding—bringing advanced AI vision and control to your production line.',
-    cta1: 'Explore Solutions',
-    cta2: 'Contact Us',
+    cta1: 'EXPLORE SOLUTIONS',
+    cta2: 'CONTACT US',
+    status: 'STATUS: OPERATIONAL',
   },
   zh: {
     title: '领先的汽车制造具身智能机器人解决方案',
     subtitle: '从 Fly-Scan 座椅检测到工业打磨——将先进的 AI 视觉与控制技术带入您的生产线。',
     cta1: '了解解决方案',
     cta2: '联系我们',
+    status: '状态：运行中',
   },
 };
 
 export function Hero({ locale = 'en' }: HeroProps) {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white dark:from-brand-black dark:via-brand-black/80 dark:to-brand-black">
-      <Container className="py-20 md:py-32">
+    <section className="relative min-h-screen overflow-hidden bg-industrial-carbon no-grid">
+      {/* Subtle grid overlay for carbon section */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, #ffffff 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+        }}
+      />
+      
+      {/* Corner brackets decoration */}
+      <div className="absolute top-8 left-8 w-12 h-12 border-l-2 border-t-2 border-industrial-safety-orange opacity-60" />
+      <div className="absolute top-8 right-8 w-12 h-12 border-r-2 border-t-2 border-industrial-safety-orange opacity-60" />
+      <div className="absolute bottom-8 left-8 w-12 h-12 border-l-2 border-b-2 border-industrial-safety-orange opacity-60" />
+      <div className="absolute bottom-8 right-8 w-12 h-12 border-r-2 border-b-2 border-industrial-safety-orange opacity-60" />
+
+      <Container className="relative z-10 py-20 md:py-32">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
           {/* Left Column: Content */}
           <div className="z-10">
-            <h1 className="text-4xl font-bold leading-tight text-brand-deep dark:text-white md:text-5xl lg:text-6xl">
+            {/* Status Badge */}
+            <div className="inline-flex items-center gap-2 mb-8">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
+                {content[locale].status}
+              </span>
+            </div>
+            
+            <h1 className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl tracking-tight">
               {content[locale].title}
             </h1>
 
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-300 md:text-xl">
+            <p className="mt-6 text-lg text-gray-400 md:text-xl leading-relaxed">
               {content[locale].subtitle}
             </p>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/solutions"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-blue hover:shadow-lg dark:bg-brand-amber dark:text-brand-deep dark:hover:bg-brand-amber/90"
+                className="group inline-flex items-center justify-center gap-2 bg-industrial-safety-orange px-8 py-4 font-mono text-xs tracking-widest uppercase text-white transition-all hover:bg-orange-600"
               >
                 {content[locale].cta1}
                 <ArrowRight
-                  size={18}
+                  size={16}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </Link>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand-deep px-6 py-3 text-base font-semibold text-brand-deep transition-all hover:bg-brand-deep hover:text-white dark:border-brand-amber dark:text-brand-amber dark:hover:bg-brand-amber dark:hover:text-brand-deep"
+                className="inline-flex items-center justify-center gap-2 border border-white/30 px-8 py-4 font-mono text-xs tracking-widest uppercase text-white transition-all hover:bg-white/10 hover:border-white/50"
               >
                 {content[locale].cta2}
               </Link>
+            </div>
+            
+            {/* Tech specs line */}
+            <div className="mt-12 pt-8 border-t border-white/10">
+              <div className="flex flex-wrap gap-8">
+                <div>
+                  <div className="font-mono text-2xl md:text-3xl font-semibold text-industrial-safety-orange">99.9%</div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted mt-1">ACCURACY</div>
+                </div>
+                <div>
+                  <div className="font-mono text-2xl md:text-3xl font-semibold text-industrial-safety-orange">50+</div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted mt-1">PRODUCTION LINES</div>
+                </div>
+                <div>
+                  <div className="font-mono text-2xl md:text-3xl font-semibold text-industrial-safety-orange">24/7</div>
+                  <div className="font-mono text-[10px] tracking-widest uppercase text-industrial-muted mt-1">OPERATION</div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Column: Robot Image */}
           <div className="relative">
             <div className="relative aspect-square w-full max-w-2xl mx-auto">
-              <div className="relative h-full w-full rounded-2xl overflow-hidden shadow-2xl">
+              {/* Frame decoration */}
+              <div className="absolute -inset-4 border border-white/10" />
+              <div className="absolute -top-2 -left-2 w-4 h-4 border-l-2 border-t-2 border-industrial-safety-orange" />
+              <div className="absolute -top-2 -right-2 w-4 h-4 border-r-2 border-t-2 border-industrial-safety-orange" />
+              <div className="absolute -bottom-2 -left-2 w-4 h-4 border-l-2 border-b-2 border-industrial-safety-orange" />
+              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-r-2 border-b-2 border-industrial-safety-orange" />
+              
+              <div className="relative h-full w-full overflow-hidden">
                 <Image
                   src="/fly-scan-robot.png"
                   alt="Fly-Scan Robot - Foresee Embodied Intelligence"
@@ -73,19 +129,16 @@ export function Hero({ locale = 'en' }: HeroProps) {
                   className="object-cover"
                   priority
                 />
-
-                {/* Glow effect */}
-                <div className="absolute inset-0 -z-10 bg-gradient-radial from-brand-amber/20 via-transparent to-transparent blur-3xl" />
               </div>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Background decorative elements */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/4 top-0 h-96 w-96 rounded-full bg-brand-amber/5 blur-3xl" />
-        <div className="absolute -right-1/4 bottom-0 h-96 w-96 rounded-full bg-brand-blue/5 blur-3xl" />
+      {/* Crosshair at bottom */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center pb-8">
+        <div className="w-px h-12 bg-gradient-to-b from-transparent to-industrial-safety-orange/50" />
+        <span className="font-mono text-industrial-safety-orange text-lg mt-2">+</span>
       </div>
     </section>
   );
