@@ -126,10 +126,17 @@ src/
   - **Color System**: Updated to Lab White/Carbon Black with Safety Orange accents
   - **Typography**: Implemented Inter + JetBrains Mono font system
   - **Hero Section**: Carbon black background with white text and orange CTA
-  - **Engineering Grid**: Added subtle 40px graph-paper background pattern
-  - **Tech Decorations**: Corner brackets on cards, crosshair dividers
+  - **Engineering Blueprint Grid**: 
+    - Primary 40px grid at 8% opacity
+    - Secondary 10px fine grid at 3% opacity
+    - Coordinate labels (X:0.000 Y:0.000 Z:0.000) for CAD feel
+  - **Tech Decorations**: 
+    - Corner brackets on Hero, cards, and sections
+    - Crosshair markers (+) at section corners
+    - TechnicalDivider component with `// SECTION 01` labels
+    - BlueprintFrame and CornerMarkers utility components
   - **Navigation**: Updated to monospace [ BRACKET ] style links
-  - **All Components Updated**: Navbar, Footer, Hero, TrustedBy, UseCases, Button, Badge, Card, Section
+  - **All Components Updated**: Navbar, Footer, Hero, TrustedBy, UseCases, FeatureGrid, Button, Badge, Card, Section, CrosshairDivider
 
 - Feb 05, 2026: SEO optimization for homepage
   - **Title**: Updated to "Foresee Robotics - AI Powered Industrial Robots & Visual Inspection Systems"
