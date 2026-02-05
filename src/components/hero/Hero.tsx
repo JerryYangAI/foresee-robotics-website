@@ -12,8 +12,8 @@ interface HeroProps {
 
 const content = {
   en: {
-    title: 'Aid the world with AI',
-    subtitle: 'Let intelligence move from abstract algorithms to the real world.',
+    title: 'Leading Embodied AI Robotics for Automotive Manufacturing',
+    subtitle: 'From Fly-Scan Seat Inspection to Industrial Grinding—bringing advanced AI vision and control to your production line.',
     cta1: 'Explore Solutions',
     cta2: 'Contact Us',
   },
