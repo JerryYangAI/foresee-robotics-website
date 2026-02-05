@@ -4,6 +4,7 @@ import React from 'react';
 import { Hero } from '@/components/hero/Hero';
 import { FeatureGrid } from '@/components/features/FeatureGrid';
 import { UseCases } from '@/components/sections/UseCases';
+import { TrustedBy } from '@/components/sections/TrustedBy';
 import { useTranslation } from 'react-i18next';
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Hero locale={locale} />
       <FeatureGrid locale={locale} />
       <UseCases locale={locale} />
+      <TrustedBy locale={locale} />
     </>
   );
 }
