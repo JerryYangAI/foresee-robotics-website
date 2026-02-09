@@ -1,7 +1,7 @@
 # Foresee Embodied Intelligence Website
 
 ## Project Overview
-A sophisticated bilingual Next.js 14 company website for Foresee Embodied Intelligence Co., Ltd. (知来具身智能科技有限公司), featuring custom branding, animations, and comprehensive marketing pages.
+A bilingual (EN/ZH) corporate website for Foresee Embodied Intelligence Co., Ltd. (知来具身智能科技有限公司), showcasing embodied AI robotics solutions for automotive manufacturing. Built with Next.js 14, TypeScript, and Tailwind CSS. Design aesthetic: "DJI-Inspired Professional" - clean, modern dark theme.
 
 ## Brand Identity
 - **English Name**: Foresee Embodied Intelligence Co., Ltd.
@@ -11,47 +11,54 @@ A sophisticated bilingual Next.js 14 company website for Foresee Embodied Intell
   - EN: "Foresee the Future, Act with Intelligence"
   - ZH: "预见未来，智行当下"
 
-## Brand Design - High-Tech Laboratory Aesthetic
+## Brand Design - DJI-Inspired Professional Aesthetic
 
 ### Design Philosophy
-- **Aesthetic**: High-Tech Laboratory / Dark Space
+- **Aesthetic**: Clean, modern, premium dark theme inspired by DJI.com
 - **Always dark mode** - no light/dark toggle, theme forced in layout.tsx
-- **Sharp Industrial Geometry**: No border-radius (0px everywhere), no default box-shadows
-- **Glass morphism**: backdrop-filter blur(25px) on cards and navbar
-- **Luminous depth**: 0.5px hairline borders with Cold Blue glow on hover
+- **Rounded corners**: Cards use rounded-xl, buttons use rounded-lg
+- **Clean surfaces**: Solid dark backgrounds, no glass morphism needed
+- **Subtle depth**: Clean shadows on hover, no glow effects
 
 ### Color Palette
-- **Obsidian Blue-Black**: #05070A (primary background, deep blue-black)
+- **Background**: #111111 (main background)
+- **Surface/Cards**: #1a1a1a (card backgrounds)
 - **Space White**: #FFFFFF (headings, primary text)
-- **Body Text**: #E0E0E0 (paragraph text, readable on dark bg)
-- **Space Secondary**: #888888 (labels, meta text)
-- **Hairline Border**: rgba(255, 255, 255, 0.125) (all borders, 0.5px)
-- **Cold Blue**: #007AFF (single accent color for active states, CTAs, highlights)
-- **Surface Glass**: rgba(10, 10, 10, 0.7) (card/panel backgrounds with blur)
+- **Body Text**: #a1a1aa (paragraph text, zinc-400 equivalent)
+- **Secondary Text**: #71717a (labels, meta text, zinc-500)
+- **Border**: rgba(255, 255, 255, 0.08) (subtle borders)
+- **Accent Blue**: #007AFF (single accent color for CTAs, active states)
 
 ### Typography
-- **Headings**: Inter (bold, +3px letter-spacing on H1/H2, line-height 1.6)
-- **Body Text**: Inter (regular, 16px, line-height 1.7, color #E0E0E0)
-- **Technical Text**: JetBrains Mono (navigation, buttons, tags, HUD readouts, Cold Blue for highlights)
+- **Headings**: Inter (bold, normal letter-spacing, line-height 1.2-1.4)
+- **Body Text**: Inter (regular, 16px, line-height 1.7, color #a1a1aa)
+- **Technical Text**: JetBrains Mono (only for specific technical elements, not navigation)
 
 ### Design Elements
-- **Grain Texture**: 2% opacity SVG noise overlay on body (fixed position)
-- **Grid Pattern**: 20px gaps, 5% opacity white lines on dark background
-- **Glass Cards**: Semi-transparent bg with 25px backdrop blur, hairline borders
-- **Luminous Hover**: box-shadow: 0 0 5px rgba(0, 122, 255, 0.25) on hover
-- **HUD Readouts**: Monospace micro-text (9px) in section corners (SYS.REF, LAT/LNG, etc.)
-- **Corner Brackets**: Cold Blue viewfinder-style decorations on cards
-- **Wireframe Cards**: Glass bg, hairline borders, top-left corner block, top-right serial number
-- **Crosshair Dividers**: (+) symbols at section intersections
-- **HUD Navigation**: Bracket-wrapped links, Beijing time clock, SYSTEM ONLINE status
-- **Atmospheric Gradient**: radial-gradient(circle at center, #007AFF10, transparent 70%) behind hero images
-- **Premium Spacing**: 150px between major sections
+- **Clean Cards**: Solid bg #1a1a1a, rounded-xl, subtle border, shadow-lg on hover
+- **Clean Buttons**: rounded-lg, solid colors, subtle hover transitions
+- **Simple Dividers**: Thin horizontal lines, no crosshairs or symbols
+- **Professional Navigation**: Sans-serif links, subtle Beijing time clock, rounded language toggle
+- **Hero**: Clean layout with product image, no grid overlays or HUD elements
+- **Section Spacing**: py-20 md:py-28 (80-112px)
+
+### Design Rules (ENFORCED)
+- Background #111111 everywhere (not #05070A)
+- Cards use #1a1a1a background with rounded-xl corners
+- Borders use rgba(255,255,255,0.08) for subtle separation
+- Border-radius enabled: sm(6px), md(8px), lg(12px), xl(16px)
+- NO grid overlays, grain textures, HUD readouts, or crosshair decorators
+- NO bracket wrappers around navigation links or text
+- Body text #a1a1aa, headings #ffffff, secondary text #71717a
+- Section spacing py-20 md:py-28 (not 150px inline styles)
+- Single accent color #007AFF for CTAs and active states
+- Clean hover effects with subtle shadows, no blue glow boxes
+- Navbar: Beijing time using toLocaleString('en-GB', { timeZone: 'Asia/Shanghai' })
 
 ## Tech Stack
 - Next.js 14 with App Router
 - TypeScript
 - Tailwind CSS
-- Framer Motion (animations)
 - i18next (internationalization)
 - next-themes (forced dark)
 - React Hook Form + Zod (form validation)
@@ -61,17 +68,17 @@ A sophisticated bilingual Next.js 14 company website for Foresee Embodied Intell
 ```
 src/
   app/
-    (marketing)/ - Main marketing pages
+    (marketing)/ - Main marketing pages (Home, About, Solutions, Products, Careers, Contact, Blog)
     (legal)/ - Privacy & Terms pages
     layout.tsx - Root layout (forced dark theme)
-    globals.css - Global styles (High-Tech Lab Aesthetic)
+    globals.css - Global styles (DJI-Inspired Professional)
   components/
-    ui/ - Primitive components (Button, Card, Container, Section, etc.)
-    nav/ - Navigation components (HUD-style Navbar, MobileMenu)
+    ui/ - Primitive components (Button, Card, Container, Section, Badge, Stat, CrosshairDivider)
+    nav/ - Navigation (Navbar, MobileMenu)
     footer/ - Footer component
-    hero/ - Hero section (with atmospheric gradient)
+    hero/ - Hero section with product image
     brand/ - Brand components (Logo, Wordmark)
-    features/ - Feature grid (glass cards)
+    features/ - Feature grid
     sections/ - Reusable sections (TrustedBy, UseCases, CaseStudies)
     forms/ - Contact form
   lib/
@@ -79,55 +86,41 @@ src/
     seo.ts - SEO configuration
     utils.ts - Utility functions
   data/ - Static data (navigation, features, jobs, etc.)
-  styles/ - Theme CSS (space variables)
+  styles/ - Theme CSS
+public/
+  logo.png - Company logo
+  hero-product.png - Hero product image (yellow robot arm inspecting car seat)
 ```
 
 ## Features
-- Bilingual support (English/Chinese)
+- Bilingual support (English/Chinese) with language toggle
 - Always-dark theme (no toggle)
-- HUD-style navigation with Beijing time clock and system status
-- Glass morphism cards and panels
-- Responsive design with premium whitespace (150px sections)
+- Clean navbar with Beijing time clock and language switcher
+- Professional card-based layouts with rounded corners
+- Responsive design
 - SEO optimized
 - Contact form with validation
 - All marketing pages implemented
-- Grain texture overlay (2% opacity)
-- Atmospheric radial gradient lighting effects
+
+## Contact Information
+- Email: xiongxiao@foreseerobotics.com, jianglang@foreseerobotics.com, xujiayi@foreseerobotics.com
+- Recruitment: liuhuan@foreseerobotics.com
+- Phone: 185 2345 8776
 
 ## Development
 - Dev server runs on port 5000
 - Use `npm run dev` to start development server
 - Use `npm run build` to build for production
 
-## Design Rules (ENFORCED)
-- NO border-radius anywhere (except rounded-full for status dots)
-- Default box-shadow is none; ONLY use glow on hover: 0 0 5px rgba(0,122,255,0.25)
-- NO white backgrounds - use transparent, glass (rgba(10,10,10,0.7)), or #05070A
-- NO dark: Tailwind classes - always dark, theme forced in layout.tsx
-- Single accent: Cold Blue #007AFF only
-- All borders: 0.5px solid rgba(255,255,255,0.125) (hairline)
-- Body text: #E0E0E0 (not pure white, not gray)
-- Headings: #FFFFFF pure white
-- H1/H2: letter-spacing 3px, line-height 1.6
-- Section spacing: 150px top and bottom
-- All transitions: duration-300 ease
-- Navbar: Beijing time (BJ), not UTC
-
 ## Recent Changes
-- Feb 09, 2026: High-Tech Laboratory Aesthetic Upgrade
-  - **Background**: Changed from #000000 to obsidian blue-black #05070A
-  - **Grain Texture**: Added 2% opacity SVG noise overlay on body::before
-  - **Grid**: Changed from 40px/30% to 20px/5% opacity for subtlety
-  - **Borders**: All borders now 0.5px hairline rgba(255,255,255,0.125)
-  - **Hover Effects**: Added luminous glow box-shadow: 0 0 5px rgba(0,122,255,0.25)
-  - **Glass Effects**: All cards and navbar use backdrop-filter blur(25px)
-  - **Typography**: Body text updated to #E0E0E0 for readability
-  - **Spacing**: All major sections now 150px padding top/bottom
-  - **Navbar Clock**: Changed from UTC to Beijing time (BJ)
-  - **Hero Image**: Generated new cinematic robotic actuator render
-  - **Atmospheric Gradient**: Added radial Cold Blue gradient behind hero image
-  - **HUD Readouts**: Added micro-technical readouts in section corners
-  - **Updated**: 30+ files (globals.css, tailwind.config.ts, all components and pages)
-
-- Feb 09, 2026: Dark Space Aesthetic (superseded by High-Tech Lab)
-- Feb 09, 2026: Wireframe Card Styling, HUD Navigation, Sitemap Update
+- Feb 09, 2026: DJI-Inspired Professional Redesign
+  - Complete UI overhaul from "High-Tech Laboratory" to clean DJI-inspired look
+  - Background changed from #05070A to #111111
+  - Removed all HUD readouts, grid overlays, grain textures, crosshair dividers, corner brackets
+  - Added proper border-radius (rounded-xl cards, rounded-lg buttons)
+  - Navbar simplified: removed brackets, system status, monospace fonts
+  - Typography cleaned up: normal letter-spacing, sans-serif navigation
+  - Section spacing reduced from 150px to py-20 md:py-28
+  - Updated 20+ files across components and pages
+  - Fixed Beijing time clock to use toLocaleString with Asia/Shanghai timezone
+  - Hero image replaced with actual product photo (hero-product.png)
