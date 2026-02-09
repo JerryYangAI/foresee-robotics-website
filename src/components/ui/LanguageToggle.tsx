@@ -27,10 +27,10 @@ export function LanguageToggle() {
   if (!mounted) {
     return (
       <button
-        className="flex h-9 w-9 items-center justify-center border border-industrial-border bg-space-surface transition-colors hover:border-industrial-safety-orange"
+        className="flex h-9 w-9 items-center justify-center border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] transition-all duration-300 hover:border-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
         aria-label="Toggle language"
       >
-        <Globe size={18} className="text-industrial-muted" />
+        <Globe size={18} className="text-space-secondary" />
       </button>
     );
   }
@@ -41,11 +41,11 @@ export function LanguageToggle() {
     <div className="relative">
       <button
         onClick={() => setShowMenu(!showMenu)}
-        className="flex h-9 items-center gap-2 border border-industrial-border bg-space-surface px-3 transition-colors hover:border-industrial-safety-orange"
+        className="flex h-9 items-center gap-2 border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] px-3 transition-all duration-300 hover:border-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
         aria-label="Toggle language"
         aria-expanded={showMenu}
       >
-        <Globe size={18} className="text-industrial-muted" />
+        <Globe size={18} className="text-space-secondary" />
         <span className="font-mono text-xs tracking-widest text-white">
           {currentLang.toUpperCase()}
         </span>
@@ -63,13 +63,13 @@ export function LanguageToggle() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -10 }}
               transition={{ duration: 0.15 }}
-              className="absolute right-0 z-50 mt-2 w-32 overflow-hidden border border-industrial-border bg-space-surface"
+              className="absolute right-0 z-50 mt-2 w-32 overflow-hidden border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.95)] backdrop-blur-[25px]"
             >
               <button
                 onClick={() => handleLanguageChange('en')}
-                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-colors hover:bg-white/10 ${
+                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-all duration-300 hover:bg-white/[0.05] ${
                   currentLang === 'en'
-                    ? 'bg-industrial-safety-orange/10 font-semibold text-industrial-safety-orange'
+                    ? 'bg-space-cold-blue/10 font-semibold text-space-cold-blue'
                     : 'text-white'
                 }`}
               >
@@ -77,9 +77,9 @@ export function LanguageToggle() {
               </button>
               <button
                 onClick={() => handleLanguageChange('zh')}
-                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-colors hover:bg-white/10 ${
+                className={`flex w-full items-center gap-2 px-4 py-2 text-left font-mono text-xs tracking-wider transition-all duration-300 hover:bg-white/[0.05] ${
                   currentLang === 'zh'
-                    ? 'bg-industrial-safety-orange/10 font-semibold text-industrial-safety-orange'
+                    ? 'bg-space-cold-blue/10 font-semibold text-space-cold-blue'
                     : 'text-white'
                 }`}
               >

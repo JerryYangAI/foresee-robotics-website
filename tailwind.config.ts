@@ -27,22 +27,23 @@ const config: Config = {
     extend: {
       colors: {
         space: {
-          black: "#000000",
+          black: "#05070A",
           white: "#FFFFFF",
           secondary: "#888888",
-          border: "#333333",
+          border: "rgba(255, 255, 255, 0.125)",
           "cold-blue": "#007AFF",
-          surface: "#0A0A0A",
+          surface: "rgba(10, 10, 10, 0.7)",
           "surface-light": "#111111",
+          body: "#E0E0E0",
         },
         industrial: {
-          "lab-white": "#000000",
-          carbon: "#000000",
+          "lab-white": "#05070A",
+          carbon: "#05070A",
           "carbon-light": "#111111",
           "safety-orange": "#007AFF",
           "laser-blue": "#007AFF",
-          border: "#333333",
-          "border-dark": "#333333",
+          border: "rgba(255, 255, 255, 0.125)",
+          "border-dark": "rgba(255, 255, 255, 0.08)",
           muted: "#888888",
           "muted-dark": "#666666",
         },
@@ -51,7 +52,7 @@ const config: Config = {
           silver: "#888888",
           amber: "#007AFF",
           blue: "#007AFF",
-          black: "#000000",
+          black: "#05070A",
           white: "#FFFFFF",
         },
         bg: "var(--bg)",
@@ -108,6 +109,7 @@ const config: Config = {
         "0": "0",
         "1": "1px",
         "2": "2px",
+        hair: "0.5px",
       },
       boxShadow: {
         none: "none",
@@ -121,12 +123,15 @@ const config: Config = {
         brand: "none",
         industrial: "none",
         "industrial-hover": "none",
+        "glow-blue": "0 0 5px rgba(0, 122, 255, 0.25)",
+        "glow-blue-strong": "0 0 15px rgba(0, 122, 255, 0.3)",
       },
       spacing: {
         18: "4.5rem",
         88: "22rem",
         128: "32rem",
-        grid: "40px",
+        grid: "20px",
+        section: "150px",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-in-out",
@@ -167,7 +172,7 @@ const config: Config = {
         DEFAULT: {
           css: {
             maxWidth: "65ch",
-            color: "#FFFFFF",
+            color: "#E0E0E0",
             a: {
               color: "#007AFF",
               "&:hover": {

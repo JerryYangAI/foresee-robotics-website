@@ -23,7 +23,8 @@ export default function SolutionsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // SOLUTIONS</div>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -35,12 +36,13 @@ export default function SolutionsPage() {
 
       <VideoShowcase videos={videos} />
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // APPLICATIONS</div>
         <Container>
           <div className="space-y-24">
             {productCategories.map((category, categoryIndex) => (
               <div key={category.id} className="space-y-12">
-                <div className="border-l-4 border-industrial-safety-orange pl-6">
+                <div className="border-l-4 border-space-cold-blue pl-6">
                   <h2 className="text-3xl font-bold text-white md:text-4xl">
                     {category.name[locale]}
                   </h2>
@@ -61,13 +63,13 @@ export default function SolutionsPage() {
                           <h3 className="text-2xl font-bold text-white">
                             {application.name[locale]}
                           </h3>
-                          <p className="mt-6 text-lg leading-relaxed text-industrial-muted">
+                          <p className="mt-6 text-lg leading-relaxed text-space-body">
                             {application.description[locale]}
                           </p>
                         </div>
 
                         <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
-                          <div className="aspect-video overflow-hidden border border-industrial-border bg-industrial-lab-white">
+                          <div className="aspect-video overflow-hidden border-[0.5px] border-white/[0.125]" style={{ background: '#05070A' }}>
                             <div className="relative h-full w-full">
                               <Image
                                 src={application.image}
@@ -85,7 +87,7 @@ export default function SolutionsPage() {
                 </div>
 
                 {categoryIndex < productCategories.length - 1 && (
-                  <div className="border-t border-industrial-border pt-8" />
+                  <div className="border-t border-[0.5px] border-white/[0.125] pt-8" />
                 )}
               </div>
             ))}

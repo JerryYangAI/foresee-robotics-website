@@ -65,7 +65,8 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // ABOUT</div>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -75,7 +76,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // MISSION</div>
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="space-y-12">
@@ -83,7 +85,7 @@ export default function AboutPage() {
                 <h2 className="text-3xl font-bold text-white">
                   {content[locale].mission.title}
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
+                <p className="mt-4 text-lg leading-relaxed text-space-body">
                   {content[locale].mission.content}
                 </p>
               </div>
@@ -92,7 +94,7 @@ export default function AboutPage() {
                 <h2 className="text-3xl font-bold text-white">
                   {content[locale].vision.title}
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
+                <p className="mt-4 text-lg leading-relaxed text-space-body">
                   {content[locale].vision.content}
                 </p>
               </div>
@@ -101,7 +103,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // VALUES</div>
         <Container>
           <div className="text-center">
             <h2 className="text-3xl font-bold text-white md:text-4xl">
@@ -115,15 +118,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={index}
-                  className="group border border-industrial-border bg-space-surface p-6 text-center transition-colors hover:border-industrial-safety-orange"
+                  className="group border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 text-center transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
                 >
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center border border-industrial-border text-industrial-muted group-hover:border-industrial-safety-orange group-hover:text-industrial-safety-orange transition-colors">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary group-hover:border-white/20 group-hover:text-space-cold-blue transition-all duration-300">
                     <Icon className="h-8 w-8" />
                   </div>
                   <h3 className="mt-4 text-xl font-bold text-white">
                     {value.title[locale]}
                   </h3>
-                  <p className="mt-2 text-sm text-industrial-muted">
+                  <p className="mt-2 text-sm text-space-body">
                     {value.description[locale]}
                   </p>
                 </div>

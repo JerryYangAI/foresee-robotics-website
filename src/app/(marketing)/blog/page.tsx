@@ -66,39 +66,41 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // BLOG</div>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-industrial-muted">
+            <p className="mt-6 text-lg text-space-body">
               {content[locale].subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // ARTICLES</div>
         <Container>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, index) => (
               <div
                 key={index}
-                className="group overflow-hidden border border-industrial-border bg-space-surface transition-colors hover:border-industrial-safety-orange"
+                className="group overflow-hidden border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
               >
-                <div className="aspect-video w-full bg-gradient-to-br from-industrial-carbon/5 to-industrial-safety-orange/5" />
+                <div className="aspect-video w-full bg-gradient-to-br from-space-black/5 to-space-cold-blue/5" />
                 <div className="p-6">
-                  <div className="mb-3 inline-block border border-industrial-safety-orange px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-safety-orange">
+                  <div className="mb-3 inline-block border-[0.5px] border-space-cold-blue px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-space-cold-blue">
                     {post.category[locale]}
                   </div>
                   <h3 className="text-xl font-bold text-white">
                     {post.title[locale]}
                   </h3>
-                  <p className="mt-3 text-industrial-muted">
+                  <p className="mt-3 text-space-body">
                     {post.excerpt[locale]}
                   </p>
-                  <div className="mt-4 flex items-center gap-4 font-mono text-xs text-industrial-muted">
+                  <div className="mt-4 flex items-center gap-4 font-mono text-xs text-space-secondary">
                     <span className="flex items-center gap-1">
                       <Calendar size={14} />
                       {post.date}
@@ -108,7 +110,7 @@ export default function BlogPage() {
                       {post.readTime}
                     </span>
                   </div>
-                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange transition-colors hover:text-[#0066DD]">
+                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-space-cold-blue transition-all duration-300 hover:text-space-cold-blue">
                     {content[locale].readMore} →
                   </button>
                 </div>

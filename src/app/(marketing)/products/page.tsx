@@ -24,20 +24,22 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // PRODUCTS</div>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-industrial-muted max-w-3xl mx-auto">
+            <p className="mt-6 text-lg text-space-body max-w-3xl mx-auto">
               {content[locale].subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // CATALOG</div>
         <Container>
           <div className="space-y-24">
             {products.map((product, index) => {
@@ -61,10 +63,10 @@ export default function ProductsPage() {
                           key={featureIndex}
                           className="flex items-start gap-3"
                         >
-                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center border border-industrial-border">
-                            <Check className="h-3 w-3 text-industrial-safety-orange" />
+                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center border-[0.5px] border-white/[0.125]">
+                            <Check className="h-3 w-3 text-space-cold-blue" />
                           </div>
-                          <p className="text-lg leading-relaxed text-industrial-muted">
+                          <p className="text-lg leading-relaxed text-space-body">
                             {feature.text[locale]}
                           </p>
                         </div>
@@ -73,7 +75,7 @@ export default function ProductsPage() {
                   </div>
 
                   <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
-                    <div className="aspect-square overflow-hidden border border-industrial-border bg-industrial-lab-white">
+                    <div className="aspect-square overflow-hidden border-[0.5px] border-white/[0.125]" style={{ background: '#05070A' }}>
                       <div className="relative h-full w-full">
                         <Image
                           src={product.image}

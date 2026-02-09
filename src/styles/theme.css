@@ -2,13 +2,14 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Roboto Mono', 'SF Mono', monospace;
 
-  --space-black: #000000;
+  --space-black: #05070A;
   --space-white: #FFFFFF;
   --space-secondary: #888888;
-  --space-border: #333333;
+  --space-border: rgba(255, 255, 255, 0.125);
   --space-cold-blue: #007AFF;
-  --space-surface: #0A0A0A;
+  --space-surface: rgba(10, 10, 10, 0.7);
   --space-surface-light: #111111;
+  --space-body: #E0E0E0;
 
   --gradient-primary: linear-gradient(135deg, var(--space-cold-blue), #00C6FF);
   --gradient-subtle: linear-gradient(180deg, transparent, rgba(51, 51, 51, 0.15));

@@ -3,15 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center font-mono text-xs tracking-widest uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-industrial-safety-orange focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center font-mono text-xs tracking-widest uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-cold-blue focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-industrial-safety-orange text-white hover:bg-[#0066DD] border-0',
-        secondary: 'bg-industrial-carbon text-white hover:bg-industrial-carbon-light border-0',
-        outline: 'border border-industrial-border text-white hover:border-industrial-safety-orange hover:text-industrial-safety-orange bg-transparent',
-        ghost: 'hover:bg-industrial-border/20 text-white bg-transparent',
-        industrial: 'border border-industrial-border bg-transparent text-white hover:bg-industrial-carbon hover:text-white',
+        primary: 'bg-space-cold-blue text-white hover:bg-[#0066DD] hover:shadow-[0_0_15px_rgba(0,122,255,0.3)] border-0',
+        secondary: 'bg-[#0A0A0A] text-white hover:bg-[#151515] border-[0.5px] border-white/[0.125]',
+        outline: 'border-[0.5px] border-white/[0.125] text-white hover:border-space-cold-blue hover:text-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)] bg-transparent',
+        ghost: 'hover:bg-white/[0.03] text-white bg-transparent',
+        industrial: 'border-[0.5px] border-white/[0.125] bg-transparent text-white hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]',
       },
       size: {
         sm: 'h-9 px-4 text-[10px]',

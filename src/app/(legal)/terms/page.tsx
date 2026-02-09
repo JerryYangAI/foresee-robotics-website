@@ -11,12 +11,13 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-industrial-carbon to-space-surface py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // TERMS</div>
         <Container>
           <div className="mx-auto max-w-4xl">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
               <span className="block">Terms of Service</span>
-              <span className="mt-2 block text-space-secondary">
+              <span className="mt-2 block text-space-body">
                 服务条款
               </span>
             </h1>
@@ -27,7 +28,8 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // AGREEMENT</div>
         <Container>
           <div className="prose prose-lg mx-auto max-w-4xl">
             <h2>English</h2>

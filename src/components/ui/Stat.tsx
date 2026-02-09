@@ -11,7 +11,7 @@ interface StatProps {
 export function Stat({ value, label, description, className }: StatProps) {
   return (
     <div className={cn('text-center', className)}>
-      <div className="text-4xl font-bold text-industrial-safety-orange md:text-5xl">
+      <div className="text-4xl font-bold text-space-cold-blue md:text-5xl">
         {value}
       </div>
       <div className="mt-2 text-lg font-semibold text-white">

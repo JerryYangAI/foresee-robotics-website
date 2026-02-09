@@ -27,8 +27,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
     : '引领具身人工智能革命。我们开发前沿的机器人解决方案，连接人工智能与物理世界。';
 
   return (
-    <footer className="bg-industrial-carbon text-space-secondary border-t border-industrial-border">
-      <Container className="py-32">
+    <footer className="text-space-body border-t border-white/[0.08]" style={{ background: '#05070A' }}>
+      <Container style={{ paddingTop: '150px', paddingBottom: '80px' }}>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
@@ -40,10 +40,10 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 className="h-12 w-auto"
               />
             </div>
-            <p className="mt-6 max-w-md text-sm leading-relaxed opacity-90">
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-space-body opacity-90">
               {mission}
             </p>
-            <p className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange">
+            <p className="mt-4 font-mono text-xs tracking-widest uppercase text-space-cold-blue">
               {locale === 'en' 
                 ? 'FORESEE THE FUTURE, ACT WITH INTELLIGENCE' 
                 : '预见未来，智行当下'}
@@ -54,7 +54,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="flex h-10 w-10 items-center justify-center border border-white/10 transition-all hover:border-industrial-safety-orange hover:text-industrial-safety-orange"
+                  className="flex h-10 w-10 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary transition-all duration-300 hover:border-space-cold-blue hover:text-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -77,7 +77,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="text-sm opacity-70 transition-all hover:opacity-100 hover:text-industrial-safety-orange"
+                          className="text-sm text-space-secondary transition-all duration-300 hover:text-space-cold-blue"
                         >
                           {link.label}
                         </Link>
@@ -90,8 +90,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-sm opacity-70 sm:flex-row">
+        <div className="mt-16 border-t border-white/[0.08] pt-8">
+          <div className="flex flex-col items-center justify-between gap-4 text-sm text-space-secondary sm:flex-row">
             <p className="font-mono text-[10px] tracking-wide">
               {locale === 'en'
                 ? `© ${year} FORESEE EMBODIED INTELLIGENCE CO., LTD. ALL RIGHTS RESERVED.`
@@ -100,13 +100,13 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <div className="flex gap-6 font-mono text-[10px] tracking-wide uppercase">
               <Link 
                 href="/privacy" 
-                className="transition-opacity hover:opacity-100 hover:text-industrial-safety-orange"
+                className="transition-all duration-300 hover:text-space-cold-blue"
               >
                 {locale === 'en' ? 'PRIVACY' : '隐私政策'}
               </Link>
               <Link 
                 href="/terms" 
-                className="transition-opacity hover:opacity-100 hover:text-industrial-safety-orange"
+                className="transition-all duration-300 hover:text-space-cold-blue"
               >
                 {locale === 'en' ? 'TERMS' : '服务条款'}
               </Link>

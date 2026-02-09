@@ -35,20 +35,22 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
+      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // CONTACT</div>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
-            <p className="mt-6 text-lg text-industrial-muted">
+            <p className="mt-6 text-lg text-space-body">
               {content[locale].subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-space-surface py-32 md:py-48">
+      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // FORM</div>
         <Container>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
@@ -63,15 +65,15 @@ export default function ContactPage() {
                 {content[locale].infoTitle}
               </h2>
               <div className="space-y-4">
-                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
+                <div className="flex items-start gap-4 border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300">
+                  <div className="flex h-12 w-12 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary">
                     <Mail className="h-6 w-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-white">
                       {content[locale].email}
                     </h3>
-                    <div className="mt-1 space-y-1 text-industrial-muted font-mono text-sm">
+                    <div className="mt-1 space-y-1 text-space-body font-mono text-sm">
                       <p>xiongxiao@foreseerobotics.com</p>
                       <p>jianglang@foreseerobotics.com</p>
                       <p>xujiayi@foreseerobotics.com</p>
@@ -79,29 +81,29 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
+                <div className="flex items-start gap-4 border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300">
+                  <div className="flex h-12 w-12 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary">
                     <Phone className="h-6 w-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-white">
                       {content[locale].phone}
                     </h3>
-                    <p className="mt-1 text-industrial-muted font-mono text-sm">
+                    <p className="mt-1 text-space-body font-mono text-sm">
                       185 2345 8776 {locale === 'zh' ? '熊先生' : 'Mr. Xiong'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
+                <div className="flex items-start gap-4 border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300">
+                  <div className="flex h-12 w-12 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-white">
                       {content[locale].office}
                     </h3>
-                    <div className="mt-1 space-y-1 text-industrial-muted">
+                    <div className="mt-1 space-y-1 text-space-body">
                       {content[locale].locations.map((location, index) => (
                         <p key={index}>{location}</p>
                       ))}

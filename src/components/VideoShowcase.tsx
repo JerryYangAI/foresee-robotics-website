@@ -22,13 +22,13 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
   const [videoStates, setVideoStates] = useState<Record<string, VideoState>>({});
 
   return (
-    <section className="py-32 bg-industrial-lab-white">
+    <section style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             {locale === 'zh' ? '产品视频展示' : 'Product Video Showcase'}
           </h2>
-          <p className="text-lg text-industrial-muted max-w-3xl mx-auto">
+          <p className="text-lg text-space-body max-w-3xl mx-auto">
             {locale === 'zh'
               ? '观看我们的智能机器人在实际应用中的表现'
               : 'Watch our intelligent robots in action'}
@@ -39,13 +39,13 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
           {videos.map((video) => (
             <div
               key={video.id}
-              className="group bg-space-surface border border-industrial-border overflow-hidden hover:border-industrial-safety-orange transition-colors duration-300"
+              className="group bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] border-[0.5px] border-white/[0.125] overflow-hidden transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
             >
-              <div className="relative aspect-video bg-industrial-carbon">
+              <div className="relative aspect-video" style={{ background: '#05070A' }}>
                 {playingVideo === video.id ? (
                   <div className="relative w-full h-full">
                     {videoStates[video.id]?.loading && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-industrial-carbon z-10">
+                      <div className="absolute inset-0 flex items-center justify-center z-10" style={{ background: '#05070A' }}>
                         <div className="text-center">
                           <Loader2 className="w-12 h-12 text-white animate-spin mx-auto mb-3" />
                           <p className="text-white text-sm">
@@ -55,7 +55,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                       </div>
                     )}
                     {videoStates[video.id]?.error && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-industrial-carbon z-10">
+                      <div className="absolute inset-0 flex items-center justify-center z-10" style={{ background: '#05070A' }}>
                         <div className="text-center px-4">
                           <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
                           <p className="text-white text-sm mb-2">
@@ -69,7 +69,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                               setVideoStates(prev => ({ ...prev, [video.id]: { loading: false, error: false } }));
                               setPlayingVideo(null);
                             }}
-                            className="mt-4 px-4 py-2 bg-white/20 hover:bg-white/30 text-white text-sm transition-colors border border-white/30"
+                            className="mt-4 px-4 py-2 bg-white/20 hover:bg-white/30 text-white text-sm transition-all duration-300 border-[0.5px] border-white/[0.125]"
                           >
                             {locale === 'zh' ? '返回' : 'Go Back'}
                           </button>
@@ -113,18 +113,19 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                   </div>
                 ) : (
                   <div
-                    className="w-full h-full flex items-center justify-center cursor-pointer bg-industrial-carbon"
+                    className="w-full h-full flex items-center justify-center cursor-pointer"
+                    style={{ background: '#05070A' }}
                     onClick={() => setPlayingVideo(video.id)}
                   >
                     {video.thumbnailUrl ? (
                       <img
                         src={video.thumbnailUrl}
                         alt={video.title[locale]}
-                        className="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity"
+                        className="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300"
                       />
                     ) : (
                       <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 border-2 border-white/30 flex items-center justify-center group-hover:border-industrial-safety-orange transition-colors">
+                        <div className="w-16 h-16 border-[0.5px] border-white/30 flex items-center justify-center group-hover:border-space-cold-blue group-hover:shadow-[0_0_5px_rgba(0,122,255,0.25)] transition-all duration-300">
                           <Play className="w-8 h-8 text-white ml-1" fill="white" />
                         </div>
                         <p className="text-white mt-4 text-sm font-mono uppercase tracking-wider">
@@ -146,7 +147,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                 <h3 className="text-xl font-bold text-white mb-3">
                   {video.title[locale]}
                 </h3>
-                <p className="text-industrial-muted leading-relaxed">
+                <p className="text-space-body leading-relaxed">
                   {video.description[locale]}
                 </p>
               </div>

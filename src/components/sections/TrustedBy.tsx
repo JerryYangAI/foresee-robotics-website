@@ -40,56 +40,61 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
   const t = content[locale];
 
   return (
-    <Section className="bg-industrial-lab-white border-y border-industrial-border">
+    <section className="relative border-y border-white/[0.08]" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
+      <div className="absolute top-8 left-8 hud-readout hidden md:block">MODULE // PARTNERS</div>
+      <div className="absolute top-8 right-8 hud-readout hidden md:block">TRUST INDEX: 98.7%</div>
+
       <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-        <span className="font-mono text-industrial-muted text-xl bg-industrial-lab-white px-4">+</span>
+        <span className="font-mono text-space-secondary text-xl px-4" style={{ background: '#05070A' }}>+</span>
       </div>
       
-      <div className="text-center">
-        <h2 className="text-3xl font-bold text-white md:text-4xl tracking-tight">
-          {t.title}
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-industrial-muted">
-          {t.description}
-        </p>
-      </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold text-white md:text-4xl tracking-tight">
+            {t.title}
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-space-body">
+            {t.description}
+          </p>
+        </div>
 
-      <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {clientLogos.map((client, index) => {
-          const Icon = client.icon;
-          return (
-            <div
-              key={index}
-              className="group relative flex flex-col items-center justify-center border border-industrial-border bg-transparent p-6 transition-all hover:border-industrial-safety-orange"
-            >
-              <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
-              
-              <div className="flex h-14 w-14 items-center justify-center border border-industrial-border transition-colors group-hover:border-industrial-safety-orange">
-                <Icon className="h-7 w-7 text-industrial-muted transition-colors group-hover:text-industrial-safety-orange" />
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {clientLogos.map((client, index) => {
+            const Icon = client.icon;
+            return (
+              <div
+                key={index}
+                className="group relative flex flex-col items-center justify-center border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+              >
+                <div className="absolute top-0 left-0 w-3 h-3 border-l-[0.5px] border-t-[0.5px] border-space-cold-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 right-0 w-3 h-3 border-r-[0.5px] border-t-[0.5px] border-space-cold-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 left-0 w-3 h-3 border-l-[0.5px] border-b-[0.5px] border-space-cold-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 right-0 w-3 h-3 border-r-[0.5px] border-b-[0.5px] border-space-cold-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                <div className="flex h-14 w-14 items-center justify-center border-[0.5px] border-white/[0.125] transition-all duration-300 group-hover:border-space-cold-blue group-hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]">
+                  <Icon className="h-7 w-7 text-space-secondary transition-colors duration-300 group-hover:text-space-cold-blue" />
+                </div>
+                <span className="mt-3 text-center font-mono text-[10px] tracking-widest uppercase text-space-secondary">
+                  {client.name}
+                </span>
               </div>
-              <span className="mt-3 text-center font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
-                {client.name}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      <div className="mt-12 grid grid-cols-3 gap-px bg-industrial-border border border-industrial-border">
-        {t.stats.map((stat, index) => (
-          <div key={index} className="bg-industrial-carbon text-center py-8 px-4">
-            <div className="font-mono text-3xl font-semibold text-industrial-safety-orange md:text-4xl tracking-tight">
-              {stat.value}
+        <div className="mt-12 grid grid-cols-3 gap-px border-[0.5px] border-white/[0.125]" style={{ background: 'rgba(255,255,255,0.125)' }}>
+          {t.stats.map((stat, index) => (
+            <div key={index} className="text-center py-8 px-4" style={{ background: '#05070A' }}>
+              <div className="font-mono text-3xl font-semibold text-space-cold-blue md:text-4xl tracking-tight">
+                {stat.value}
+              </div>
+              <div className="mt-2 font-mono text-[10px] tracking-widest uppercase text-space-secondary">
+                {stat.label}
+              </div>
             </div>
-            <div className="mt-2 font-mono text-[10px] tracking-widest uppercase text-industrial-muted">
-              {stat.label}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
