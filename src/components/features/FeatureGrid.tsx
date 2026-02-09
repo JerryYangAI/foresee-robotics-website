@@ -10,15 +10,12 @@ interface FeatureGridProps {
 
 export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
   return (
-    <section className="relative overflow-hidden no-grid" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-      <div className="absolute top-8 left-8 hud-readout hidden md:block">MODULE // TECH</div>
-      <div className="absolute top-8 right-8 hud-readout hidden md:block">REV 2.4.1</div>
-
+    <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
       <Container>
         <div className="text-center">
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-space-cold-blue">
-              {locale === 'en' ? '// TECHNOLOGY' : '// 技术实力'}
+            <span className="text-sm font-medium text-space-cold-blue">
+              {locale === 'en' ? 'Technology' : '技术实力'}
             </span>
           </div>
           <h2 className="text-3xl font-bold text-white md:text-4xl tracking-tight">
@@ -38,15 +35,13 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
             return (
               <div
                 key={feature.id}
-                className="group relative border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+                className="group relative border border-white/[0.08] bg-[#1a1a1a] rounded-xl p-6 transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg"
               >
-                <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-white/[0.125] group-hover:bg-space-cold-blue transition-colors duration-300" />
-                
-                <div className="absolute top-3 right-3 font-mono text-[10px] tracking-widest text-space-secondary">
+                <div className="absolute top-4 right-4 text-xs font-medium text-space-secondary">
                   {String(index + 1).padStart(2, '0')}
                 </div>
 
-                <div className="mb-4 mt-2 inline-flex items-center justify-center w-10 h-10 border-[0.5px] border-white/[0.125] transition-all duration-300 group-hover:border-space-cold-blue group-hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]">
+                <div className="mb-4 mt-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/[0.05] transition-all duration-300 group-hover:bg-space-cold-blue/10">
                   <IconComponent
                     size={20}
                     className="text-space-secondary transition-colors duration-300 group-hover:text-space-cold-blue"
@@ -65,11 +60,6 @@ export function FeatureGrid({ locale = 'en' }: FeatureGridProps) {
           })}
         </div>
       </Container>
-
-      <div className="absolute top-8 left-8 font-mono text-white/10 text-sm">+</div>
-      <div className="absolute top-8 right-8 font-mono text-white/10 text-sm">+</div>
-      <div className="absolute bottom-8 left-8 font-mono text-white/10 text-sm">+</div>
-      <div className="absolute bottom-8 right-8 font-mono text-white/10 text-sm">+</div>
     </section>
   );
 }

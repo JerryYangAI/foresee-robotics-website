@@ -8,23 +8,15 @@ interface CardProps {
   brackets?: boolean;
 }
 
-export function Card({ children, className, hover = false, brackets = false }: CardProps) {
+export function Card({ children, className, hover = false }: CardProps) {
   return (
     <div
       className={cn(
-        'relative border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6',
-        hover && 'transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]',
+        'relative border border-white/[0.08] bg-[#1a1a1a] rounded-xl p-6',
+        hover && 'transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg',
         className
       )}
     >
-      {brackets && (
-        <>
-          <div className="absolute top-0 left-0 w-4 h-4 border-l-[0.5px] border-t-[0.5px] border-space-cold-blue" />
-          <div className="absolute top-0 right-0 w-4 h-4 border-r-[0.5px] border-t-[0.5px] border-space-cold-blue" />
-          <div className="absolute bottom-0 left-0 w-4 h-4 border-l-[0.5px] border-b-[0.5px] border-space-cold-blue" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-r-[0.5px] border-b-[0.5px] border-space-cold-blue" />
-        </>
-      )}
       {children}
     </div>
   );
@@ -34,12 +26,10 @@ export function CardIndustrial({ children, className }: { children: React.ReactN
   return (
     <div
       className={cn(
-        'relative border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]',
+        'relative border border-white/[0.08] bg-[#1a1a1a] rounded-xl p-6 transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg',
         className
       )}
     >
-      <div className="absolute top-0 left-0 w-4 h-4 border-l-[0.5px] border-t-[0.5px] border-space-cold-blue" />
-      <div className="absolute bottom-0 right-0 w-4 h-4 border-r-[0.5px] border-b-[0.5px] border-space-cold-blue" />
       {children}
     </div>
   );

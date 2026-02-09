@@ -3,20 +3,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center font-mono text-xs tracking-widest uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-cold-blue focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center text-sm font-medium rounded-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-space-cold-blue focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-space-cold-blue text-white hover:bg-[#0066DD] hover:shadow-[0_0_15px_rgba(0,122,255,0.3)] border-0',
-        secondary: 'bg-[#0A0A0A] text-white hover:bg-[#151515] border-[0.5px] border-white/[0.125]',
-        outline: 'border-[0.5px] border-white/[0.125] text-white hover:border-space-cold-blue hover:text-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)] bg-transparent',
-        ghost: 'hover:bg-white/[0.03] text-white bg-transparent',
-        industrial: 'border-[0.5px] border-white/[0.125] bg-transparent text-white hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]',
+        primary: 'bg-space-cold-blue text-white hover:bg-[#0066DD] border-0',
+        secondary: 'bg-[#1a1a1a] text-white hover:bg-[#222222] border border-white/[0.08] rounded-lg',
+        outline: 'border border-white/[0.08] text-white hover:border-white/[0.2] hover:bg-white/[0.03] bg-transparent rounded-lg',
+        ghost: 'hover:bg-white/[0.05] text-white bg-transparent rounded-lg',
+        industrial: 'border border-white/[0.08] bg-transparent text-white hover:border-white/[0.2] hover:bg-white/[0.03] rounded-lg',
       },
       size: {
-        sm: 'h-9 px-4 text-[10px]',
-        md: 'h-11 px-6 text-xs',
-        lg: 'h-14 px-8 text-xs',
+        sm: 'h-9 px-4 text-xs',
+        md: 'h-11 px-6 text-sm',
+        lg: 'h-14 px-8 text-sm',
       },
     },
     defaultVariants: {

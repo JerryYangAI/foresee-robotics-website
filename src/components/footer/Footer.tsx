@@ -27,8 +27,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
     : '引领具身人工智能革命。我们开发前沿的机器人解决方案，连接人工智能与物理世界。';
 
   return (
-    <footer className="text-space-body border-t border-white/[0.08]" style={{ background: '#05070A' }}>
-      <Container style={{ paddingTop: '150px', paddingBottom: '80px' }}>
+    <footer className="text-space-body border-t border-white/[0.06]" style={{ background: '#141414' }}>
+      <Container className="py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
@@ -40,12 +40,12 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 className="h-12 w-auto"
               />
             </div>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-space-body opacity-90">
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-space-body">
               {mission}
             </p>
-            <p className="mt-4 font-mono text-xs tracking-widest uppercase text-space-cold-blue">
+            <p className="mt-4 text-sm font-medium text-space-cold-blue">
               {locale === 'en' 
-                ? 'FORESEE THE FUTURE, ACT WITH INTELLIGENCE' 
+                ? 'Foresee the Future, Act with Intelligence' 
                 : '预见未来，智行当下'}
             </p>
 
@@ -54,7 +54,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="flex h-10 w-10 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary transition-all duration-300 hover:border-space-cold-blue hover:text-space-cold-blue hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] text-space-secondary transition-all duration-300 hover:border-white/[0.15] hover:text-white hover:bg-white/[0.04]"
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -69,7 +69,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <div className="grid gap-8 sm:grid-cols-3">
               {Object.entries(links).map(([key, section]) => (
                 <div key={key}>
-                  <h3 className="mb-4 font-mono text-xs tracking-widest uppercase text-white">
+                  <h3 className="mb-4 text-sm font-semibold text-white">
                     {section.title}
                   </h3>
                   <ul className="space-y-3">
@@ -77,7 +77,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="text-sm text-space-secondary transition-all duration-300 hover:text-space-cold-blue"
+                          className="text-sm text-space-secondary transition-all duration-200 hover:text-white"
                         >
                           {link.label}
                         </Link>
@@ -90,25 +90,25 @@ export function Footer({ locale = 'en' }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-white/[0.08] pt-8">
+        <div className="mt-16 border-t border-white/[0.06] pt-8">
           <div className="flex flex-col items-center justify-between gap-4 text-sm text-space-secondary sm:flex-row">
-            <p className="font-mono text-[10px] tracking-wide">
+            <p className="text-xs">
               {locale === 'en'
-                ? `© ${year} FORESEE EMBODIED INTELLIGENCE CO., LTD. ALL RIGHTS RESERVED.`
+                ? `© ${year} Foresee Embodied Intelligence Co., Ltd. All rights reserved.`
                 : `© ${year} 知来具身智能科技有限公司 版权所有`}
             </p>
-            <div className="flex gap-6 font-mono text-[10px] tracking-wide uppercase">
+            <div className="flex gap-6 text-xs">
               <Link 
                 href="/privacy" 
-                className="transition-all duration-300 hover:text-space-cold-blue"
+                className="transition-all duration-200 hover:text-white"
               >
-                {locale === 'en' ? 'PRIVACY' : '隐私政策'}
+                {locale === 'en' ? 'Privacy' : '隐私政策'}
               </Link>
               <Link 
                 href="/terms" 
-                className="transition-all duration-300 hover:text-space-cold-blue"
+                className="transition-all duration-200 hover:text-white"
               >
-                {locale === 'en' ? 'TERMS' : '服务条款'}
+                {locale === 'en' ? 'Terms' : '服务条款'}
               </Link>
             </div>
           </div>

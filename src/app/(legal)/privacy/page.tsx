@@ -11,8 +11,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // PRIVACY</div>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="mx-auto max-w-4xl">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -28,8 +27,7 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // POLICY</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="prose prose-lg mx-auto max-w-4xl">
             <h2>English</h2>

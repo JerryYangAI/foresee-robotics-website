@@ -92,7 +92,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mb-6 flex items-center gap-3 border border-green-500/30 bg-green-500/10 p-4 text-green-400"
+            className="mb-6 flex items-center gap-3 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-green-400"
           >
             <CheckCircle size={20} />
             <p className="text-sm font-medium">{t.success}</p>
@@ -113,7 +113,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
             type="text"
             {...register('name')}
             placeholder={t.namePlaceholder}
-            className="w-full border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none placeholder:text-space-secondary"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#1a1a1a] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none focus:ring-2 focus:ring-space-cold-blue/10 placeholder:text-space-secondary"
           />
           {errors.name && (
             <p className="mt-1 text-sm text-red-400">
@@ -134,7 +134,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
             type="email"
             {...register('email')}
             placeholder={t.emailPlaceholder}
-            className="w-full border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none placeholder:text-space-secondary"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#1a1a1a] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none focus:ring-2 focus:ring-space-cold-blue/10 placeholder:text-space-secondary"
           />
           {errors.email && (
             <p className="mt-1 text-sm text-red-400">
@@ -155,7 +155,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
             type="text"
             {...register('company')}
             placeholder={t.companyPlaceholder}
-            className="w-full border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none placeholder:text-space-secondary"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#1a1a1a] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none focus:ring-2 focus:ring-space-cold-blue/10 placeholder:text-space-secondary"
           />
           {errors.company && (
             <p className="mt-1 text-sm text-red-400">
@@ -176,7 +176,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
             rows={6}
             {...register('message')}
             placeholder={t.messagePlaceholder}
-            className="w-full resize-none border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none placeholder:text-space-secondary"
+            className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#1a1a1a] px-4 py-3 text-white transition-all duration-300 focus:border-space-cold-blue focus:outline-none focus:ring-2 focus:ring-space-cold-blue/10 placeholder:text-space-secondary"
           />
           {errors.message && (
             <p className="mt-1 text-sm text-red-400">
@@ -188,7 +188,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex w-full items-center justify-center gap-2 bg-space-cold-blue px-6 py-3 font-mono text-xs tracking-widest uppercase text-white transition-all duration-300 hover:bg-[#0066DD] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-space-cold-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#0066DD] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {isSubmitting ? t.sending : t.submit}
           <Send

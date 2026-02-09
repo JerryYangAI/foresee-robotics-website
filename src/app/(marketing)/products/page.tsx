@@ -24,8 +24,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // PRODUCTS</div>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -38,8 +37,7 @@ export default function ProductsPage() {
         </Container>
       </section>
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // CATALOG</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="space-y-24">
             {products.map((product, index) => {
@@ -63,7 +61,7 @@ export default function ProductsPage() {
                           key={featureIndex}
                           className="flex items-start gap-3"
                         >
-                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center border-[0.5px] border-white/[0.125]">
+                          <div className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-space-cold-blue/10">
                             <Check className="h-3 w-3 text-space-cold-blue" />
                           </div>
                           <p className="text-lg leading-relaxed text-space-body">
@@ -75,7 +73,7 @@ export default function ProductsPage() {
                   </div>
 
                   <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
-                    <div className="aspect-square overflow-hidden border-[0.5px] border-white/[0.125]" style={{ background: '#05070A' }}>
+                    <div className="aspect-square overflow-hidden rounded-xl border border-white/[0.08]" style={{ background: '#1a1a1a' }}>
                       <div className="relative h-full w-full">
                         <Image
                           src={product.image}

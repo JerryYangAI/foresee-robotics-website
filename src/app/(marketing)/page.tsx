@@ -15,11 +15,11 @@ export default function HomePage() {
   return (
     <>
       <Hero locale={locale} />
-      <TechnicalDivider section="01" label={locale === 'en' ? 'CAPABILITIES' : '核心能力'} />
+      <TechnicalDivider />
       <FeatureGrid locale={locale} />
-      <TechnicalDivider section="02" label={locale === 'en' ? 'APPLICATIONS' : '应用案例'} />
+      <TechnicalDivider />
       <UseCases locale={locale} />
-      <TechnicalDivider section="03" label={locale === 'en' ? 'TRUSTED BY' : '客户信赖'} />
+      <TechnicalDivider />
       <TrustedBy locale={locale} />
     </>
   );

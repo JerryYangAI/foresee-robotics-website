@@ -65,8 +65,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // ABOUT</div>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -76,8 +75,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // MISSION</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="space-y-12">
@@ -103,8 +101,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // VALUES</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="text-center">
             <h2 className="text-3xl font-bold text-white md:text-4xl">
@@ -118,9 +115,9 @@ export default function AboutPage() {
               return (
                 <div
                   key={index}
-                  className="group border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-6 text-center transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+                  className="group border border-white/[0.08] bg-[#1a1a1a] rounded-xl p-6 text-center transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg"
                 >
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center border-[0.5px] border-white/[0.125] text-space-secondary group-hover:border-white/20 group-hover:text-space-cold-blue transition-all duration-300">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-white/[0.05] text-space-secondary group-hover:bg-space-cold-blue/10 group-hover:text-space-cold-blue transition-all duration-300">
                     <Icon className="h-8 w-8" />
                   </div>
                   <h3 className="mt-4 text-xl font-bold text-white">

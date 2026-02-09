@@ -23,8 +23,7 @@ export default function SolutionsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // SOLUTIONS</div>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -36,8 +35,7 @@ export default function SolutionsPage() {
 
       <VideoShowcase videos={videos} />
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // APPLICATIONS</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="space-y-24">
             {productCategories.map((category, categoryIndex) => (
@@ -69,7 +67,7 @@ export default function SolutionsPage() {
                         </div>
 
                         <div className={`${isEven ? '' : 'lg:col-start-1 lg:row-start-1'}`}>
-                          <div className="aspect-video overflow-hidden border-[0.5px] border-white/[0.125]" style={{ background: '#05070A' }}>
+                          <div className="aspect-video overflow-hidden rounded-xl border border-white/[0.08]" style={{ background: '#1a1a1a' }}>
                             <div className="relative h-full w-full">
                               <Image
                                 src={application.image}
@@ -87,7 +85,7 @@ export default function SolutionsPage() {
                 </div>
 
                 {categoryIndex < productCategories.length - 1 && (
-                  <div className="border-t border-[0.5px] border-white/[0.125] pt-8" />
+                  <div className="border-t border-white/[0.08] pt-8" />
                 )}
               </div>
             ))}

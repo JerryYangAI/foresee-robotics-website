@@ -16,7 +16,7 @@ export function MobileMenu({ locale = 'en', onClose }: MobileMenuProps) {
   const items = navItems[locale];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[rgba(5,7,10,0.95)] backdrop-blur-[25px] md:hidden">
+    <div className="fixed inset-0 z-50 bg-[#111111]/95 backdrop-blur-xl md:hidden">
       <div className="flex h-full flex-col p-6">
         {items.map((item) => (
           <Link
@@ -24,10 +24,10 @@ export function MobileMenu({ locale = 'en', onClose }: MobileMenuProps) {
             href={item.href}
             onClick={onClose}
             className={cn(
-              'py-4 text-lg font-medium transition-all duration-300',
+              'py-4 text-lg font-medium transition-all duration-200 rounded-lg px-3',
               pathname === item.href
-                ? 'text-space-cold-blue'
-                : 'text-space-secondary hover:text-space-cold-blue'
+                ? 'text-white bg-white/[0.06]'
+                : 'text-space-secondary hover:text-white'
             )}
           >
             {item.label}

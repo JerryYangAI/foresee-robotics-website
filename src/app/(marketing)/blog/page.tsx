@@ -66,8 +66,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // BLOG</div>
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white md:text-5xl">
@@ -80,18 +79,17 @@ export default function BlogPage() {
         </Container>
       </section>
 
-      <section className="relative" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-        <div className="absolute top-8 left-8 hud-readout hidden md:block">SECTION // ARTICLES</div>
+      <section className="relative py-20 md:py-28" style={{ background: '#111111' }}>
         <Container>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, index) => (
               <div
                 key={index}
-                className="group overflow-hidden border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+                className="group overflow-hidden border border-white/[0.08] bg-[#1a1a1a] rounded-xl transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg"
               >
-                <div className="aspect-video w-full bg-gradient-to-br from-space-black/5 to-space-cold-blue/5" />
+                <div className="aspect-video w-full bg-gradient-to-br from-[#1a1a1a] to-space-cold-blue/5" />
                 <div className="p-6">
-                  <div className="mb-3 inline-block border-[0.5px] border-space-cold-blue px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-space-cold-blue">
+                  <div className="mb-3 inline-block rounded-full border border-space-cold-blue/30 bg-space-cold-blue/5 px-3 py-1 text-xs font-medium text-space-cold-blue">
                     {post.category[locale]}
                   </div>
                   <h3 className="text-xl font-bold text-white">
@@ -100,7 +98,7 @@ export default function BlogPage() {
                   <p className="mt-3 text-space-body">
                     {post.excerpt[locale]}
                   </p>
-                  <div className="mt-4 flex items-center gap-4 font-mono text-xs text-space-secondary">
+                  <div className="mt-4 flex items-center gap-4 text-xs text-space-secondary">
                     <span className="flex items-center gap-1">
                       <Calendar size={14} />
                       {post.date}
@@ -110,7 +108,7 @@ export default function BlogPage() {
                       {post.readTime}
                     </span>
                   </div>
-                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-space-cold-blue transition-all duration-300 hover:text-space-cold-blue">
+                  <button className="mt-4 text-sm font-medium text-space-cold-blue transition-all duration-300 hover:text-white">
                     {content[locale].readMore} →
                   </button>
                 </div>

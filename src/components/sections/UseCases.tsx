@@ -12,15 +12,12 @@ interface UseCasesProps {
 
 export function UseCases({ locale = 'en' }: UseCasesProps) {
   return (
-    <section className="relative overflow-hidden no-grid" style={{ background: '#05070A', paddingTop: '150px', paddingBottom: '150px' }}>
-      <div className="absolute top-8 left-8 hud-readout hidden md:block">MODULE // APPLICATIONS</div>
-      <div className="absolute bottom-8 right-8 hud-readout hidden md:block">CASES: {useCases.length}</div>
-
+    <section className="relative overflow-hidden py-20 md:py-28" style={{ background: '#111111' }}>
       <Container>
         <div className="text-center">
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-space-cold-blue">
-              {locale === 'en' ? '// APPLICATIONS' : '// 应用场景'}
+            <span className="text-sm font-medium text-space-cold-blue">
+              {locale === 'en' ? 'Applications' : '应用场景'}
             </span>
           </div>
           <h2 className="text-3xl font-bold text-white md:text-4xl tracking-tight">
@@ -37,11 +34,9 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
           {useCases.map((useCase, index) => (
             <div
               key={useCase.id}
-              className="group relative border-[0.5px] border-white/[0.125] bg-[rgba(10,10,10,0.7)] backdrop-blur-[25px] p-8 transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_5px_rgba(0,122,255,0.25)]"
+              className="group relative border border-white/[0.08] bg-[#1a1a1a] rounded-xl p-8 transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg"
             >
-              <div className="absolute top-0 left-0 w-2.5 h-2.5 bg-white/[0.125] group-hover:bg-space-cold-blue transition-colors duration-300" />
-
-              <div className="absolute top-4 right-4 font-mono text-[10px] tracking-widest text-space-secondary">
+              <div className="absolute top-4 right-4 text-xs font-medium text-space-secondary">
                 {String(index + 1).padStart(2, '0')}
               </div>
 
@@ -55,11 +50,9 @@ export function UseCases({ locale = 'en' }: UseCasesProps) {
 
                 <Link
                   href={`/solutions#${useCase.anchor}`}
-                  className="group/link mt-6 inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-white transition-all duration-300 hover:text-space-cold-blue"
+                  className="group/link mt-6 inline-flex items-center gap-2 text-sm font-medium text-white transition-all duration-300 hover:text-space-cold-blue"
                 >
-                  <span className="text-white/20">[</span>
-                  {locale === 'en' ? 'VIEW SOLUTION' : '查看方案'}
-                  <span className="text-white/20">]</span>
+                  {locale === 'en' ? 'View Solution' : '查看方案'}
                   <ArrowRight
                     size={14}
                     className="transition-transform group-hover/link:translate-x-1"
