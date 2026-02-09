@@ -6,7 +6,6 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     container: {
       center: true,
@@ -27,23 +26,32 @@ const config: Config = {
     },
     extend: {
       colors: {
+        space: {
+          black: "#000000",
+          white: "#FFFFFF",
+          secondary: "#888888",
+          border: "#333333",
+          "cold-blue": "#007AFF",
+          surface: "#0A0A0A",
+          "surface-light": "#111111",
+        },
         industrial: {
-          "lab-white": "#F8FAFC",
-          carbon: "#171717",
-          "carbon-light": "#262626",
-          "safety-orange": "#F97316",
-          "laser-blue": "#2563EB",
-          border: "#E2E8F0",
-          "border-dark": "#374151",
-          muted: "#94A3B8",
-          "muted-dark": "#64748B",
+          "lab-white": "#000000",
+          carbon: "#000000",
+          "carbon-light": "#111111",
+          "safety-orange": "#007AFF",
+          "laser-blue": "#007AFF",
+          border: "#333333",
+          "border-dark": "#333333",
+          muted: "#888888",
+          "muted-dark": "#666666",
         },
         brand: {
-          deep: "var(--brand-deep)",
-          silver: "var(--brand-silver)",
-          amber: "var(--brand-amber)",
-          blue: "#002B5B",
-          black: "#111111",
+          deep: "#007AFF",
+          silver: "#888888",
+          amber: "#007AFF",
+          blue: "#007AFF",
+          black: "#000000",
           white: "#FFFFFF",
         },
         bg: "var(--bg)",
@@ -159,26 +167,26 @@ const config: Config = {
         DEFAULT: {
           css: {
             maxWidth: "65ch",
-            color: "var(--fg)",
+            color: "#FFFFFF",
             a: {
-              color: "#F97316",
+              color: "#007AFF",
               "&:hover": {
-                color: "#EA580C",
+                color: "#0066DD",
               },
             },
             h1: {
-              color: "var(--fg)",
-              letterSpacing: "-0.025em",
+              color: "#FFFFFF",
+              letterSpacing: "3px",
             },
             h2: {
-              color: "var(--fg)",
-              letterSpacing: "-0.025em",
+              color: "#FFFFFF",
+              letterSpacing: "3px",
             },
             h3: {
-              color: "var(--fg)",
+              color: "#FFFFFF",
             },
             h4: {
-              color: "var(--fg)",
+              color: "#FFFFFF",
             },
           },
         },

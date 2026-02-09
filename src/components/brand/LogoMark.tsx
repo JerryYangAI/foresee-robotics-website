@@ -32,7 +32,7 @@ export function LogoMark({
           className="flex-shrink-0"
         />
         <span
-          className="font-bold uppercase tracking-wider text-brand-deep dark:text-brand-amber"
+          className="font-bold uppercase tracking-wider text-industrial-safety-orange"
           style={{ fontSize: size * 0.4, letterSpacing: '0.15em' }}
         >
           FORESEE

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Container } from '@/components/ui/Container';
 import { navItems } from '@/data/nav';
 import { cn } from '@/lib/utils';
@@ -68,7 +67,7 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
   const items = navItems[locale];
 
   return (
-    <nav className="sticky top-0 z-50 border-y border-industrial-border bg-industrial-lab-white/80 backdrop-blur-md dark:border-industrial-border-dark dark:bg-industrial-carbon/80">
+    <nav className="sticky top-0 z-50 border-y border-industrial-border bg-industrial-lab-white/80 backdrop-blur-md">
       <Container>
         <div className="flex h-14 items-center justify-between">
           <Link href="/" className="flex items-center gap-3 flex-shrink-0">
@@ -77,7 +76,7 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
               alt="知来具身 Foresee Robotics Logo" 
               width={140} 
               height={48}
-              className="h-8 w-auto dark:invert-0 invert"
+              className="h-8 w-auto"
               priority
             />
           </Link>
@@ -91,7 +90,7 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
                   'font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 transition-colors',
                   pathname === item.href
                     ? 'text-industrial-safety-orange'
-                    : 'text-industrial-muted hover:text-industrial-carbon dark:hover:text-white'
+                    : 'text-industrial-muted hover:text-white'
                 )}
               >
                 <span className="text-industrial-border">[</span>
@@ -110,7 +109,6 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
 
             <div className="hidden items-center gap-2 md:flex">
               <div className="h-4 w-px bg-industrial-border hidden lg:block"></div>
-              <ThemeToggle />
               <button
                 onClick={() => onLocaleChange?.(locale === 'en' ? 'zh' : 'en')}
                 className="flex h-8 items-center gap-1.5 border border-industrial-border px-2.5 font-mono text-[10px] tracking-widest uppercase text-industrial-muted transition-colors hover:border-industrial-safety-orange hover:text-industrial-safety-orange"
@@ -156,7 +154,6 @@ export function Navbar({ locale = 'en', onLocaleChange }: NavbarProps) {
               </Link>
             ))}
             <div className="mt-4 flex items-center gap-2 border-t border-industrial-border pt-4">
-              <ThemeToggle />
               <button
                 onClick={() => onLocaleChange?.(locale === 'en' ? 'zh' : 'en')}
                 className="flex h-8 items-center gap-1.5 border border-industrial-border px-2.5 font-mono text-[10px] tracking-widest uppercase text-industrial-muted transition-colors hover:border-industrial-safety-orange hover:text-industrial-safety-orange"

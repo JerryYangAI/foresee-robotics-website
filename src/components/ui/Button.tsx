@@ -7,11 +7,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-industrial-safety-orange text-white hover:bg-orange-600 border-0',
+        primary: 'bg-industrial-safety-orange text-white hover:bg-[#0066DD] border-0',
         secondary: 'bg-industrial-carbon text-white hover:bg-industrial-carbon-light border-0',
-        outline: 'border border-industrial-border text-industrial-carbon hover:border-industrial-safety-orange hover:text-industrial-safety-orange bg-transparent',
-        ghost: 'hover:bg-industrial-border/20 text-industrial-carbon bg-transparent',
-        industrial: 'border border-industrial-border bg-transparent text-industrial-carbon hover:bg-industrial-carbon hover:text-white',
+        outline: 'border border-industrial-border text-white hover:border-industrial-safety-orange hover:text-industrial-safety-orange bg-transparent',
+        ghost: 'hover:bg-industrial-border/20 text-white bg-transparent',
+        industrial: 'border border-industrial-border bg-transparent text-white hover:bg-industrial-carbon hover:text-white',
       },
       size: {
         sm: 'h-9 px-4 text-[10px]',

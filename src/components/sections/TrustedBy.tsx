@@ -41,13 +41,12 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
 
   return (
     <Section className="bg-industrial-lab-white border-y border-industrial-border">
-      {/* Crosshair divider at top */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
         <span className="font-mono text-industrial-muted text-xl bg-industrial-lab-white px-4">+</span>
       </div>
       
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-industrial-carbon md:text-4xl tracking-tight">
+        <h2 className="text-3xl font-bold text-white md:text-4xl tracking-tight">
           {t.title}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-industrial-muted">
@@ -61,9 +60,8 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
           return (
             <div
               key={index}
-              className="group relative flex flex-col items-center justify-center border border-industrial-border bg-white p-6 transition-all hover:border-industrial-safety-orange"
+              className="group relative flex flex-col items-center justify-center border border-industrial-border bg-transparent p-6 transition-all hover:border-industrial-safety-orange"
             >
-              {/* Corner brackets */}
               <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-industrial-safety-orange opacity-0 group-hover:opacity-100 transition-opacity" />

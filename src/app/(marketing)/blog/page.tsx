@@ -66,10 +66,10 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
+            <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-industrial-muted">
@@ -79,20 +79,20 @@ export default function BlogPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
+      <section className="bg-space-surface py-32 md:py-48">
         <Container>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, index) => (
               <div
                 key={index}
-                className="group overflow-hidden border border-industrial-border bg-white transition-colors hover:border-industrial-carbon dark:border-gray-800 dark:bg-gray-900"
+                className="group overflow-hidden border border-industrial-border bg-space-surface transition-colors hover:border-industrial-safety-orange"
               >
                 <div className="aspect-video w-full bg-gradient-to-br from-industrial-carbon/5 to-industrial-safety-orange/5" />
                 <div className="p-6">
                   <div className="mb-3 inline-block border border-industrial-safety-orange px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-industrial-safety-orange">
                     {post.category[locale]}
                   </div>
-                  <h3 className="text-xl font-bold text-industrial-carbon dark:text-white">
+                  <h3 className="text-xl font-bold text-white">
                     {post.title[locale]}
                   </h3>
                   <p className="mt-3 text-industrial-muted">
@@ -108,7 +108,7 @@ export default function BlogPage() {
                       {post.readTime}
                     </span>
                   </div>
-                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange transition-colors hover:text-orange-600">
+                  <button className="mt-4 font-mono text-xs tracking-widest uppercase text-industrial-safety-orange transition-colors hover:text-[#0066DD]">
                     {content[locale].readMore} →
                   </button>
                 </div>

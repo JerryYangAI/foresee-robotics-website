@@ -12,17 +12,17 @@ export function Card({ children, className, hover = false, brackets = false }: C
   return (
     <div
       className={cn(
-        'relative border border-industrial-border bg-white p-6 dark:border-industrial-border dark:bg-industrial-carbon',
-        hover && 'transition-all hover:border-industrial-safety-orange hover:shadow-industrial-hover',
+        'relative border border-industrial-border bg-space-surface p-6',
+        hover && 'transition-colors hover:border-space-cold-blue',
         className
       )}
     >
       {brackets && (
         <>
-          <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-industrial-safety-orange" />
-          <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-industrial-safety-orange" />
-          <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-industrial-safety-orange" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-industrial-safety-orange" />
+          <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-space-cold-blue" />
+          <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-space-cold-blue" />
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-space-cold-blue" />
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-space-cold-blue" />
         </>
       )}
       {children}
@@ -34,12 +34,12 @@ export function CardIndustrial({ children, className }: { children: React.ReactN
   return (
     <div
       className={cn(
-        'relative border border-industrial-border bg-white p-6 transition-all hover:border-industrial-safety-orange hover:shadow-industrial-hover',
+        'relative border border-industrial-border bg-space-surface p-6 transition-colors hover:border-space-cold-blue',
         className
       )}
     >
-      <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-industrial-safety-orange" />
-      <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-industrial-safety-orange" />
+      <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-space-cold-blue" />
+      <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-space-cold-blue" />
       {children}
     </div>
   );

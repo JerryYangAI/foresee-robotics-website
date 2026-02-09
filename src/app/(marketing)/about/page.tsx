@@ -65,22 +65,22 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
+            <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].pageTitle}
             </h1>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
+      <section className="bg-space-surface py-32 md:py-48">
         <Container>
           <div className="mx-auto max-w-3xl">
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white">
+                <h2 className="text-3xl font-bold text-white">
                   {content[locale].mission.title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
@@ -89,7 +89,7 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white">
+                <h2 className="text-3xl font-bold text-white">
                   {content[locale].vision.title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-industrial-muted">
@@ -101,10 +101,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-industrial-lab-white py-20 md:py-32">
+      <section className="bg-industrial-lab-white py-32 md:py-48">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-industrial-carbon md:text-4xl">
+            <h2 className="text-3xl font-bold text-white md:text-4xl">
               {content[locale].valuesTitle}
             </h2>
           </div>
@@ -115,12 +115,12 @@ export default function AboutPage() {
               return (
                 <div
                   key={index}
-                  className="group border border-industrial-border bg-white p-6 text-center transition-colors hover:border-industrial-carbon dark:border-gray-800 dark:bg-gray-900"
+                  className="group border border-industrial-border bg-space-surface p-6 text-center transition-colors hover:border-industrial-safety-orange"
                 >
                   <div className="mx-auto flex h-16 w-16 items-center justify-center border border-industrial-border text-industrial-muted group-hover:border-industrial-safety-orange group-hover:text-industrial-safety-orange transition-colors">
                     <Icon className="h-8 w-8" />
                   </div>
-                  <h3 className="mt-4 text-xl font-bold text-industrial-carbon dark:text-white">
+                  <h3 className="mt-4 text-xl font-bold text-white">
                     {value.title[locale]}
                   </h3>
                   <p className="mt-2 text-sm text-industrial-muted">

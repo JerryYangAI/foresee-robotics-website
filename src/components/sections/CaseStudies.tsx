@@ -37,12 +37,12 @@ export function CaseStudies({ locale = 'en' }: CaseStudiesProps) {
   const t = content[locale];
 
   return (
-    <Section className="bg-white dark:bg-brand-black">
+    <Section className="bg-space-surface">
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-brand-blue dark:text-brand-amber md:text-4xl">
+        <h2 className="text-3xl font-bold text-industrial-safety-orange md:text-4xl">
           {t.title}
         </h2>
-        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        <p className="mt-4 text-lg text-space-secondary">
           {t.subtitle}
         </p>
       </div>
@@ -54,7 +54,7 @@ export function CaseStudies({ locale = 'en' }: CaseStudiesProps) {
         transition={{ duration: 0.6 }}
         className="mt-12"
       >
-        <Card className="bg-gradient-to-br from-brand-blue to-brand-blue/80 dark:from-brand-amber dark:to-brand-amber/80">
+        <Card className="bg-space-cold-blue border-space-cold-blue">
           <div className="grid gap-8 md:grid-cols-4">
             {t.stats.map((stat, index) => (
               <Stat
@@ -62,7 +62,7 @@ export function CaseStudies({ locale = 'en' }: CaseStudiesProps) {
                 value={stat.value}
                 label={stat.label}
                 description={stat.description}
-                className="text-white dark:text-brand-black"
+                className="text-white"
               />
             ))}
           </div>

@@ -11,25 +11,25 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-white to-gray-50 py-20 dark:from-brand-black dark:to-brand-black/50 md:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-industrial-carbon to-space-surface py-32 md:py-48">
         <Container>
           <div className="mx-auto max-w-4xl">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+            <h1 className="text-4xl font-bold text-white md:text-5xl">
               <span className="block">Privacy Policy</span>
-              <span className="mt-2 block text-gray-600 dark:text-gray-400">
+              <span className="mt-2 block text-space-secondary">
                 隐私政策
               </span>
             </h1>
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-4 text-sm text-space-secondary">
               Last updated: {lastUpdated} / 最后更新：{lastUpdated}
             </p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-brand-black md:py-32">
+      <section className="bg-space-surface py-32 md:py-48">
         <Container>
-          <div className="prose prose-lg mx-auto max-w-4xl dark:prose-invert">
+          <div className="prose prose-lg mx-auto max-w-4xl">
             <h2>English</h2>
 
             <h3>1. Information We Collect</h3>

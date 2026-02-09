@@ -22,10 +22,10 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
   const [videoStates, setVideoStates] = useState<Record<string, VideoState>>({});
 
   return (
-    <section className="py-16 bg-industrial-lab-white">
+    <section className="py-32 bg-industrial-lab-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-industrial-carbon mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             {locale === 'zh' ? '产品视频展示' : 'Product Video Showcase'}
           </h2>
           <p className="text-lg text-industrial-muted max-w-3xl mx-auto">
@@ -39,7 +39,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
           {videos.map((video) => (
             <div
               key={video.id}
-              className="group bg-white border border-industrial-border overflow-hidden hover:border-industrial-carbon transition-colors duration-300"
+              className="group bg-space-surface border border-industrial-border overflow-hidden hover:border-industrial-safety-orange transition-colors duration-300"
             >
               <div className="relative aspect-video bg-industrial-carbon">
                 {playingVideo === video.id ? (
@@ -61,7 +61,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
                           <p className="text-white text-sm mb-2">
                             {locale === 'zh' ? '视频加载失败' : 'Failed to load video'}
                           </p>
-                          <p className="text-gray-400 text-xs">
+                          <p className="text-space-secondary text-xs">
                             {videoStates[video.id]?.errorMessage || (locale === 'zh' ? '请检查网络连接或刷新页面重试' : 'Please check your connection or refresh the page')}
                           </p>
                           <button
@@ -143,7 +143,7 @@ export default function VideoShowcase({ videos }: VideoShowcaseProps) {
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold text-industrial-carbon mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   {video.title[locale]}
                 </h3>
                 <p className="text-industrial-muted leading-relaxed">

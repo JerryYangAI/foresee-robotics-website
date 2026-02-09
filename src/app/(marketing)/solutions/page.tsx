@@ -23,10 +23,10 @@ export default function SolutionsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
+            <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
           </div>
@@ -35,13 +35,13 @@ export default function SolutionsPage() {
 
       <VideoShowcase videos={videos} />
 
-      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
+      <section className="bg-space-surface py-32 md:py-48">
         <Container>
           <div className="space-y-24">
             {productCategories.map((category, categoryIndex) => (
               <div key={category.id} className="space-y-12">
                 <div className="border-l-4 border-industrial-safety-orange pl-6">
-                  <h2 className="text-3xl font-bold text-industrial-carbon dark:text-white md:text-4xl">
+                  <h2 className="text-3xl font-bold text-white md:text-4xl">
                     {category.name[locale]}
                   </h2>
                 </div>
@@ -58,7 +58,7 @@ export default function SolutionsPage() {
                         }`}
                       >
                         <div className={`flex flex-col justify-center ${isEven ? '' : 'lg:col-start-2'}`}>
-                          <h3 className="text-2xl font-bold text-industrial-carbon dark:text-white">
+                          <h3 className="text-2xl font-bold text-white">
                             {application.name[locale]}
                           </h3>
                           <p className="mt-6 text-lg leading-relaxed text-industrial-muted">

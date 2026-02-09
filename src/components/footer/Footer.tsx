@@ -27,8 +27,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
     : '引领具身人工智能革命。我们开发前沿的机器人解决方案，连接人工智能与物理世界。';
 
   return (
-    <footer className="bg-industrial-carbon text-gray-400 border-t border-industrial-border">
-      <Container className="py-16">
+    <footer className="bg-industrial-carbon text-space-secondary border-t border-industrial-border">
+      <Container className="py-32">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">

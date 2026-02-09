@@ -12,7 +12,7 @@ interface SectionProps {
 
 export function Section({ children, className, containerClassName, id, noPadding = false }: SectionProps) {
   return (
-    <section id={id} className={cn('relative', !noPadding && 'py-16 md:py-24', className)}>
+    <section id={id} className={cn('relative', !noPadding && 'py-32 md:py-48', className)}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

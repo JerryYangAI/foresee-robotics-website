@@ -35,10 +35,10 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-industrial-lab-white py-20 md:py-32">
+      <section className="relative overflow-hidden bg-industrial-lab-white py-32 md:py-48">
         <Container>
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-industrial-carbon md:text-5xl">
+            <h1 className="text-4xl font-bold text-white md:text-5xl">
               {content[locale].title}
             </h1>
             <p className="mt-6 text-lg text-industrial-muted">
@@ -48,27 +48,27 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 dark:bg-industrial-carbon md:py-32">
+      <section className="bg-space-surface py-32 md:py-48">
         <Container>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="mb-6 text-2xl font-bold text-industrial-carbon dark:text-white">
+              <h2 className="mb-6 text-2xl font-bold text-white">
                 {content[locale].formTitle}
               </h2>
               <ContactForm locale={locale} />
             </div>
 
             <div>
-              <h2 className="mb-6 text-2xl font-bold text-industrial-carbon dark:text-white">
+              <h2 className="mb-6 text-2xl font-bold text-white">
                 {content[locale].infoTitle}
               </h2>
               <div className="space-y-4">
-                <div className="flex items-start gap-4 border border-industrial-border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted dark:border-gray-700">
+                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
+                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
                     <Mail className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-industrial-carbon dark:text-white">
+                    <h3 className="font-semibold text-white">
                       {content[locale].email}
                     </h3>
                     <div className="mt-1 space-y-1 text-industrial-muted font-mono text-sm">
@@ -79,12 +79,12 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 border border-industrial-border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted dark:border-gray-700">
+                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
+                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
                     <Phone className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-industrial-carbon dark:text-white">
+                    <h3 className="font-semibold text-white">
                       {content[locale].phone}
                     </h3>
                     <p className="mt-1 text-industrial-muted font-mono text-sm">
@@ -93,12 +93,12 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 border border-industrial-border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted dark:border-gray-700">
+                <div className="flex items-start gap-4 border border-industrial-border bg-space-surface p-6">
+                  <div className="flex h-12 w-12 items-center justify-center border border-industrial-border text-industrial-muted">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-industrial-carbon dark:text-white">
+                    <h3 className="font-semibold text-white">
                       {content[locale].office}
                     </h3>
                     <div className="mt-1 space-y-1 text-industrial-muted">

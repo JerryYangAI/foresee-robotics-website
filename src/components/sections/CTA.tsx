@@ -28,7 +28,7 @@ export function CTA({ locale = 'en' }: CTAProps) {
   const t = content[locale];
 
   return (
-    <Section className="bg-gradient-to-r from-brand-blue to-brand-blue/80 dark:from-brand-amber dark:to-brand-amber/80">
+    <Section className="bg-space-cold-blue">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -36,17 +36,17 @@ export function CTA({ locale = 'en' }: CTAProps) {
         transition={{ duration: 0.6 }}
         className="text-center"
       >
-        <h2 className="text-3xl font-bold text-white dark:text-brand-black md:text-4xl">
+        <h2 className="text-3xl font-bold text-white md:text-4xl">
           {t.title}
         </h2>
-        <p className="mt-4 text-lg text-white/90 dark:text-brand-black/80">
+        <p className="mt-4 text-lg text-white/90">
           {t.subtitle}
         </p>
         <div className="mt-8">
           <Link href="/contact">
             <Button
               size="lg"
-              className="bg-white text-brand-blue hover:bg-gray-100 dark:bg-brand-black dark:text-brand-amber dark:hover:bg-brand-black/90"
+              className="bg-space-surface text-white hover:bg-space-surface/90 border border-white/20"
             >
               {t.button}
               <ArrowRight className="ml-2 h-5 w-5" />
