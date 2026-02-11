@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { Calendar, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -35,6 +36,7 @@ export default function BlogPage() {
       date: '2025-01-15',
       readTime: '5 min read',
       category: { en: 'Industry Insights', zh: '行业洞察' },
+      image: '/images/blog-embodied-ai-future.png',
     },
     {
       title: {
@@ -48,6 +50,7 @@ export default function BlogPage() {
       date: '2025-01-10',
       readTime: '8 min read',
       category: { en: 'Case Studies', zh: '案例研究' },
+      image: '/images/blog-manufacturing-automation.png',
     },
     {
       title: {
@@ -61,6 +64,7 @@ export default function BlogPage() {
       date: '2025-01-05',
       readTime: '6 min read',
       category: { en: 'Technology', zh: '技术' },
+      image: '/images/blog-ai-safety.png',
     },
   ];
 
@@ -87,7 +91,15 @@ export default function BlogPage() {
                 key={index}
                 className="group overflow-hidden border border-white/[0.08] bg-[#1a1a1a] rounded-xl transition-all duration-300 hover:border-white/[0.15] hover:shadow-lg"
               >
-                <div className="aspect-video w-full bg-gradient-to-br from-[#1a1a1a] to-space-cold-blue/5" />
+                <div className="relative aspect-video w-full overflow-hidden">
+                  <Image
+                    src={post.image}
+                    alt={post.title[locale]}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
                 <div className="p-6">
                   <div className="mb-3 inline-block rounded-full border border-space-cold-blue/30 bg-space-cold-blue/5 px-3 py-1 text-xs font-medium text-space-cold-blue">
                     {post.category[locale]}
