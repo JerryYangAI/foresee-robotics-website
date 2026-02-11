@@ -23,8 +23,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
   ];
 
   const mission = locale === 'en' 
-    ? 'Leading the revolution in embodied artificial intelligence. We develop cutting-edge robotics solutions that bridge the gap between AI and the physical world.'
-    : '引领具身人工智能革命。我们开发前沿的机器人解决方案，连接人工智能与物理世界。';
+    ? 'Foresee Robotics integrates deep industry know-how with embodied AI, bringing artificial intelligence from the lab to the world\'s most complex production lines.'
+    : 'Foresee Robotics 专注于汽车及零部件的大规模生产场景。我们将深厚的行业 Know-how 与具身人工智能深度融合，将 AI 从实验室带入全球最复杂的生产线。';
 
   return (
     <footer className="text-space-body border-t border-white/[0.06]" style={{ background: '#141414' }}>
@@ -45,8 +45,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
             </p>
             <p className="mt-4 text-sm font-medium text-space-cold-blue">
               {locale === 'en' 
-                ? 'Foresee the Future, Act with Intelligence' 
-                : '预见未来，智行当下'}
+                ? 'Foresee the Future, Automate the Present' 
+                : '预见未来生产，智行工业当下'}
             </p>
 
             <div className="mt-8 flex gap-3">

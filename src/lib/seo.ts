@@ -103,7 +103,7 @@ export const pageSEO = {
     },
     zh: {
       title: '关于我们',
-      description: '引领具身人工智能革命。创建连接AI与物理世界的智能系统。',
+      description: '定义汽车制造业的具身智能标准。将深厚的行业 Know-how 与具身人工智能深度融合。',
     },
   },
   solutions: {

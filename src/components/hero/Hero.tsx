@@ -12,14 +12,14 @@ interface HeroProps {
 
 const content = {
   en: {
-    title: 'Leading Embodied AI Robotics for Automotive Manufacturing',
-    subtitle: 'From Fly-Scan Seat Inspection to Industrial Grinding—bringing advanced AI vision and control to your production line.',
+    title: 'Empowering the Future of Automotive Manufacturing with Embodied AI',
+    subtitle: 'Foresee Robotics integrates deep industry know-how with embodied AI, bringing artificial intelligence from the lab to the world\'s most complex production lines. Foresee the Future, Automate the Present.',
     cta1: 'Explore Solutions',
     cta2: 'Contact Us',
   },
   zh: {
-    title: '领先的汽车制造具身智能机器人解决方案',
-    subtitle: '从 Fly-Scan 座椅检测到工业打磨——将先进的 AI 视觉与控制技术带入您的生产线。',
+    title: '定义汽车制造业的具身智能标准',
+    subtitle: 'Foresee Robotics 专注于汽车及零部件的大规模生产场景。我们将深厚的行业 Know-how 与具身人工智能深度融合，将 AI 从实验室带入全球最复杂的生产线。预见未来生产，智行工业当下。',
     cta1: '了解解决方案',
     cta2: '联系我们',
   },
