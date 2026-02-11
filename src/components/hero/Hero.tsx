@@ -28,7 +28,7 @@ const content = {
 
 export function Hero({ locale = 'en' }: HeroProps) {
   return (
-    <section className="relative min-h-screen overflow-hidden" style={{ background: '#111111' }}>
+    <section className="relative min-h-screen overflow-hidden" style={{ background: '#050510' }}>
       <HeroGlow />
 
       <Container className="relative z-10 py-20 md:py-28 lg:py-32">
