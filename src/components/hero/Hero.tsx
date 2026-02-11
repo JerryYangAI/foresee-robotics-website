@@ -64,18 +64,32 @@ export function Hero({ locale = 'en' }: HeroProps) {
             </div>
             
             <div className="mt-12 pt-8 border-t border-white/[0.08]">
-              <div className="flex flex-wrap gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-10">
                 <div>
-                  <div className="text-2xl md:text-3xl font-bold text-space-cold-blue">99.9%</div>
-                  <div className="text-sm text-space-secondary mt-1">{locale === 'en' ? 'Accuracy' : '检测精度'}</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">25+</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Industries Served' : '应用行业数量'}</div>
                 </div>
                 <div>
-                  <div className="text-2xl md:text-3xl font-bold text-space-cold-blue">50+</div>
-                  <div className="text-sm text-space-secondary mt-1">{locale === 'en' ? 'Production Lines' : '生产线'}</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">25,000+</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Robots Deployed' : '机器人部署数量'}</div>
                 </div>
                 <div>
-                  <div className="text-2xl md:text-3xl font-bold text-space-cold-blue">24/7</div>
-                  <div className="text-sm text-space-secondary mt-1">{locale === 'en' ? 'Operation' : '持续运行'}</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">4,000+</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Factories Using Foresee' : '使用Foresee Robotics的工厂数量'}</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-10 mt-8">
+                <div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-space-cold-blue leading-none tracking-tight">{locale === 'en' ? '1.3yr' : '1.3年'}</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Average Payback' : '平均投资回收周期'}</div>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-space-cold-blue leading-none tracking-tight">3-8×</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Faster Deployment' : '部署时间加速'}</div>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-space-cold-blue leading-none tracking-tight">4.7×</div>
+                  <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Average Customer ROI' : '平均客户 ROI'}</div>
                 </div>
               </div>
             </div>

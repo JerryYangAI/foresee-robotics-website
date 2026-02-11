@@ -11,19 +11,29 @@ const content = {
   en: {
     title: 'Proven in Top-Tier Automotive Production Lines',
     description: 'Our robots are currently deployed in leading automotive factories, ensuring zero-defect production for Tier-1 suppliers.',
-    stats: [
-      { value: '50+', label: 'Production Lines' },
-      { value: '99.9%', label: 'Accuracy' },
-      { value: '24/7', label: 'Operation' },
+    statsRow1: [
+      { value: '25+', label: 'Industries Served' },
+      { value: '25,000+', label: 'Robots Deployed' },
+      { value: '4,000+', label: 'Factories Using Foresee' },
+    ],
+    statsRow2: [
+      { value: '1.3yr', label: 'Average Payback' },
+      { value: '3-8×', label: 'Faster Deployment' },
+      { value: '4.7×', label: 'Average Customer ROI' },
     ],
   },
   zh: {
     title: '服务顶级汽车制造生产线',
     description: '我们的具身智能机器人已部署在领先的汽车制造工厂，为一级供应商（Tier-1）确保零缺陷生产与自动化质量控制。',
-    stats: [
-      { value: '50+', label: '生产线' },
-      { value: '99.9%', label: '检测精度' },
-      { value: '24/7', label: '持续运行' },
+    statsRow1: [
+      { value: '25+', label: '应用行业数量' },
+      { value: '25,000+', label: '机器人部署数量' },
+      { value: '4,000+', label: '使用Foresee Robotics的工厂数量' },
+    ],
+    statsRow2: [
+      { value: '1.3年', label: '平均投资回收周期' },
+      { value: '3-8倍', label: '部署时间加速' },
+      { value: '4.7倍', label: '平均客户 ROI' },
     ],
   },
 };
@@ -69,17 +79,31 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
           })}
         </div>
 
-        <div className="mt-12 grid grid-cols-3 gap-4">
-          {t.stats.map((stat, index) => (
-            <div key={index} className="text-center rounded-xl bg-[#1a1a1a] border border-white/[0.08] py-8 px-4">
-              <div className="text-3xl font-bold text-space-cold-blue md:text-4xl tracking-tight">
-                {stat.value}
+        <div className="mt-16 py-16 border-t border-white/[0.06]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-10">
+            {t.statsRow1.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl lg:text-[5rem] font-bold text-white leading-none tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="mt-3 text-sm md:text-base font-medium text-space-secondary">
+                  {stat.label}
+                </div>
               </div>
-              <div className="mt-2 text-sm font-medium text-space-secondary">
-                {stat.label}
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-10 mt-12">
+            {t.statsRow2.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl lg:text-[5rem] font-bold text-space-cold-blue leading-none tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="mt-3 text-sm md:text-base font-medium text-space-secondary">
+                  {stat.label}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

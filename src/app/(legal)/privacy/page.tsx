@@ -88,7 +88,7 @@ export default function PrivacyPage() {
             <h3>6. Contact Us</h3>
             <p>
               If you have questions about this privacy policy, please contact us
-              at contact@foresee-ai.com
+              at liuhuan@foreseerobotics.com
             </p>
 
             <hr className="my-12" />
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
 
             <h3>6. 联系我们</h3>
             <p>
-              如果您对本隐私政策有疑问，请通过contact@foresee-ai.com联系我们
+              如果您对本隐私政策有疑问，请通过liuhuan@foreseerobotics.com联系我们
             </p>
           </div>
         </Container>
