@@ -66,15 +66,15 @@ export function Hero({ locale = 'en' }: HeroProps) {
             <div className="mt-12 pt-8 border-t border-white/[0.08]">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-10">
                 <div>
-                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">25+</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">10+</div>
                   <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Industries Served' : '应用行业数量'}</div>
                 </div>
                 <div>
-                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">25,000+</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">5,000+</div>
                   <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Robots Deployed' : '机器人部署数量'}</div>
                 </div>
                 <div>
-                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">4,000+</div>
+                  <div className="text-3xl md:text-[3.5rem] font-bold text-white leading-none tracking-tight">200+</div>
                   <div className="text-sm text-space-secondary mt-2">{locale === 'en' ? 'Factories Using Foresee' : '使用Foresee Robotics的工厂数量'}</div>
                 </div>
               </div>

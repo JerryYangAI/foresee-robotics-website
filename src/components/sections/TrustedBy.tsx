@@ -12,9 +12,9 @@ const content = {
     title: 'Proven in Top-Tier Automotive Production Lines',
     description: 'Our robots are currently deployed in leading automotive factories, ensuring zero-defect production for Tier-1 suppliers.',
     statsRow1: [
-      { value: '25+', label: 'Industries Served' },
-      { value: '25,000+', label: 'Robots Deployed' },
-      { value: '4,000+', label: 'Factories Using Foresee' },
+      { value: '10+', label: 'Industries Served' },
+      { value: '5,000+', label: 'Robots Deployed' },
+      { value: '200+', label: 'Factories Using Foresee' },
     ],
     statsRow2: [
       { value: '1.3yr', label: 'Average Payback' },
@@ -26,9 +26,9 @@ const content = {
     title: '服务顶级汽车制造生产线',
     description: '我们的具身智能机器人已部署在领先的汽车制造工厂，为一级供应商（Tier-1）确保零缺陷生产与自动化质量控制。',
     statsRow1: [
-      { value: '25+', label: '应用行业数量' },
-      { value: '25,000+', label: '机器人部署数量' },
-      { value: '4,000+', label: '使用Foresee Robotics的工厂数量' },
+      { value: '10+', label: '应用行业数量' },
+      { value: '5,000+', label: '机器人部署数量' },
+      { value: '200+', label: '使用Foresee Robotics的工厂数量' },
     ],
     statsRow2: [
       { value: '1.3年', label: '平均投资回收周期' },
