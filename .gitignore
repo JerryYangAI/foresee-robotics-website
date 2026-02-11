@@ -48,3 +48,4 @@ Thumbs.db
 # public/videos/*.mov
 # public/videos/*.avi
 # public/videos/*.webm
+public/videos/*.mp4
