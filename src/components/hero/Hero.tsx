@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
+import { HeroGlow } from '@/components/hero/HeroGlow';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
@@ -28,9 +29,7 @@ const content = {
 export function Hero({ locale = 'en' }: HeroProps) {
   return (
     <section className="relative min-h-screen overflow-hidden" style={{ background: '#111111' }}>
-      <div className="absolute inset-0" style={{
-        background: 'radial-gradient(ellipse at 50% 0%, rgba(0, 122, 255, 0.08) 0%, transparent 60%)',
-      }} />
+      <HeroGlow />
 
       <Container className="relative z-10 py-20 md:py-28 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
