@@ -38,12 +38,20 @@ const content = {
   },
 };
 
-const clientLogos = [
-  { name: 'Tier-1 Automotive Supplier', icon: Car },
-  { name: 'Global Manufacturing Partner', icon: Factory },
-  { name: 'Industrial Automation Leader', icon: Cog },
-  { name: 'Automotive OEM', icon: Building2 },
-];
+const clientLogos = {
+  en: [
+    { name: 'Tier-1 Automotive Supplier', icon: Car },
+    { name: 'Global Manufacturing Partner', icon: Factory },
+    { name: 'Industrial Automation Leader', icon: Cog },
+    { name: 'Automotive OEM', icon: Building2 },
+  ],
+  zh: [
+    { name: '一级汽车零部件供应商', icon: Car },
+    { name: '全球制造合作伙伴', icon: Factory },
+    { name: '工业自动化领军企业', icon: Cog },
+    { name: '汽车整车制造商', icon: Building2 },
+  ],
+};
 
 export function TrustedBy({ locale = 'en' }: TrustedByProps) {
   const t = content[locale];
@@ -61,7 +69,7 @@ export function TrustedBy({ locale = 'en' }: TrustedByProps) {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {clientLogos.map((client, index) => {
+          {clientLogos[locale].map((client, index) => {
             const Icon = client.icon;
             return (
               <div
